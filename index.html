@@ -398,8 +398,6 @@ button{cursor:pointer}
       <button data-me="mirvete"><span class="av mirvete">M</span>Mirvete <span id="meM"></span></button>
       <button data-me="amar"><span class="av amar">A</span>Amar <span id="meA"></span></button>
       <div class="lbl">Benachrichtigungen</div>
-      <p class="note">Thema kopieren und in der App ntfy unter ＋ einfügen.</p>
-      <div class="topic" id="myTopic">…</div>
       <button id="copyTopic">📋 Thema kopieren</button>
       <button id="notifyToggle"><span>📣 Mitteilungen an <span class="otherName"></span> senden</span><span class="switch" id="notifySw"></span></button>
       <div class="lbl">Handy schütteln</div>
@@ -1218,14 +1216,13 @@ $('#memClose').addEventListener('click', () => closeSheet('#memory'));
 async function fillMenu() {
   $('#meM').textContent = me() === 'mirvete' ? '✓' : ''; $('#meA').textContent = me() === 'amar' ? '✓' : '';
   $$('.otherName').forEach(s => s.textContent = USERS[other(me())]);
-  const t = await topicFor(me()); $('#myTopic').textContent = t;
   $('#notifySw').classList.toggle('on', local.notify !== false);
   $('#motionBtn').textContent = motionOn ? '📳 Schütteln ist aktiv – schüttle dein Handy!' : '📳 Schütteln aktivieren';
 }
 $('#menuBtn').addEventListener('click', () => { fillMenu(); openSheet('#menu'); });
 $('#menuClose').addEventListener('click', () => closeSheet('#menu'));
 $$('[data-me]').forEach(b => b.addEventListener('click', () => { local.me = b.dataset.me; saveLocal(); closeSheet('#menu'); render(); toast('Du bist jetzt ' + USERS[me()]); }));
-$('#copyTopic').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#myTopic').textContent); toast('Thema kopiert'); } catch (e) { toast('Bitte das Thema oben markieren und kopieren'); } });
+$('#copyTopic').addEventListener('click', async () => { const t = await topicFor(me()); try { await navigator.clipboard.writeText(t); toast('Thema kopiert'); } catch (e) { prompt('Thema kopieren:', t); } });
 $('#notifyToggle').addEventListener('click', () => { local.notify = local.notify === false; saveLocal(); fillMenu(); toast(local.notify === false ? 'Mitteilungen aus' : 'Mitteilungen an'); });
 $('#motionBtn').addEventListener('click', () => askMotion(true));
 $('#exportBtn').addEventListener('click', async () => {
