@@ -2,85 +2,890 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mirvete ❤</title>
-<meta name="description" content="Für Mirvete ❤">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mirvete ❤ Stimmungsglas</title>
+<meta name="description" content="Das Stimmungsglas von Mirvete und Amar ❤">
+<meta name="theme-color" content="#fbe9e3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mirvete ❤">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C6 21 2 15 2 10a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-4 11-14 18z' fill='%23e0243f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{
-  min-height:100svh;display:grid;place-items:center;overflow:hidden;
-  background:radial-gradient(120% 90% at 50% 40%,#fff7f2 0%,#fbe9e3 55%,#f5dcd4 100%);
-  color:#3b2a24;font-family:'Fraunces',Georgia,'Times New Roman',serif;
+:root{
+  --ink:#3b2a24;--soft:#8a7067;--line:rgba(59,42,36,.1);
+  --card:rgba(255,255,255,.72);--card2:rgba(255,255,255,.9);
+  --red:#e0243f;--mir:#e0245e;--amar:#3b6fe0;
+  --shadow:0 10px 30px -14px rgba(120,50,40,.35);
 }
-.scene{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,56px);padding:24px;position:relative;z-index:1}
-.name{display:flex;align-items:center;gap:clamp(10px,2vw,22px)}
-h1{margin:0;font-style:italic;font-weight:500;font-size:clamp(56px,11vw,150px);letter-spacing:-.01em;line-height:1.1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  min-height:100svh;color:var(--ink);
+  font:16px/1.45 Nunito,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:radial-gradient(120% 90% at 50% 30%,#fff7f2 0%,#fbe9e3 55%,#f5dcd4 100%) fixed;
+  overflow-x:hidden;
+}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.serif{font-family:Fraunces,Georgia,serif;font-style:italic}
+:focus-visible{outline:3px solid rgba(224,36,63,.45);outline-offset:2px}
+
+/* Herz-Hintergrund überall */
+.float{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.float span{position:absolute;bottom:-40px;color:var(--red);opacity:0;animation:up linear infinite}
+@keyframes up{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.32}100%{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+
+/* ---------- Startbild ---------- */
+.splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;transition:opacity .6s,visibility .6s;cursor:pointer}
+.splash.out{opacity:0;visibility:hidden}
+.scene{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,56px);padding:24px}
+.sname{display:flex;align-items:center;gap:clamp(10px,2vw,22px)}
+.sname h1{margin:0;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(56px,11vw,150px);line-height:1.1}
 .heart{width:clamp(46px,8vw,108px);height:auto;flex:none;animation:beat 1.6s ease-in-out infinite;transform-origin:50% 60%;filter:drop-shadow(0 10px 18px rgba(224,36,63,.3))}
 @keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.14)}28%{transform:scale(1)}42%{transform:scale(1.1)}70%{transform:scale(1)}}
-.deer{width:clamp(160px,24vw,300px);height:auto;flex:none;animation:in 1.2s ease both .2s}
-@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
-.float{position:fixed;inset:0;pointer-events:none;z-index:0}
-.float span{position:absolute;bottom:-40px;color:#e0243f;opacity:0;animation:up linear infinite}
-@keyframes up{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.35}100%{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.deer{width:clamp(160px,24vw,300px);height:auto;flex:none;animation:din 1.2s ease both .2s}
+@keyframes din{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.tapnote{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:var(--soft);font-weight:700;font-size:14px;letter-spacing:.3px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
 @media (max-width:680px){.scene{flex-direction:column}}
-@media (prefers-reduced-motion:reduce){.heart,.deer,.float span{animation:none}.float{display:none}}
+
+/* ---------- Einrichtung ---------- */
+.setup{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px}
+.box{width:100%;max-width:380px;background:var(--card2);border-radius:28px;padding:28px 24px;box-shadow:var(--shadow);backdrop-filter:blur(8px);text-align:center}
+.box h2{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:30px;margin:0 0 6px}
+.box p{margin:0 0 18px;color:var(--soft)}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.whobtn{border:0;border-radius:20px;padding:18px 10px;background:#fff;box-shadow:0 4px 14px -6px rgba(0,0,0,.18);font-weight:800;font-size:18px;display:grid;gap:8px;place-items:center}
+.whobtn .av{width:48px;height:48px;font-size:20px}
+.pin{width:100%;border:2px solid var(--line);border-radius:16px;padding:14px;font-size:26px;letter-spacing:10px;text-align:center;background:#fff;font-weight:800}
+.pin:focus{outline:none;border-color:var(--red)}
+.btn{border:0;border-radius:16px;padding:14px 18px;font-weight:800;font-size:16px;background:var(--red);color:#fff;width:100%;margin-top:14px;box-shadow:0 8px 18px -8px rgba(224,36,63,.6)}
+.btn.ghost{background:transparent;color:var(--soft);box-shadow:none;margin-top:6px}
+.btn:disabled{opacity:.5}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
+
+/* ---------- App ---------- */
+.app{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 14px calc(40px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:10;padding:calc(10px + env(safe-area-inset-top)) 0 10px;display:flex;align-items:center;gap:10px;background:linear-gradient(#fbeae4 70%,rgba(251,234,228,0))}
+.tabs{flex:1;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.6);border-radius:18px;padding:5px;box-shadow:inset 0 0 0 1px var(--line)}
+.tab{border:0;background:transparent;border-radius:14px;padding:10px 8px;font-weight:800;font-size:16px;color:var(--soft);display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.tab[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 4px 12px -6px rgba(0,0,0,.25)}
+.tab .dot{width:9px;height:9px;border-radius:50%}
+.iconbtn{border:0;background:rgba(255,255,255,.6);width:46px;height:46px;border-radius:16px;font-size:20px;font-weight:800;box-shadow:inset 0 0 0 1px var(--line)}
+.av{display:inline-grid;place-items:center;border-radius:50%;color:#fff;font-weight:800;flex:none;width:30px;height:30px;font-size:14px}
+.av.mirvete{background:linear-gradient(135deg,#ff6f96,#e0245e)}
+.av.amar{background:linear-gradient(135deg,#6f9bff,#3b6fe0)}
+
+.card{background:var(--card);border-radius:26px;box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-top:14px}
+
+/* Paar-Karte wie ein Widget */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.pcell{border:0;text-align:left;background:rgba(255,255,255,.75);border-radius:18px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center}
+.pcell[aria-current=true]{box-shadow:inset 0 0 0 2px rgba(224,36,63,.35)}
+.pcell .pn{grid-column:1/-1;font-size:12px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.5px}
+.pcell .pb{grid-row:2/4;width:38px;height:38px}
+.pcell b{font-size:15px;line-height:1.1}
+.pcell small{color:var(--soft);font-size:12px}
+
+/* Glas */
+.jarcard{padding:16px 14px 18px}
+.jarhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jarhead h2{margin:0;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(21px,5.6vw,26px);white-space:nowrap}
+.month{display:flex;align-items:center;gap:4px;background:#fff;border-radius:14px;padding:4px;box-shadow:0 2px 8px -4px rgba(0,0,0,.2)}
+.month button{border:0;background:transparent;width:30px;height:32px;border-radius:10px;font-size:18px;font-weight:800;color:var(--soft)}
+.month span{font-weight:800;font-size:13.5px;min-width:0;padding:0 2px;text-align:center;white-space:nowrap}
+.jarwrap{position:relative;display:grid;place-items:center;margin:6px 0 4px}
+#jar{width:min(100%,320px);height:auto;aspect-ratio:300/340;touch-action:manipulation;cursor:pointer}
+.jarhint{position:absolute;bottom:22%;left:0;right:0;text-align:center;color:var(--soft);font-weight:700;font-size:14px;pointer-events:none}
+.legend{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:#fff;border-radius:20px;padding:10px 6px;box-shadow:0 2px 10px -6px rgba(0,0,0,.2)}
+.mood{border:0;background:transparent;display:grid;place-items:center;gap:2px;padding:4px 0;border-radius:14px;font-size:11.5px;font-weight:700;color:var(--soft)}
+.mood svg{width:40px;height:40px;transition:transform .15s}
+.mood:not(:disabled):hover svg{transform:scale(1.1)}
+.mood:disabled{cursor:default}
+.mood .cnt{font-size:12px;color:var(--ink);font-weight:800}
+.statbar{display:flex;height:10px;border-radius:9px;overflow:hidden;margin:12px 4px 0;background:rgba(59,42,36,.08)}
+.statbar i{display:block;height:100%;transition:width .5s}
+.addbtn{display:flex;align-items:center;justify-content:center;gap:8px}
+.subtle{color:var(--soft);font-size:13.5px;text-align:center;margin:10px 0 0}
+
+/* Einträge */
+.week{margin:22px 6px 6px;font-weight:800;color:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.6px}
+.entry{padding:14px 14px 12px}
+.ehead{display:flex;align-items:center;gap:10px}
+.ehead svg{width:42px;height:42px;flex:none}
+.ehead b{font-size:17px;display:block;line-height:1.1}
+.ehead small{color:var(--soft);font-size:12.5px}
+.ehead .sp{flex:1}
+.more{border:0;background:transparent;color:var(--soft);font-weight:800;font-size:20px;width:36px;height:36px;border-radius:12px}
+.etext{margin:10px 2px 0;white-space:pre-wrap;word-wrap:break-word;font-size:15.5px}
+.reacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.chip{border:0;border-radius:99px;padding:4px 10px;background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px var(--line);font-size:15px;display:inline-flex;align-items:center;gap:5px;font-weight:800}
+.chip small{font-size:12px;color:var(--soft)}
+.chip.mine{box-shadow:inset 0 0 0 2px rgba(224,36,63,.5);background:#fff0f2}
+.chip.add{color:var(--soft);font-size:14px;padding:4px 10px}
+.chip.cm{margin-left:auto;color:var(--soft);font-size:13px}
+.comments{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:10px}
+.cmt{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start}
+.bubble{background:rgba(255,255,255,.9);border-radius:16px;border-top-left-radius:6px;padding:8px 12px}
+.bubble .who2{font-weight:800;font-size:13px;display:flex;gap:6px;align-items:baseline}
+.bubble .who2 small{font-weight:600;color:var(--soft);font-size:11.5px}
+.bubble .t{white-space:pre-wrap;word-wrap:break-word;font-size:14.5px}
+.cmt .reacts{margin-top:4px}
+.cmt .chip{font-size:13px;padding:2px 8px}
+.cdel{border:0;background:transparent;color:var(--soft);font-size:12px;font-weight:700;padding:0;margin-left:auto}
+.cform{display:flex;gap:8px;align-items:flex-end}
+.cform textarea{flex:1;border:0;border-radius:16px;padding:10px 12px;background:#fff;resize:none;min-height:42px;max-height:120px;font-size:15px;box-shadow:inset 0 0 0 1px var(--line)}
+.cform textarea:focus{outline:none;box-shadow:inset 0 0 0 2px rgba(224,36,63,.4)}
+.send{border:0;width:42px;height:42px;border-radius:14px;background:var(--red);color:#fff;font-size:18px;flex:none}
+.empty{text-align:center;color:var(--soft);padding:28px 16px}
+
+/* Sheets */
+.dim{position:fixed;inset:0;z-index:60;background:rgba(40,20,20,.35);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:.25s}
+.dim.on{opacity:1;visibility:visible}
+.sheet{width:100%;max-width:560px;background:#fffaf8;border-radius:28px 28px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(30px);transition:.25s;max-height:88svh;overflow:auto}
+.dim.on .sheet{transform:none}
+.grab{width:44px;height:5px;border-radius:9px;background:rgba(59,42,36,.18);margin:0 auto 12px}
+.sheet h3{margin:0 0 12px;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:24px;text-align:center}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pick button{border:0;border-radius:18px;background:#fff;padding:10px 4px;display:grid;place-items:center;gap:4px;font-weight:800;font-size:13px;box-shadow:inset 0 0 0 1px var(--line);transition:.15s}
+.pick button svg{width:52px;height:52px}
+.pick button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--red);background:#fff0f2;transform:translateY(-2px)}
+.sheet textarea.big{width:100%;margin-top:12px;border:0;border-radius:18px;padding:14px;background:#fff;min-height:130px;resize:vertical;font-size:16px;box-shadow:inset 0 0 0 1px var(--line)}
+.sheet textarea.big:focus{outline:none;box-shadow:inset 0 0 0 2px rgba(224,36,63,.4)}
+.menu{display:grid;gap:8px}
+.menu button{border:0;border-radius:16px;background:#fff;padding:14px 16px;text-align:left;font-weight:700;box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;gap:10px}
+.menu button.danger{color:var(--red)}
+.menu .lbl{font-size:12px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.5px;margin:6px 4px 0}
+
+/* Emoji-Auswahl */
+.quick{position:fixed;z-index:70;background:#fff;border-radius:99px;padding:6px;display:flex;gap:2px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);animation:pop .15s ease}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.quick button{border:0;background:transparent;font-size:24px;width:42px;height:42px;border-radius:50%;transition:transform .12s}
+.quick button:hover{transform:scale(1.25)}
+.quick .plus{font-size:18px;font-weight:800;color:var(--soft);background:#f4ecea}
+.ecats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.ecats::-webkit-scrollbar{display:none}
+.ecats button{border:0;border-radius:99px;padding:6px 12px;background:#fff;font-weight:800;font-size:13px;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--line);color:var(--soft)}
+.ecats button[aria-selected=true]{background:var(--ink);color:#fff}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:2px}
+.egrid button{border:0;background:transparent;font-size:28px;height:48px;border-radius:12px}
+.egrid button:hover{background:#fff}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:16px;font-weight:700;z-index:90;transition:.3s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.conn{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ccf7a;margin-right:6px}
+.conn.off{background:#f0a24d}
+@media (prefers-reduced-motion:reduce){.heart,.deer,.float span,.tapnote{animation:none}.float{display:none}}
 </style>
 </head>
 <body>
 <div class="float" aria-hidden="true"></div>
-<main class="scene">
-  <div class="name">
-    <h1>Mirvete</h1>
-    <svg class="heart" viewBox="0 0 32 30" role="img" aria-label="rotes Herz">
-      <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2405a"/><stop offset="1" stop-color="#c8102e"/></linearGradient></defs>
-      <path d="M16 28C6 21 2 15 2 10a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-4 11-14 18z" fill="url(#hg)"/>
-      <ellipse cx="9.5" cy="8.5" rx="3" ry="2" fill="#fff" opacity=".35" transform="rotate(-30 9.5 8.5)"/>
+
+<!-- ============ Startbild ============ -->
+<div class="splash" id="splash" role="button" tabindex="0" aria-label="Stimmungsglas öffnen">
+  <div class="scene">
+    <div class="sname">
+      <h1>Mirvete</h1>
+      <svg class="heart" viewBox="0 0 32 30" aria-hidden="true">
+        <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2405a"/><stop offset="1" stop-color="#c8102e"/></linearGradient></defs>
+        <path d="M16 28C6 21 2 15 2 10a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-4 11-14 18z" fill="url(#hg)"/>
+        <ellipse cx="9.5" cy="8.5" rx="3" ry="2" fill="#fff" opacity=".35" transform="rotate(-30 9.5 8.5)"/>
+      </svg>
+    </div>
+    <svg class="deer" viewBox="0 0 300 340" role="img" aria-label="Ein Reh">
+      <ellipse cx="190" cy="326" rx="96" ry="8" fill="#3b2a24" opacity=".08"/>
+      <path d="M126,214 L137,218 C137,250 135,282 133,314 L124,314 C126,282 127,250 126,214Z" fill="#8a5130"/>
+      <path d="M240,200 C256,208 263,230 261,250 C259,264 263,290 265,314 L256,314 C252,290 247,270 245,258 C241,244 236,222 240,200Z" fill="#8a5130"/>
+      <rect x="123" y="311" width="11" height="8" rx="2" fill="#3b2418"/><rect x="255" y="311" width="11" height="8" rx="2" fill="#3b2418"/>
+      <path d="M86,70 L112,78 C122,108 142,138 158,150 L130,208 C118,176 100,132 78,96Z" fill="#b8743f"/>
+      <path d="M150,148 C182,138 226,138 246,148 C264,157 268,182 260,206 C254,222 240,231 222,233 L162,233 C140,233 127,222 123,204 C119,182 128,160 150,148Z" fill="#c07b45"/>
+      <path d="M140,214 C160,226 200,228 236,222 C228,230 220,233 210,233 L162,233 C152,233 145,226 140,214Z" fill="#ecd2b4"/>
+      <path d="M168,148 C196,142 226,142 244,150 C220,150 196,154 176,162Z" fill="#d18e57" opacity=".7"/>
+      <path d="M247,150 C258,153 264,164 263,176 C256,172 250,163 247,150Z" fill="#f6ebdf"/>
+      <path d="M139,220 L150,220 C152,250 152,282 152,316 L143,316 C142,282 140,250 139,220Z" fill="#a8663a"/>
+      <path d="M226,210 C243,214 252,232 250,250 C248,264 252,290 254,316 L245,316 C241,292 236,270 233,258 C229,244 222,230 226,210Z" fill="#a8663a"/>
+      <rect x="142" y="313" width="11" height="8" rx="2" fill="#3b2418"/><rect x="244" y="313" width="11" height="8" rx="2" fill="#3b2418"/>
+      <path d="M93,68 C97,50 105,36 118,26 C118,42 112,58 101,72Z" fill="#a8663a"/>
+      <path d="M98,63 C101,51 107,41 114,34 C113,45 109,55 102,64Z" fill="#f0d5bd"/>
+      <path d="M83,66 C79,48 81,34 90,22 C96,38 96,54 92,68Z" fill="#b8743f"/>
+      <path d="M85,60 C83,48 85,38 90,30 C93,40 93,51 90,61Z" fill="#f0d5bd"/>
+      <path d="M88,63 C99,65 113,75 113,84 C109,95 96,101 84,104 C70,108 52,110 38,106 C29,104 27,96 33,91 C46,83 60,75 72,67 C78,63 84,62 88,63Z" fill="#c07b45"/>
+      <path d="M40,104 C50,109 61,109 68,104 C60,113 47,113 40,104Z" fill="#f6ebdf"/>
+      <ellipse cx="34" cy="96" rx="5.5" ry="4.5" fill="#3b2418"/>
+      <ellipse cx="75" cy="79" rx="3.4" ry="2.8" fill="#2b1a12"/><circle cx="74" cy="78" r=".9" fill="#fff"/>
     </svg>
   </div>
-  <svg class="deer" viewBox="0 0 300 340" role="img" aria-label="Ein Reh">
-    <ellipse cx="190" cy="326" rx="96" ry="8" fill="#3b2a24" opacity=".08"/>
-    <path d="M126,214 L137,218 C137,250 135,282 133,314 L124,314 C126,282 127,250 126,214Z" fill="#8a5130"/>
-    <path d="M240,200 C256,208 263,230 261,250 C259,264 263,290 265,314 L256,314 C252,290 247,270 245,258 C241,244 236,222 240,200Z" fill="#8a5130"/>
-    <rect x="123" y="311" width="11" height="8" rx="2" fill="#3b2418"/>
-    <rect x="255" y="311" width="11" height="8" rx="2" fill="#3b2418"/>
-    <path d="M86,70 L112,78 C122,108 142,138 158,150 L130,208 C118,176 100,132 78,96Z" fill="#b8743f"/>
-    <path d="M150,148 C182,138 226,138 246,148 C264,157 268,182 260,206 C254,222 240,231 222,233 L162,233 C140,233 127,222 123,204 C119,182 128,160 150,148Z" fill="#c07b45"/>
-    <path d="M140,214 C160,226 200,228 236,222 C228,230 220,233 210,233 L162,233 C152,233 145,226 140,214Z" fill="#ecd2b4"/>
-    <path d="M168,148 C196,142 226,142 244,150 C220,150 196,154 176,162Z" fill="#d18e57" opacity=".7"/>
-    <path d="M247,150 C258,153 264,164 263,176 C256,172 250,163 247,150Z" fill="#f6ebdf"/>
-    <path d="M139,220 L150,220 C152,250 152,282 152,316 L143,316 C142,282 140,250 139,220Z" fill="#a8663a"/>
-    <path d="M226,210 C243,214 252,232 250,250 C248,264 252,290 254,316 L245,316 C241,292 236,270 233,258 C229,244 222,230 226,210Z" fill="#a8663a"/>
-    <rect x="142" y="313" width="11" height="8" rx="2" fill="#3b2418"/>
-    <rect x="244" y="313" width="11" height="8" rx="2" fill="#3b2418"/>
-    <path d="M93,68 C97,50 105,36 118,26 C118,42 112,58 101,72Z" fill="#a8663a"/>
-    <path d="M98,63 C101,51 107,41 114,34 C113,45 109,55 102,64Z" fill="#f0d5bd"/>
-    <path d="M83,66 C79,48 81,34 90,22 C96,38 96,54 92,68Z" fill="#b8743f"/>
-    <path d="M85,60 C83,48 85,38 90,30 C93,40 93,51 90,61Z" fill="#f0d5bd"/>
-    <path d="M88,63 C99,65 113,75 113,84 C109,95 96,101 84,104 C70,108 52,110 38,106 C29,104 27,96 33,91 C46,83 60,75 72,67 C78,63 84,62 88,63Z" fill="#c07b45"/>
-    <path d="M40,104 C50,109 61,109 68,104 C60,113 47,113 40,104Z" fill="#f6ebdf"/>
-    <ellipse cx="34" cy="96" rx="5.5" ry="4.5" fill="#3b2418"/>
-    <ellipse cx="75" cy="79" rx="3.4" ry="2.8" fill="#2b1a12"/>
-    <circle cx="74" cy="78" r=".9" fill="#fff"/>
-  </svg>
+  <div class="tapnote">Tippen zum Öffnen</div>
+</div>
+
+<!-- ============ Einrichtung (einmal pro Gerät) ============ -->
+<div class="setup" id="setup" hidden>
+  <div class="box" id="stepWho">
+    <h2>Wer bist du?</h2>
+    <p>Damit deine Kommentare und Reaktionen mit deinem Namen erscheinen.</p>
+    <div class="who">
+      <button class="whobtn" data-who="mirvete"><span class="av mirvete">M</span>Mirvete</button>
+      <button class="whobtn" data-who="amar"><span class="av amar">A</span>Amar</button>
+    </div>
+  </div>
+  <form class="box" id="stepPin" hidden novalidate>
+    <h2>Euer PIN</h2>
+    <p>Gebt beide denselben PIN ein. Nur damit kommt man an euer Glas.</p>
+    <input class="pin" id="pin" type="password" inputmode="numeric" autocomplete="off" minlength="4" maxlength="12" placeholder="••••" aria-label="PIN">
+    <div class="err" id="pinErr"></div>
+    <button class="btn" type="submit" id="pinGo">Weiter</button>
+    <button class="btn ghost" type="button" id="pinBack">Zurück</button>
+  </form>
+  <div class="box" id="stepNew" hidden>
+    <h2>Neues Glas?</h2>
+    <p>Mit diesem PIN gibt es noch kein Glas. Soll ich eines anlegen? Merkt euch den PIN gut – ohne ihn kommt niemand mehr ran.</p>
+    <button class="btn" id="newYes">Ja, neues Glas anlegen</button>
+    <button class="btn ghost" id="newNo">PIN nochmals eingeben</button>
+  </div>
+</div>
+
+<!-- ============ App ============ -->
+<main class="app" id="app" hidden>
+  <header class="top">
+    <div class="tabs" role="tablist" aria-label="Glas wählen">
+      <button class="tab" role="tab" data-u="mirvete"><span class="dot" style="background:var(--mir)"></span>Mirvete</button>
+      <button class="tab" role="tab" data-u="amar"><span class="dot" style="background:var(--amar)"></span>Amar</button>
+    </div>
+    <button class="iconbtn" id="menuBtn" aria-label="Menü">⋯</button>
+  </header>
+
+  <section class="card pair" id="pair" aria-label="Letzte Stimmung"></section>
+
+  <section class="card jarcard">
+    <div class="jarhead">
+      <h2 id="jarTitle">Mirvetes Glas</h2>
+      <div class="month"><button id="mPrev" aria-label="Vorheriger Monat">‹</button><span id="mLabel"></span><button id="mNext" aria-label="Nächster Monat">›</button></div>
+    </div>
+    <div class="jarwrap">
+      <canvas id="jar" width="300" height="340" aria-label="Stimmungsglas – antippen zum Schütteln"></canvas>
+      <div class="jarhint" id="jarHint" hidden>Noch leer diesen Monat</div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="statbar" id="statbar"></div>
+    <button class="btn addbtn" id="addBtn">＋ Meine Woche ins Glas legen</button>
+    <p class="subtle" id="sub"></p>
+  </section>
+
+  <section id="list" aria-live="polite"></section>
 </main>
-<script>
-(()=>{
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const f=document.querySelector('.float');
-  for(let i=0;i<14;i++){
-    const s=document.createElement('span');s.textContent='❤';
-    s.style.left=Math.random()*100+'vw';
-    s.style.fontSize=(10+Math.random()*18)+'px';
-    s.style.animationDuration=(9+Math.random()*10)+'s';
-    s.style.animationDelay=(-Math.random()*18)+'s';
+
+<!-- ============ Sheets ============ -->
+<div class="dim" id="composer" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cmpT">
+    <div class="grab"></div>
+    <h3 id="cmpT">Wie geht's dir diese Woche?</h3>
+    <div class="pick" id="pick"></div>
+    <textarea class="big" id="cmpText" maxlength="4000" placeholder="Was war los? Wie, wo, was … erzähl ✨"></textarea>
+    <button class="btn" id="cmpSave">Ins Glas legen</button>
+    <button class="btn ghost" id="cmpCancel">Abbrechen</button>
+  </div>
+</div>
+<div class="dim" id="menu" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Menü">
+    <div class="grab"></div>
+    <div class="menu">
+      <div class="lbl">Auf diesem Gerät bin ich</div>
+      <button data-me="mirvete"><span class="av mirvete">M</span>Mirvete <span id="meM"></span></button>
+      <button data-me="amar"><span class="av amar">A</span>Amar <span id="meA"></span></button>
+      <div class="lbl">Sicherung</div>
+      <button id="exportBtn">⬇️ Alles als Sicherungsdatei herunterladen</button>
+      <div class="lbl">Verbindung</div>
+      <button id="connInfo" disabled><span class="conn" id="connDot"></span><span id="connTxt">Online – alles wird gespeichert</span></button>
+      <button class="danger" id="logoutBtn">Auf diesem Gerät abmelden</button>
+      <button id="menuClose" style="justify-content:center">Schliessen</button>
+    </div>
+  </div>
+</div>
+<div class="dim" id="confirm" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cfT">
+    <div class="grab"></div>
+    <h3 id="cfT">Wirklich löschen?</h3>
+    <p class="subtle" id="cfText" style="margin-bottom:6px"></p>
+    <button class="btn" id="cfYes">Löschen</button>
+    <button class="btn ghost" id="cfNo">Abbrechen</button>
+  </div>
+</div>
+<div class="dim" id="emojis" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Emoji auswählen">
+    <div class="grab"></div>
+    <div class="ecats" id="ecats" role="tablist"></div>
+    <div class="egrid" id="egrid"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+/* =========================================================
+   Stimmungsglas für Mirvete & Amar
+   Daten: Firebase Firestore (Projekt "stimmungsglas", Region Zürich)
+   Zugang: gemeinsamer PIN -> SHA-256 -> Ordner in der Datenbank
+   ========================================================= */
+const FIREBASE = {
+  apiKey: "AIzaSyCAr8Q1XYCipy1nDvpC_YD3HIMiy7X5ayM",
+  authDomain: "stimmungsglas.firebaseapp.com",
+  projectId: "stimmungsglas",
+  storageBucket: "stimmungsglas.firebasestorage.app",
+  messagingSenderId: "510494518451",
+  appId: "1:510494518451:web:2f618be088b10e4b6cd4c6"
+};
+const SDK = 'https://www.gstatic.com/firebasejs/13.5.0/';
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const USERS = { mirvete: 'Mirvete', amar: 'Amar' };
+const ORDER = ['mirvete', 'amar'];
+const LS = 'stimmungsglas-v1';
+
+/* ---------- Stimmungen ---------- */
+const MOODS = {
+  schlimm:  { label: 'Schlimm',  base: '#9b5cf0', light: '#dcc6ff', dark: '#5b2aa8' },
+  schlecht: { label: 'Schlecht', base: '#4d7cf2', light: '#c2d3ff', dark: '#2443a8' },
+  okay:     { label: 'Okay',     base: '#2fc4dc', light: '#b2f0fa', dark: '#0f7d8c' },
+  gut:      { label: 'Gut',      base: '#39c97a', light: '#b4f2cf', dark: '#17864a' },
+  super:    { label: 'Super',    base: '#ff9a3c', light: '#ffd9ab', dark: '#c25610' },
+  verliebt: { label: 'Verliebt', base: '#ff5a8c', light: '#ffc9d8', dark: '#b8174a' }
+};
+const MKEYS = Object.keys(MOODS);
+
+function face(k) {
+  const d = MOODS[k].dark, st = `stroke="${d}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+  const eyes = `<circle cx="37" cy="45" r="4.6" fill="${d}"/><circle cx="63" cy="45" r="4.6" fill="${d}"/>`;
+  switch (k) {
+    case 'super': return `<path d="M29 45q7-8 14 0M57 45q7-8 14 0" ${st}/><path d="M31 57q19 24 38 0z" fill="${d}"/><path d="M40 66q10 6 20 0" stroke="#ff8a8a" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>`;
+    case 'gut': return eyes + `<path d="M35 60q15 13 30 0" ${st}/>`;
+    case 'okay': return eyes + `<path d="M37 64h26" ${st}/>`;
+    case 'schlecht': return eyes + `<path d="M35 69q15-12 30 0" ${st}/><path d="M28 36l10 4M72 36l-10 4" stroke="${d}" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+    case 'schlimm': return `<path d="M31 39l9 6-9 6M69 39l-9 6 9 6" ${st}/><path d="M33 70q5-7 10 0t10 0t10 0" ${st}/><path d="M27 52q-4 8 0 12q4-4 0-12z" fill="#7fd0ff"/>`;
+    case 'verliebt': return `<path d="M37 51c-9-6-11-10-11-13a5 5 0 0 1 11-2a5 5 0 0 1 11 2c0 3-2 7-11 13z" fill="${d}"/><path d="M63 51c-9-6-11-10-11-13a5 5 0 0 1 11-2a5 5 0 0 1 11 2c0 3-2 7-11 13z" fill="${d}"/><path d="M36 61q14 14 28 0" ${st}/>`;
+  }
+  return eyes;
+}
+function ballInner(k, id) {
+  const m = MOODS[k];
+  return `<defs><radialGradient id="${id}" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="${m.light}"/><stop offset=".55" stop-color="${m.base}"/><stop offset="1" stop-color="${m.dark}" stop-opacity=".95"/></radialGradient></defs>
+  <circle cx="50" cy="50" r="47" fill="url(#${id})"/>
+  <circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+  <g opacity=".78">${face(k)}</g>
+  <ellipse cx="33" cy="24" rx="13" ry="7.5" fill="#fff" opacity=".6" transform="rotate(-28 33 24)"/>
+  <circle cx="72" cy="74" r="4" fill="#fff" opacity=".25"/>`;
+}
+let gid = 0;
+const ballSVG = (k, cls = '') => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${ballInner(k, 'b' + (gid++))}</svg>`;
+// Bilder für das Glas (Canvas)
+const BALLIMG = {};
+const ballImgReady = Promise.all(MKEYS.map(k => new Promise(res => {
+  const img = new Image();
+  img.onload = () => { BALLIMG[k] = img; res(); };
+  img.onerror = res;
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200">${ballInner(k, 'g')}</svg>`);
+})));
+
+/* ---------- Zeit ---------- */
+const pad = n => String(n).padStart(2, '0');
+const isoWeek = d => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return { y: t.getUTCFullYear(), w: Math.ceil(((t - y) / 864e5 + 1) / 7) }; };
+const monday = d => { const m = new Date(d); m.setHours(0, 0, 0, 0); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return m; };
+function when(ms) {
+  const d = new Date(ms), now = new Date(), diff = (now - d) / 1000;
+  const hm = pad(d.getHours()) + ':' + pad(d.getMinutes());
+  if (diff < 60) return 'gerade eben';
+  if (diff < 3600) return 'vor ' + Math.floor(diff / 60) + ' Min.';
+  if (d.toDateString() === now.toDateString()) return 'heute ' + hm;
+  const y = new Date(now); y.setDate(now.getDate() - 1);
+  if (d.toDateString() === y.toDateString()) return 'gestern ' + hm;
+  if (diff < 6 * 86400) return d.toLocaleDateString('de-CH', { weekday: 'short' }) + ' ' + hm;
+  return d.toLocaleDateString('de-CH', { day: 'numeric', month: 'short' }) + (d.getFullYear() !== now.getFullYear() ? ' ' + d.getFullYear() : '') + ', ' + hm;
+}
+
+/* ---------- Zustand ---------- */
+let local = {}; try { local = JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) {}
+const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify(local)); } catch (e) {} };
+const S = {
+  view: 'mirvete',            // startet immer bei Mirvete
+  month: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
+  entries: [], comments: [],
+  open: new Set(), drafts: {}, loaded: false
+};
+const me = () => local.me;
+
+/* ---------- Herzen im Hintergrund ---------- */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const f = $('.float');
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('span'); s.textContent = '❤';
+    s.style.left = Math.random() * 100 + 'vw'; s.style.fontSize = (10 + Math.random() * 18) + 'px';
+    s.style.animationDuration = (9 + Math.random() * 10) + 's'; s.style.animationDelay = (-Math.random() * 18) + 's';
     f.appendChild(s);
   }
 })();
+
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); };
+
+/* ---------- Datenbank ---------- */
+async function sha(text) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+let api;
+async function firebaseApi() {
+  const A = await import(SDK + 'firebase-app.js');
+  const F = await import(SDK + 'firebase-firestore.js');
+  const app = A.initializeApp(FIREBASE);
+  let db;
+  try { db = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) }); }
+  catch (e) { db = F.getFirestore(app); }
+  let space = null;
+  const col = n => F.collection(db, 'spaces', space, n);
+  const snapList = (n, cb) => F.onSnapshot(col(n), { includeMetadataChanges: true }, s => {
+    cb(s.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }) })), s.metadata);
+  }, e => { console.error(e); toast('Verbindungsproblem: ' + (e.code || e.message)); });
+  return {
+    async exists(h) { const d = await F.getDoc(F.doc(db, 'spaces', h)); return d.exists(); },
+    async create(h) { await F.setDoc(F.doc(db, 'spaces', h), { created: F.serverTimestamp() }); },
+    use(h) { space = h; },
+    onEntries: cb => snapList('entries', cb),
+    onComments: cb => snapList('comments', cb),
+    addEntry: d => F.addDoc(col('entries'), { ...d, createdAt: F.serverTimestamp() }),
+    editEntry: (id, d) => F.updateDoc(F.doc(col('entries'), id), { ...d, editedAt: Date.now() }),
+    delEntry: id => F.deleteDoc(F.doc(col('entries'), id)),
+    addComment: d => F.addDoc(col('comments'), { ...d, createdAt: F.serverTimestamp() }),
+    delComment: id => F.deleteDoc(F.doc(col('comments'), id)),
+    react: (kind, id, emoji, user, on) => F.updateDoc(F.doc(col(kind), id), new F.FieldPath('reactions', emoji), on ? F.arrayUnion(user) : F.arrayRemove(user))
+  };
+}
+// Testmodus ohne Internet (nur für automatische Tests)
+function mockApi() {
+  const spaces = new Set(), data = { entries: new Map(), comments: new Map() }, subs = { entries: [], comments: [] };
+  let n = 0; const fire = k => subs[k].forEach(cb => cb([...data[k].values()].map(x => structuredClone(x)), { hasPendingWrites: false, fromCache: false }));
+  const tick = k => setTimeout(() => fire(k), 10);
+  return {
+    async exists(h) { return spaces.has(h); }, async create(h) { spaces.add(h); }, use() {},
+    onEntries(cb) { subs.entries.push(cb); tick('entries'); }, onComments(cb) { subs.comments.push(cb); tick('comments'); },
+    async addEntry(d) { const id = 'e' + (++n); data.entries.set(id, { id, ...d }); tick('entries'); },
+    async editEntry(id, d) { Object.assign(data.entries.get(id), d); tick('entries'); },
+    async delEntry(id) { data.entries.delete(id); tick('entries'); },
+    async addComment(d) { const id = 'c' + (++n); data.comments.set(id, { id, ...d }); tick('comments'); },
+    async delComment(id) { data.comments.delete(id); tick('comments'); },
+    async react(kind, id, emoji, user, on) { const x = data[kind].get(id); x.reactions = x.reactions || {}; const a = new Set(x.reactions[emoji] || []); on ? a.add(user) : a.delete(user); x.reactions[emoji] = [...a]; tick(kind); }
+  };
+}
+
+/* ---------- Startbild ---------- */
+let splashDone;
+const splashGone = new Promise(r => splashDone = r);
+function hideSplash() { $('#splash').classList.add('out'); splashDone(); }
+$('#splash').addEventListener('click', hideSplash);
+$('#splash').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') hideSplash(); });
+setTimeout(hideSplash, 3200);
+
+/* ---------- Einrichtung ---------- */
+let pendingHash = null;
+function showStep(id) { ['#stepWho', '#stepPin', '#stepNew'].forEach(s => $(s).hidden = s !== id); if (id === '#stepPin') setTimeout(() => $('#pin').focus(), 50); }
+$$('.whobtn').forEach(b => b.addEventListener('click', () => { local.me = b.dataset.who; saveLocal(); showStep('#stepPin'); }));
+$('#pinBack').addEventListener('click', () => showStep('#stepWho'));
+$('#stepPin').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pin = $('#pin').value.trim();
+  if (!/^\d{4,12}$/.test(pin)) { $('#pinErr').textContent = 'Bitte 4 bis 12 Ziffern eingeben.'; return; }
+  $('#pinErr').textContent = ''; $('#pinGo').disabled = true; $('#pinGo').textContent = 'Prüfe …';
+  try {
+    const h = await sha('stimmungsglas|' + pin);
+    if (await api.exists(h)) { local.space = h; saveLocal(); start(); }
+    else { pendingHash = h; showStep('#stepNew'); }
+  } catch (err) { console.error(err); $('#pinErr').textContent = 'Keine Verbindung. Bitte Internet prüfen.'; }
+  $('#pinGo').disabled = false; $('#pinGo').textContent = 'Weiter';
+});
+$('#newYes').addEventListener('click', async () => {
+  $('#newYes').disabled = true;
+  try { await api.create(pendingHash); local.space = pendingHash; saveLocal(); start(); toast('Euer Glas ist bereit ❤'); }
+  catch (err) { console.error(err); toast('Konnte das Glas nicht anlegen.'); }
+  $('#newYes').disabled = false;
+});
+$('#newNo').addEventListener('click', () => { $('#pin').value = ''; showStep('#stepPin'); });
+
+/* ---------- Glas (Canvas mit Physik) ---------- */
+const cv = $('#jar'), ctx = cv.getContext('2d');
+const W = 300, H = 340;
+const J = { L: 37, R: 263, B: 313, rc: 52, shoulder: 118, nL: 77, nR: 223 };
+let balls = [], running = false, still = 0;
+function sizeCanvas() {
+  const dpr = Math.min(3, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function jarPath() {
+  const p = new Path2D();
+  p.moveTo(72, 58); p.lineTo(72, 74);
+  p.bezierCurveTo(72, 96, 30, 98, 30, 132);
+  p.lineTo(30, 262); p.quadraticCurveTo(30, 320, 88, 320);
+  p.lineTo(212, 320); p.quadraticCurveTo(270, 320, 270, 262);
+  p.lineTo(270, 132); p.bezierCurveTo(270, 98, 228, 96, 228, 74);
+  p.lineTo(228, 58);
+  return p;
+}
+const JAR = jarPath();
+function drawJarBack() {
+  ctx.clearRect(0, 0, W, H);
+  // Schatten
+  ctx.save(); ctx.fillStyle = 'rgba(120,60,50,.12)'; ctx.beginPath(); ctx.ellipse(150, 326, 112, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  // Glas
+  const g = ctx.createLinearGradient(30, 0, 270, 0);
+  g.addColorStop(0, 'rgba(255,255,255,.72)'); g.addColorStop(.18, 'rgba(240,248,255,.42)');
+  g.addColorStop(.6, 'rgba(235,245,255,.3)'); g.addColorStop(1, 'rgba(255,255,255,.66)');
+  ctx.fillStyle = g; ctx.fill(JAR);
+  const v = ctx.createLinearGradient(0, 60, 0, 320);
+  v.addColorStop(0, 'rgba(255,255,255,0)'); v.addColorStop(1, 'rgba(200,220,240,.25)');
+  ctx.fillStyle = v; ctx.fill(JAR);
+}
+function drawJarFront() {
+  ctx.save();
+  ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.stroke(JAR);
+  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(150,170,190,.35)'; ctx.stroke(JAR);
+  ctx.clip(JAR);
+  // Glanzstreifen
+  let s = ctx.createLinearGradient(44, 0, 70, 0);
+  s.addColorStop(0, 'rgba(255,255,255,0)'); s.addColorStop(.5, 'rgba(255,255,255,.75)'); s.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = s; ctx.beginPath(); ctx.roundRect(44, 130, 26, 160, 13); ctx.fill();
+  s = ctx.createLinearGradient(236, 0, 254, 0);
+  s.addColorStop(0, 'rgba(255,255,255,0)'); s.addColorStop(.5, 'rgba(255,255,255,.45)'); s.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = s; ctx.beginPath(); ctx.roundRect(236, 150, 18, 110, 9); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(96, 108, 22, 6, -.5, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  // Deckel
+  const lg = ctx.createLinearGradient(0, 22, 0, 60);
+  lg.addColorStop(0, '#f4f4f6'); lg.addColorStop(.45, '#b9bcc4'); lg.addColorStop(.55, '#a3a7b0'); lg.addColorStop(1, '#d9dbe0');
+  ctx.fillStyle = lg; ctx.beginPath(); ctx.roundRect(64, 24, 172, 34, 10); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.roundRect(72, 28, 156, 5, 3); ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,.08)'; ctx.lineWidth = 1;
+  for (let x = 80; x < 228; x += 8) { ctx.beginPath(); ctx.moveTo(x, 38); ctx.lineTo(x, 54); ctx.stroke(); }
+}
+function radiusFor(n) { return n <= 8 ? 26 : Math.max(11, 26 * Math.sqrt(8 / n)); }
+function setBalls(list, animate) {
+  const r = radiusFor(list.length);
+  const keep = new Map(balls.map(b => [b.id, b]));
+  balls = list.map((e, i) => {
+    const old = keep.get(e.id);
+    if (old && !animate) { old.r = r; old.mood = e.mood; return old; }
+    const x = 150 + (Math.random() - .5) * 90, y = animate ? -30 - i * 34 : 60;
+    return { id: e.id, mood: e.mood, x, y, px: x + (Math.random() - .5) * 2, py: y - 2, r, a: Math.random() * 6.28, pa: 0 };
+  });
+  kick();
+}
+function dropBall(e) { const r = radiusFor(balls.length + 1); balls.forEach(b => b.r = r); const x = 150 + (Math.random() - .5) * 60; balls.push({ id: e.id, mood: e.mood, x, y: 20, px: x, py: 18, r, a: 0, pa: 0 }); kick(); }
+function shake() { balls.forEach(b => { b.py = b.y + 6 + Math.random() * 8; b.px = b.x + (Math.random() - .5) * 10; }); kick(); }
+function kick() { still = 0; if (!running) { running = true; requestAnimationFrame(step); } }
+function constrain(b) {
+  const r = b.r;
+  if (b.y < J.shoulder) { // Hals
+    if (b.x - r < J.nL) b.x = J.nL + r; if (b.x + r > J.nR) b.x = J.nR - r;
+  } else {
+    if (b.x - r < J.L) b.x = J.L + r; if (b.x + r > J.R) b.x = J.R - r;
+  }
+  if (b.y + r > J.B) b.y = J.B - r;
+  // runde Ecken unten
+  for (const cx of [J.L + J.rc, J.R - J.rc]) {
+    const cy = J.B - J.rc;
+    if (b.y > cy && ((cx < 150 && b.x < cx) || (cx > 150 && b.x > cx))) {
+      const dx = b.x - cx, dy = b.y - cy, d = Math.hypot(dx, dy), max = J.rc - r;
+      if (d > max) { b.x = cx + dx / d * max; b.y = cy + dy / d * max; }
+    }
+  }
+}
+function step() {
+  const G = .42, damp = .992;
+  let energy = 0;
+  for (const b of balls) {
+    const vx = (b.x - b.px) * damp, vy = (b.y - b.py) * damp;
+    b.px = b.x; b.py = b.y; b.x += vx; b.y += vy + G;
+    b.a += vx / b.r;
+  }
+  for (let it = 0; it < 4; it++) {
+    for (let i = 0; i < balls.length; i++) {
+      const a = balls[i];
+      for (let j = i + 1; j < balls.length; j++) {
+        const b = balls[j], dx = b.x - a.x, dy = b.y - a.y, min = a.r + b.r, d2 = dx * dx + dy * dy;
+        if (d2 < min * min && d2 > .0001) { const d = Math.sqrt(d2), o = (min - d) / 2, nx = dx / d, ny = dy / d; a.x -= nx * o; a.y -= ny * o; b.x += nx * o; b.y += ny * o; }
+      }
+      constrain(a);
+    }
+  }
+  for (const b of balls) energy += Math.abs(b.x - b.px) + Math.abs(b.y - b.py);
+  draw();
+  still = energy < .05 * Math.max(1, balls.length) ? still + 1 : 0;
+  if (still > 40) { running = false; return; }
+  requestAnimationFrame(step);
+}
+function draw() {
+  drawJarBack();
+  ctx.save(); ctx.clip(JAR);
+  for (const b of balls) {
+    const img = BALLIMG[b.mood];
+    ctx.save(); ctx.translate(b.x, b.y);
+    ctx.fillStyle = 'rgba(80,40,40,.12)'; ctx.beginPath(); ctx.ellipse(0, b.r * .92, b.r * .8, b.r * .22, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.rotate(Math.sin(b.a) * .35);
+    if (img) ctx.drawImage(img, -b.r, -b.r, b.r * 2, b.r * 2);
+    else { ctx.fillStyle = MOODS[b.mood]?.base || '#ccc'; ctx.beginPath(); ctx.arc(0, 0, b.r, 0, 7); ctx.fill(); }
+    ctx.restore();
+  }
+  ctx.restore();
+  drawJarFront();
+}
+cv.addEventListener('click', shake);
+
+/* ---------- Darstellung ---------- */
+const monthEntries = u => S.entries.filter(e => e.user === u && (() => { const d = new Date(e.at); return d.getFullYear() === S.month.getFullYear() && d.getMonth() === S.month.getMonth(); })()).sort((a, b) => a.at - b.at);
+const latest = u => S.entries.filter(e => e.user === u).sort((a, b) => b.at - a.at)[0];
+let lastJarKey = '';
+
+function render(opts = {}) {
+  const u = S.view, mine = u === me();
+  $$('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.u === u));
+  $('#jarTitle').textContent = (u === 'mirvete' ? 'Mirvetes' : 'Amars') + ' Glas';
+  $('#mLabel').textContent = S.month.toLocaleDateString('de-CH', { month: 'long', year: 'numeric' });
+  const now = new Date(); $('#mNext').disabled = S.month.getFullYear() === now.getFullYear() && S.month.getMonth() === now.getMonth();
+  $('#mNext').style.opacity = $('#mNext').disabled ? .3 : 1;
+
+  // Paar-Karte
+  $('#pair').innerHTML = ORDER.map(p => {
+    const l = latest(p);
+    return `<button class="pcell" data-u="${p}" aria-current="${p === u}"><span class="pn">${USERS[p]}${p === me() ? ' · ich' : ''}</span>${l ? ballSVG(l.mood, 'pb') : `<svg class="pb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(59,42,36,.18)" stroke-width="4" stroke-dasharray="8 8"/></svg>`}<b>${l ? MOODS[l.mood].label : 'Noch nichts'}</b><small>${l ? when(l.at) : 'leeres Glas'}</small></button>`;
+  }).join('');
+  $$('.pcell').forEach(b => b.addEventListener('click', () => switchView(b.dataset.u)));
+
+  // Glas
+  const list = monthEntries(u);
+  const key = u + '|' + S.month.getTime();
+  if (key !== lastJarKey || opts.forceJar) { setBalls(list, true); lastJarKey = key; }
+  else {
+    const ids = new Set(balls.map(b => b.id)), newOnes = list.filter(e => !ids.has(e.id));
+    const removed = balls.some(b => !list.find(e => e.id === b.id));
+    if (removed) { balls = balls.filter(b => list.find(e => e.id === b.id)); kick(); }
+    balls.forEach(b => { const e = list.find(x => x.id === b.id); if (e) b.mood = e.mood; });
+    newOnes.forEach(dropBall);
+    if (!newOnes.length) kick();
+  }
+  $('#jarHint').hidden = list.length > 0;
+
+  // Legende mit Zählern
+  const cnt = Object.fromEntries(MKEYS.map(k => [k, list.filter(e => e.mood === k).length]));
+  $('#legend').innerHTML = MKEYS.map(k => `<button class="mood" data-m="${k}" ${mine ? '' : 'disabled'} aria-label="${MOODS[k].label}${mine ? ' eintragen' : ''}">${ballSVG(k)}${MOODS[k].label}<span class="cnt">${cnt[k]}</span></button>`).join('');
+  if (mine) $$('#legend .mood').forEach(b => b.addEventListener('click', () => openComposer(null, b.dataset.m)));
+  const tot = list.length || 1;
+  $('#statbar').innerHTML = list.length ? MKEYS.map(k => `<i style="width:${cnt[k] / tot * 100}%;background:${MOODS[k].base}" title="${MOODS[k].label}: ${cnt[k]}"></i>`).join('') : '';
+  $('#addBtn').hidden = !mine;
+  $('#sub').textContent = mine ? 'Tippe auf eine Kugel oder den Knopf – und aufs Glas zum Schütteln.' : `Das ist ${USERS[u]}s Glas. Unten kannst du kommentieren und reagieren ❤`;
+
+  renderList(list.slice().reverse());
+}
+
+function reactionsHTML(kind, item) {
+  const r = item.reactions || {};
+  const chips = Object.entries(r).filter(([, a]) => a && a.length).map(([emo, a]) =>
+    `<button class="chip${a.includes(me()) ? ' mine' : ''}" data-react="${kind}|${item.id}|${esc(emo)}" title="${a.map(x => USERS[x]).join(' & ')}">${emo}<small>${a.length > 1 ? a.length : esc(USERS[a[0]]?.[0] || '')}</small></button>`).join('');
+  return chips + `<button class="chip add" data-addreact="${kind}|${item.id}" aria-label="Reagieren">＋🙂</button>`;
+}
+
+function renderList(list) {
+  const el = $('#list');
+  // Fokus und Entwürfe merken
+  const act = document.activeElement, focusId = act?.dataset?.cin, sel = focusId ? [act.selectionStart, act.selectionEnd] : null;
+  if (!list.length) { el.innerHTML = `<div class="card empty">${S.view === me() ? 'Noch keine Einträge diesen Monat.<br>Leg deine erste Kugel ins Glas ✨' : `${USERS[S.view]} hat diesen Monat noch nichts eingetragen.`}</div>`; return; }
+  let html = '', lastW = '';
+  for (const e of list) {
+    const d = new Date(e.at), wk = isoWeek(d), wkKey = wk.y + '-' + wk.w;
+    if (wkKey !== lastW) {
+      const mo = monday(d), su = new Date(mo); su.setDate(mo.getDate() + 6);
+      html += `<div class="week">KW ${wk.w} · ${mo.getDate()}.${mo.getMonth() !== su.getMonth() ? (mo.getMonth() + 1) + '.' : ''}–${su.getDate()}.${su.getMonth() + 1}.</div>`;
+      lastW = wkKey;
+    }
+    const cms = S.comments.filter(c => c.entryId === e.id).sort((a, b) => a.at - b.at);
+    const open = S.open.has(e.id);
+    html += `<article class="card entry" data-id="${e.id}">
+      <div class="ehead">${ballSVG(e.mood)}<div><b>${MOODS[e.mood]?.label || ''}</b><small>${esc(USERS[e.user])} · ${when(e.at)}${e.editedAt ? ' · bearbeitet' : ''}</small></div><span class="sp"></span>
+      ${e.user === me() ? `<button class="more" data-edit="${e.id}" aria-label="Bearbeiten">✎</button><button class="more" data-del="${e.id}" aria-label="Löschen">🗑</button>` : ''}</div>
+      ${e.text ? `<div class="etext">${esc(e.text)}</div>` : ''}
+      <div class="reacts">${reactionsHTML('entries', e)}<button class="chip cm" data-toggle="${e.id}">💬 ${cms.length || ''} ${cms.length === 1 ? 'Kommentar' : 'Kommentare'}</button></div>
+      ${open ? `<div class="comments">${cms.map(c => `<div class="cmt"><span class="av ${c.user}">${esc(USERS[c.user]?.[0])}</span><div><div class="bubble"><div class="who2">${esc(USERS[c.user])}<small>${when(c.at)}</small>${c.user === me() ? `<button class="cdel" data-cdel="${c.id}">löschen</button>` : ''}</div><div class="t">${esc(c.text)}</div></div><div class="reacts">${reactionsHTML('comments', c)}</div></div></div>`).join('')}
+        <div class="cform"><textarea rows="1" data-cin="${e.id}" maxlength="2000" placeholder="Kommentieren als ${esc(USERS[me()])} …">${esc(S.drafts[e.id] || '')}</textarea><button class="send" data-send="${e.id}" aria-label="Senden">➤</button></div></div>` : ''}
+    </article>`;
+  }
+  el.innerHTML = html;
+  if (focusId) { const t = el.querySelector(`[data-cin="${focusId}"]`); if (t) { t.focus(); t.setSelectionRange(...sel); } }
+}
+
+/* ---------- Ereignisse in der Liste ---------- */
+$('#list').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const d = t.dataset;
+  if (d.toggle) { S.open.has(d.toggle) ? S.open.delete(d.toggle) : S.open.add(d.toggle); render(); if (S.open.has(d.toggle)) setTimeout(() => $(`[data-cin="${d.toggle}"]`)?.focus(), 30); }
+  else if (d.react) { const [k, id, emo] = d.react.split('|'); toggleReact(k, id, emo); }
+  else if (d.addreact) { const [k, id] = d.addreact.split('|'); openQuick(t, k, id); }
+  else if (d.send) sendComment(d.send);
+  else if (d.edit) openComposer(S.entries.find(x => x.id === d.edit));
+  else if (d.del) ask('Diese Kugel und alle Kommentare dazu werden gelöscht.', async () => {
+    const id = d.del; await api.delEntry(id); for (const c of S.comments.filter(c => c.entryId === id)) await api.delComment(c.id); toast('Gelöscht');
+  });
+  else if (d.cdel) ask('Dieser Kommentar wird gelöscht.', async () => { await api.delComment(d.cdel); });
+});
+$('#list').addEventListener('input', e => {
+  const t = e.target; if (!t.dataset.cin) return;
+  S.drafts[t.dataset.cin] = t.value; t.style.height = 'auto'; t.style.height = Math.min(120, t.scrollHeight) + 'px';
+});
+$('#list').addEventListener('keydown', e => {
+  if (e.target.dataset.cin && e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); sendComment(e.target.dataset.cin); }
+});
+async function sendComment(id) {
+  const text = (S.drafts[id] || '').trim(); if (!text) return;
+  S.drafts[id] = '';
+  const t = $(`[data-cin="${id}"]`); if (t) t.value = '';
+  try { await api.addComment({ entryId: id, user: me(), text, at: Date.now(), reactions: {} }); }
+  catch (err) { console.error(err); S.drafts[id] = text; toast('Kommentar nicht gesendet – Verbindung prüfen'); }
+}
+async function toggleReact(kind, id, emo) {
+  const item = (kind === 'entries' ? S.entries : S.comments).find(x => x.id === id); if (!item) return;
+  const on = !((item.reactions || {})[emo] || []).includes(me());
+  try { await api.react(kind, id, emo, me(), on); } catch (err) { console.error(err); toast('Reaktion nicht gespeichert'); }
+}
+
+/* ---------- Emojis ---------- */
+const QUICK = ['❤️', '😍', '🥰', '😂', '🥺', '🤗', '👍'];
+const ECATS = {
+  'Lieblinge': '❤️ 😍 🥰 😘 🤗 😂 🥺 👍 🫶 💕 ✨ 🦌',
+  'Herzen': '❤️ 🧡 💛 💚 💙 💜 🤎 🖤 🤍 🩷 🩵 💕 💞 💓 💗 💖 💘 💝 ❤️‍🔥 ❤️‍🩹 💌 💋 💟 ♥️',
+  'Gesichter': '😀 😃 😄 😁 😆 😅 🤣 😂 🙂 😉 😊 😇 🥰 😍 🤩 😘 😗 😚 😙 🥲 😋 😛 😜 🤪 😝 🤗 🤭 🫢 🤫 🤔 🫡 🤐 🤨 😐 😑 😶 🫥 😏 😒 🙄 😬 😮‍💨 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🥵 🥶 🥴 😵‍💫 🤯 🤠 🥳 🥸 😎 🤓 🧐 😕 🫤 😟 🙁 😮 😯 😲 😳 🥺 🥹 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 💀 🙈 🙉 🙊',
+  'Gesten': '👍 👎 👏 🙌 🫶 👐 🤲 🤝 🙏 ✌️ 🤞 🫰 🤟 🤘 👌 🤌 👋 💪 ☝️ 👆 👇 👈 👉 🫵 ✍️ 💅 🫂 💏 💑',
+  'Tiere': '🦌 🐶 🐱 🐰 🐹 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐥 🐧 🦋 🐝 🐞 🦄 🐬 🐳 🐢 🦊 🐿️ 🦔 🐾',
+  'Natur': '🌸 🌷 🌹 🥀 🌺 🌻 🌼 💐 🍀 🌿 🌈 ☀️ 🌤️ 🌧️ ⛈️ 🌙 ⭐ 🌟 ✨ ⚡ 🔥 ❄️ ☃️ 🌊 🍂',
+  'Essen': '🍓 🍒 🍑 🍉 🍋 🍌 🍕 🍔 🍟 🌮 🍣 🍝 🥐 🍩 🍪 🎂 🍰 🧁 🍫 🍬 🍿 ☕ 🧋 🍵 🥂 🍷',
+  'Sonstiges': '🎉 🎊 🎁 🎈 💯 💤 💫 💭 💬 🏠 ✈️ 🚗 🎵 🎶 📸 💍 👑 🧸 🎀 📚 💼 🏋️ ⚽ 🎮 🛍️ 💸 🙃'
+};
+let quickEl = null, emojiTarget = null, quickY = 0;
+function closeQuick() { quickEl?.remove(); quickEl = null; }
+function openQuick(anchor, kind, id) {
+  closeQuick(); emojiTarget = { kind, id }; quickY = scrollY;
+  quickEl = document.createElement('div'); quickEl.className = 'quick'; quickEl.setAttribute('role', 'menu');
+  quickEl.innerHTML = QUICK.map(q => `<button data-q="${q}" aria-label="${q}">${q}</button>`).join('') + `<button class="plus" data-q="+" aria-label="Mehr Emojis">＋</button>`;
+  document.body.appendChild(quickEl);
+  const r = anchor.getBoundingClientRect(), w = quickEl.offsetWidth, h = quickEl.offsetHeight;
+  let top = r.top - h - 8; if (top < 8) top = r.bottom + 8;
+  quickEl.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; quickEl.style.top = top + 'px';
+  quickEl.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    const q = b.dataset.q; closeQuick();
+    if (q === '+') openEmojiSheet(); else pickEmoji(q);
+  });
+}
+document.addEventListener('pointerdown', e => { if (quickEl && !quickEl.contains(e.target) && !e.target.closest('[data-addreact]')) closeQuick(); });
+addEventListener('scroll', () => { if (quickEl && Math.abs(scrollY - quickY) > 60) closeQuick(); }, { passive: true });
+function pickEmoji(q) {
+  const { kind, id } = emojiTarget || {}; if (!id) return;
+  const item = (kind === 'entries' ? S.entries : S.comments).find(x => x.id === id);
+  if (((item?.reactions || {})[q] || []).includes(me())) return;
+  toggleReact(kind, id, q);
+}
+let ecat = 'Lieblinge';
+function renderEmojiSheet() {
+  $('#ecats').innerHTML = Object.keys(ECATS).map(c => `<button role="tab" aria-selected="${c === ecat}" data-c="${c}">${c}</button>`).join('');
+  $('#egrid').innerHTML = ECATS[ecat].split(' ').map(q => `<button data-e="${q}" aria-label="${q}">${q}</button>`).join('');
+}
+function openEmojiSheet() { renderEmojiSheet(); openSheet('#emojis'); }
+$('#ecats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ecat = b.dataset.c; renderEmojiSheet(); });
+$('#egrid').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; closeSheet('#emojis'); pickEmoji(b.dataset.e); });
+
+/* ---------- Sheets ---------- */
+function openSheet(id) { const s = $(id); s.classList.add('on'); s.setAttribute('aria-hidden', 'false'); }
+function closeSheet(id) { const s = $(id); s.classList.remove('on'); s.setAttribute('aria-hidden', 'true'); }
+$$('.dim').forEach(d => d.addEventListener('click', e => { if (e.target === d) closeSheet('#' + d.id); }));
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeQuick(); $$('.dim.on').forEach(d => closeSheet('#' + d.id)); } });
+
+let editing = null, pickMood = null;
+function openComposer(entry, mood) {
+  editing = entry || null; pickMood = entry ? entry.mood : (mood || null);
+  $('#cmpT').textContent = entry ? 'Eintrag bearbeiten' : 'Wie geht\'s dir diese Woche?';
+  $('#cmpSave').textContent = entry ? 'Speichern' : 'Ins Glas legen';
+  $('#cmpText').value = entry ? (entry.text || '') : (S.drafts.__new || '');
+  $('#pick').innerHTML = MKEYS.slice().reverse().map(k => `<button data-m="${k}" aria-pressed="${k === pickMood}">${ballSVG(k)}${MOODS[k].label}</button>`).join('');
+  openSheet('#composer');
+}
+$('#pick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pickMood = b.dataset.m; $$('#pick button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+$('#cmpText').addEventListener('input', e => { if (!editing) S.drafts.__new = e.target.value; });
+$('#cmpCancel').addEventListener('click', () => closeSheet('#composer'));
+$('#cmpSave').addEventListener('click', async () => {
+  if (!pickMood) { toast('Wähle zuerst eine Stimmung 🙂'); return; }
+  const text = $('#cmpText').value.trim();
+  $('#cmpSave').disabled = true;
+  try {
+    if (editing) { await api.editEntry(editing.id, { mood: pickMood, text }); toast('Gespeichert'); }
+    else {
+      await api.addEntry({ user: me(), mood: pickMood, text, at: Date.now(), reactions: {} });
+      S.drafts.__new = ''; S.month = new Date(new Date().getFullYear(), new Date().getMonth(), 1); S.view = me();
+      toast('In dein Glas gelegt ✨');
+      scrollTo({ top: Math.max(0, $('.jarcard').offsetTop - 70), behavior: 'smooth' });
+    }
+    closeSheet('#composer');
+  } catch (err) { console.error(err); toast('Nicht gespeichert – Verbindung prüfen'); }
+  $('#cmpSave').disabled = false;
+});
+$('#addBtn').addEventListener('click', () => openComposer());
+
+let askFn = null;
+function ask(text, fn) { $('#cfText').textContent = text; askFn = fn; openSheet('#confirm'); }
+$('#cfYes').addEventListener('click', async () => { closeSheet('#confirm'); try { await askFn?.(); } catch (err) { console.error(err); toast('Löschen hat nicht geklappt'); } });
+$('#cfNo').addEventListener('click', () => closeSheet('#confirm'));
+
+/* ---------- Menü ---------- */
+$('#menuBtn').addEventListener('click', () => { $('#meM').textContent = me() === 'mirvete' ? '✓' : ''; $('#meA').textContent = me() === 'amar' ? '✓' : ''; openSheet('#menu'); });
+$('#menuClose').addEventListener('click', () => closeSheet('#menu'));
+$$('[data-me]').forEach(b => b.addEventListener('click', () => { local.me = b.dataset.me; saveLocal(); closeSheet('#menu'); render(); toast('Du bist jetzt ' + USERS[me()]); }));
+$('#exportBtn').addEventListener('click', () => {
+  const data = { exportiert: new Date().toISOString(), eintraege: S.entries, kommentare: S.comments };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  a.download = 'Stimmungsglas-Sicherung-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); a.remove(); toast('Sicherung heruntergeladen');
+});
+$('#logoutBtn').addEventListener('click', () => ask('Der PIN wird auf diesem Gerät vergessen. Eure Einträge bleiben online gespeichert.', async () => { delete local.space; saveLocal(); location.reload(); }));
+
+/* ---------- Navigation ---------- */
+function switchView(u) { if (u === S.view) return; S.view = u; render(); }
+$$('.tab').forEach(t => t.addEventListener('click', () => switchView(t.dataset.u)));
+$('#mPrev').addEventListener('click', () => { S.month = new Date(S.month.getFullYear(), S.month.getMonth() - 1, 1); render(); });
+$('#mNext').addEventListener('click', () => { if ($('#mNext').disabled) return; S.month = new Date(S.month.getFullYear(), S.month.getMonth() + 1, 1); render(); });
+
+/* ---------- Start ---------- */
+let started = false;
+async function start() {
+  if (started) return; started = true;
+  $('#setup').hidden = true; $('#app').hidden = false;
+  sizeCanvas(); await ballImgReady;
+  api.use(local.space);
+  api.onEntries((list, meta) => {
+    S.entries = list.filter(e => MOODS[e.mood] && USERS[e.user]).map(e => ({ ...e, at: e.at || e.createdAt?.toMillis?.() || Date.now() }));
+    const first = !S.loaded; S.loaded = true; render({ forceJar: first });
+    $('#connDot').className = 'conn' + (meta?.fromCache ? ' off' : '');
+    $('#connTxt').textContent = meta?.fromCache ? 'Offline – wird gespeichert, sobald Internet da ist' : 'Online – alles wird gespeichert';
+  });
+  api.onComments(list => { S.comments = list.map(c => ({ ...c, at: c.at || Date.now() })); if (S.loaded) render(); });
+  render({ forceJar: true });
+}
+(async () => {
+  try { api = window.__MOCK_DB__ ? mockApi() : await firebaseApi(); }
+  catch (err) { console.error(err); toast('Konnte nicht verbinden. Bitte Seite neu laden.'); return; }
+  await splashGone;
+  if (local.space && local.me) start();
+  else { $('#setup').hidden = false; showStep(local.me ? '#stepPin' : '#stepWho'); }
+})();
+setInterval(() => { if (started && !document.hidden && !document.activeElement?.dataset?.cin) render(); }, 60000);
 </script>
 </body>
 </html>
