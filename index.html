@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirvete ❤</title>
+<meta name="description" content="Für Mirvete ❤">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C6 21 2 15 2 10a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-4 11-14 18z' fill='%23e0243f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  min-height:100svh;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 40%,#fff7f2 0%,#fbe9e3 55%,#f5dcd4 100%);
+  color:#3b2a24;font-family:'Fraunces',Georgia,'Times New Roman',serif;
+}
+.scene{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,56px);padding:24px;position:relative;z-index:1}
+.name{display:flex;align-items:center;gap:clamp(10px,2vw,22px)}
+h1{margin:0;font-style:italic;font-weight:500;font-size:clamp(56px,11vw,150px);letter-spacing:-.01em;line-height:1.1}
+.heart{width:clamp(46px,8vw,108px);height:auto;flex:none;animation:beat 1.6s ease-in-out infinite;transform-origin:50% 60%;filter:drop-shadow(0 10px 18px rgba(224,36,63,.3))}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.14)}28%{transform:scale(1)}42%{transform:scale(1.1)}70%{transform:scale(1)}}
+.deer{width:clamp(160px,24vw,300px);height:auto;flex:none;animation:in 1.2s ease both .2s}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.float{position:fixed;inset:0;pointer-events:none;z-index:0}
+.float span{position:absolute;bottom:-40px;color:#e0243f;opacity:0;animation:up linear infinite}
+@keyframes up{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.35}100%{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@media (max-width:680px){.scene{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.heart,.deer,.float span{animation:none}.float{display:none}}
+</style>
+</head>
+<body>
+<div class="float" aria-hidden="true"></div>
+<main class="scene">
+  <div class="name">
+    <h1>Mirvete</h1>
+    <svg class="heart" viewBox="0 0 32 30" role="img" aria-label="rotes Herz">
+      <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2405a"/><stop offset="1" stop-color="#c8102e"/></linearGradient></defs>
+      <path d="M16 28C6 21 2 15 2 10a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-4 11-14 18z" fill="url(#hg)"/>
+      <ellipse cx="9.5" cy="8.5" rx="3" ry="2" fill="#fff" opacity=".35" transform="rotate(-30 9.5 8.5)"/>
+    </svg>
+  </div>
+  <svg class="deer" viewBox="0 0 300 340" role="img" aria-label="Ein Reh">
+    <ellipse cx="190" cy="326" rx="96" ry="8" fill="#3b2a24" opacity=".08"/>
+    <path d="M126,214 L137,218 C137,250 135,282 133,314 L124,314 C126,282 127,250 126,214Z" fill="#8a5130"/>
+    <path d="M240,200 C256,208 263,230 261,250 C259,264 263,290 265,314 L256,314 C252,290 247,270 245,258 C241,244 236,222 240,200Z" fill="#8a5130"/>
+    <rect x="123" y="311" width="11" height="8" rx="2" fill="#3b2418"/>
+    <rect x="255" y="311" width="11" height="8" rx="2" fill="#3b2418"/>
+    <path d="M86,70 L112,78 C122,108 142,138 158,150 L130,208 C118,176 100,132 78,96Z" fill="#b8743f"/>
+    <path d="M150,148 C182,138 226,138 246,148 C264,157 268,182 260,206 C254,222 240,231 222,233 L162,233 C140,233 127,222 123,204 C119,182 128,160 150,148Z" fill="#c07b45"/>
+    <path d="M140,214 C160,226 200,228 236,222 C228,230 220,233 210,233 L162,233 C152,233 145,226 140,214Z" fill="#ecd2b4"/>
+    <path d="M168,148 C196,142 226,142 244,150 C220,150 196,154 176,162Z" fill="#d18e57" opacity=".7"/>
+    <path d="M247,150 C258,153 264,164 263,176 C256,172 250,163 247,150Z" fill="#f6ebdf"/>
+    <path d="M139,220 L150,220 C152,250 152,282 152,316 L143,316 C142,282 140,250 139,220Z" fill="#a8663a"/>
+    <path d="M226,210 C243,214 252,232 250,250 C248,264 252,290 254,316 L245,316 C241,292 236,270 233,258 C229,244 222,230 226,210Z" fill="#a8663a"/>
+    <rect x="142" y="313" width="11" height="8" rx="2" fill="#3b2418"/>
+    <rect x="244" y="313" width="11" height="8" rx="2" fill="#3b2418"/>
+    <path d="M93,68 C97,50 105,36 118,26 C118,42 112,58 101,72Z" fill="#a8663a"/>
+    <path d="M98,63 C101,51 107,41 114,34 C113,45 109,55 102,64Z" fill="#f0d5bd"/>
+    <path d="M83,66 C79,48 81,34 90,22 C96,38 96,54 92,68Z" fill="#b8743f"/>
+    <path d="M85,60 C83,48 85,38 90,30 C93,40 93,51 90,61Z" fill="#f0d5bd"/>
+    <path d="M88,63 C99,65 113,75 113,84 C109,95 96,101 84,104 C70,108 52,110 38,106 C29,104 27,96 33,91 C46,83 60,75 72,67 C78,63 84,62 88,63Z" fill="#c07b45"/>
+    <path d="M40,104 C50,109 61,109 68,104 C60,113 47,113 40,104Z" fill="#f6ebdf"/>
+    <ellipse cx="34" cy="96" rx="5.5" ry="4.5" fill="#3b2418"/>
+    <ellipse cx="75" cy="79" rx="3.4" ry="2.8" fill="#2b1a12"/>
+    <circle cx="74" cy="78" r=".9" fill="#fff"/>
+  </svg>
+</main>
+<script>
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const f=document.querySelector('.float');
+  for(let i=0;i<14;i++){
+    const s=document.createElement('span');s.textContent='❤';
+    s.style.left=Math.random()*100+'vw';
+    s.style.fontSize=(10+Math.random()*18)+'px';
+    s.style.animationDuration=(9+Math.random()*10)+'s';
+    s.style.animationDelay=(-Math.random()*18)+'s';
+    f.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
