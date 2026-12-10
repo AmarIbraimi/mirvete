@@ -40,7 +40,7 @@ button{cursor:pointer}
 .float{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .float span{position:absolute;bottom:-40px;color:var(--red);opacity:0;animation:up linear infinite}
 @keyframes up{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.32}100%{transform:translateY(-115vh) rotate(25deg);opacity:0}}
-.burst{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:97;overflow:hidden}
 .burst span{position:absolute;bottom:-50px;animation:fly 2.4s ease-out forwards}
 @keyframes fly{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-110vh) scale(1.3) rotate(20deg);opacity:0}}
 
@@ -235,6 +235,24 @@ button{cursor:pointer}
 .egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:2px}
 .egrid button{border:0;background:transparent;font-size:28px;height:48px;border-radius:12px}
 .egrid button:hover{background:#fff}
+/* Vermiss-dich-Fenster */
+.missview{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;
+  background:radial-gradient(90% 70% at 50% 45%,rgba(255,228,238,.97) 0%,rgba(251,220,228,.97) 60%,rgba(245,205,215,.98) 100%);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:mvin .3s ease}
+@keyframes mvin{from{opacity:0}}
+.mclose{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;border:0;width:46px;height:46px;border-radius:16px;background:rgba(255,255,255,.7);font-size:20px;font-weight:800;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.mvtitle{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(22px,6vw,30px);color:var(--ink);text-align:center}
+.bigheart{position:relative;border:0;background:transparent;padding:0;width:min(84vw,400px);aspect-ratio:32/30;display:block;cursor:pointer;-webkit-user-select:none;user-select:none;animation:idle 2.4s ease-in-out infinite;transform-origin:50% 55%}
+.bigheart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 16px rgba(255,79,139,.35))}
+.bigheart path{fill:rgba(255,92,150,.14);stroke:#ff4f8b;stroke-width:7;vector-effect:non-scaling-stroke;stroke-linejoin:round;transition:fill .2s}
+.bigheart:active path,.bigheart.pop path{fill:rgba(255,92,150,.34)}
+.bigheart span{position:absolute;left:0;right:0;top:40%;transform:translateY(-50%);text-align:center;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(38px,11vw,58px);color:#e0245e;text-shadow:0 2px 12px rgba(255,255,255,.8);pointer-events:none}
+.bigheart.pop{animation:hpop .45s ease}
+@keyframes idle{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes hpop{0%{transform:scale(1)}35%{transform:scale(.9)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.mvcount{text-align:center;font-size:16px;color:var(--soft);line-height:1.5;min-height:48px}
+.mvcount b{color:#e0245e;font-size:20px}
+.mvhint{font-size:13px;font-weight:700;color:var(--soft);letter-spacing:.3px;animation:pulse 2s ease-in-out infinite}
 .viewer{position:fixed;inset:0;z-index:96;background:rgba(10,5,5,.9);display:grid;place-items:center;padding:16px;cursor:zoom-out}
 .viewer img{max-width:100%;max-height:100%;border-radius:12px}
 .toast{pointer-events:none;position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:16px;font-weight:700;z-index:99;transition:.3s;max-width:90vw;text-align:center}
@@ -430,6 +448,16 @@ button{cursor:pointer}
     <div class="ecats" id="ecats" role="tablist"></div>
     <div class="egrid" id="egrid"></div>
   </div>
+</div>
+<div class="missview" id="missView" hidden role="dialog" aria-modal="true" aria-labelledby="mvTitle">
+  <button class="mclose" id="missClose" aria-label="Schliessen">✕</button>
+  <div class="mvtitle" id="mvTitle">Für Mirvete</div>
+  <button class="bigheart" id="bigHeart" aria-label="Miss you senden">
+    <svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 28C6 21 2 15 2 10a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-4 11-14 18z"/></svg>
+    <span>Miss you</span>
+  </button>
+  <div class="mvcount" id="mvCount"></div>
+  <div class="mvhint">Tippe aufs Herz 💗</div>
 </div>
 <input type="file" id="cFile" accept="image/*" hidden>
 <div class="toast" id="toast" role="status"></div>
@@ -999,9 +1027,19 @@ async function toggleReact(kind, id, emo) {
 }
 
 /* ---------- Vermiss dich ---------- */
-$('#missBtn').addEventListener('click', async () => {
-  const b = $('#missBtn'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
-  heartBurst(10); if (navigator.vibrate) navigator.vibrate(30);
+function renderMiss() {
+  const o = other(me()), mine = missCount(me(), today()), theirs = missCount(o, today());
+  $('#mvTitle').textContent = 'Für ' + USERS[o];
+  $('#mvCount').innerHTML = (mine ? `Du hast ${USERS[o]} heute <b>${mine}×</b> vermisst` : `Zeig ${USERS[o]}, dass du an sie denkst`.replace('an sie', o === 'amar' ? 'an ihn' : 'an sie'))
+    + '<br>' + (theirs ? `${USERS[o]} hat dich heute <b>${theirs}×</b> vermisst 💗` : `${USERS[o]} hat dich heute noch nicht vermisst`);
+}
+function openMiss() { renderMiss(); $('#missView').hidden = false; setTimeout(() => $('#bigHeart').focus(), 50); }
+function closeMiss() { $('#missView').hidden = true; }
+$('#missBtn').addEventListener('click', openMiss);
+$('#missClose').addEventListener('click', closeMiss);
+$('#bigHeart').addEventListener('click', async () => {
+  const b = $('#bigHeart'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  heartBurst(12); if (navigator.vibrate) navigator.vibrate(30);
   try { await api.miss(me(), today()); notify(other(me()), 'Stimmungsglas 💗', `${USERS[me()]} vermisst dich!`, 'heartpulse'); }
   catch (err) { console.error(err); toast('Nicht gesendet – Verbindung prüfen'); }
 });
@@ -1051,7 +1089,7 @@ $('#egrid').addEventListener('click', e => { const b = e.target.closest('button'
 function openSheet(id) { const s = $(id); s.classList.add('on'); s.setAttribute('aria-hidden', 'false'); }
 function closeSheet(id) { const s = $(id); s.classList.remove('on'); s.setAttribute('aria-hidden', 'true'); }
 $$('.dim').forEach(d => d.addEventListener('click', e => { if (e.target === d) closeSheet('#' + d.id); }));
-addEventListener('keydown', e => { if (e.key === 'Escape') { closeQuick(); $('.viewer')?.remove(); $$('.dim.on').forEach(d => closeSheet('#' + d.id)); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeQuick(); closeMiss(); $('.viewer')?.remove(); $$('.dim.on').forEach(d => closeSheet('#' + d.id)); } });
 
 /* ---------- Eintrag schreiben ---------- */
 let editing = null, pickMood = null, cmpPhoto = null, cmpPhotoChanged = false, cmpJar = null;
@@ -1234,6 +1272,7 @@ async function start() {
     if (missSeen !== null && n > missSeen) { heartBurst(); toast(`${USERS[o]} vermisst dich 💗`); }
     missSeen = n;
     if (S.loaded) render();
+    if (!$('#missView').hidden) renderMiss();
   });
   render({ forceJar: true });
 }
