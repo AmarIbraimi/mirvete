@@ -368,7 +368,7 @@ button{cursor:pointer}
 .lbase{position:absolute;width:40%;height:40%;background:var(--c);display:grid;place-items:center}
 .lbase .lin{width:68%;height:68%;background:#fff;border-radius:22%;display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:8%;position:relative;box-shadow:inset 0 2px 8px rgba(0,0,0,.08)}
 .lbase .spot{width:58%;aspect-ratio:1;border-radius:50%;background:var(--l);box-shadow:inset 0 0 0 2px var(--c)}
-.lbase .deco{position:absolute;inset:0;display:grid;place-items:center;font-size:min(9vw,46px);opacity:.9}
+.lbase .deco{position:absolute;inset:0;display:grid;place-items:center;font-size:min(17vw,84px);line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
 .lbase.lav .lin,.lbase.mint .lin{background:rgba(255,255,255,.85)}
 .lbase.lav .spot,.lbase.mint .spot{opacity:.35}
 .lov{position:absolute;inset:0;z-index:5;display:none;place-items:center;align-content:center;gap:6px;background:rgba(255,255,255,.5)}
@@ -1977,7 +1977,7 @@ function buildBoard() {
   for (const k of ['lav', 'mint', 'mirvete', 'amar']) {
     const [r0, c0] = LBASE[k]; let [y, x] = P(r0, c0); if (flip()) { y -= 6; x -= 6; }
     const deco = k === 'lav' ? '🦌' : k === 'mint' ? '🌸' : '';
-    h += `<div class="lbase ${k}" style="top:${pct(y)};left:${pct(x)};--c:${LCOL[k][0]};--l:${LCOL[k][1]}"><div class="lin">${[0, 1, 2, 3].map(() => '<span class="spot"></span>').join('')}${deco ? `<span class="deco">${deco}</span>` : ''}</div><div class="lov" data-seat="${k}"></div></div>`;
+    h += `<div class="lbase ${k}" style="top:${pct(y)};left:${pct(x)};--c:${LCOL[k][0]};--l:${LCOL[k][1]}"><div class="lin">${deco ? `<span class="deco">${deco}</span>` : [0, 1, 2, 3].map(() => '<span class="spot"></span>').join('')}</div><div class="lov" data-seat="${k}"></div></div>`;
   }
   TRACK.forEach(([r, c], idx) => {
     let cls = '', st = '', inner = '';
