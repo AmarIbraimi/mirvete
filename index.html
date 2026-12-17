@@ -262,6 +262,136 @@ button{cursor:pointer}
 .conn{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ccf7a;margin-right:6px}
 .conn.off{background:#f0a24d}
 @media (prefers-reduced-motion:reduce){.heart,.deer,.float span,.tapnote{animation:none}.float{display:none}}
+
+/* ---------- Seiten & Navigation ---------- */
+.app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.ptitle{flex:1;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:24px;padding-left:4px}
+.bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:4px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:24px;padding:6px;box-shadow:0 12px 30px -12px rgba(120,50,40,.45),inset 0 0 0 1px var(--line)}
+.navbtn{border:0;background:transparent;border-radius:18px;padding:8px 16px;display:grid;place-items:center;gap:1px;font-size:20px;font-weight:800;color:var(--soft);min-width:78px}
+.navbtn small{font-size:11.5px}
+.navbtn[aria-current=true]{background:linear-gradient(135deg,#ff7aa2,#e0243f);color:#fff;box-shadow:0 8px 16px -8px rgba(224,36,63,.7)}
+.btn.sm{width:auto;margin:0;padding:8px 12px;font-size:13px;border-radius:12px}
+.linkbtn{border:0;background:transparent;padding:0;font:inherit;color:inherit;text-decoration:underline dotted;cursor:pointer}
+
+/* Legende mit vielen Stimmungen */
+.legend{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))!important}
+.mood .ml{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+
+/* Auswahl im Eintrag */
+.pick{grid-template-columns:repeat(4,1fr)!important;max-height:min(46svh,340px);overflow-y:auto;padding:4px;margin:0 -4px;scrollbar-width:thin}
+.pick button{font-size:11.5px!important;padding:8px 2px!important}
+.pick button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.pick button svg{width:46px!important;height:46px!important}
+.pick .create span:last-child{white-space:normal!important;line-height:1.15;text-align:center}
+.pick .create{background:linear-gradient(135deg,#fff3f8,#f2ecff)!important;box-shadow:inset 0 0 0 2px rgba(224,36,63,.25)!important}
+.cball{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#ff5a8c,#ffb020,#ffe66d,#39c97a,#2fc4dc,#4d7cf2,#9b5cf0,#ff5a8c);animation:spin 3.2s linear infinite,bob 1.6s ease-in-out infinite;box-shadow:0 6px 14px -6px rgba(155,92,240,.6)}
+.cball span{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:22px;font-weight:900;color:#e0243f;animation:spin 3.2s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{translate:0 -3px}}
+
+/* Emotions-Editor */
+.crtop{display:grid;place-items:center;gap:8px;position:sticky;top:-10px;z-index:2;background:linear-gradient(#fffaf8 85%,rgba(255,250,248,0));padding:4px 0 10px}
+#crBig{width:min(46vw,190px);height:min(46vw,190px);animation:bob 2s ease-in-out infinite;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))}
+#crBig svg{width:100%;height:100%}
+#crBig.pop{animation:crpop .35s ease}
+@keyframes crpop{40%{transform:scale(1.12)}}
+#crName{width:min(100%,320px);border:0;border-radius:14px;padding:11px 14px;background:#fff;text-align:center;font-weight:800;font-size:17px;box-shadow:inset 0 0 0 1px var(--line)}
+#crName:focus{outline:none;box-shadow:inset 0 0 0 2px rgba(224,36,63,.4)}
+.acc{background:#fff;border-radius:18px;margin-top:8px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:800;display:flex;align-items:center;gap:10px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .val{margin-left:auto;font-weight:700;color:var(--soft);font-size:13.5px;display:flex;align-items:center;gap:6px}
+.acc summary .val i{width:18px;height:18px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 2px rgba(0,0,0,.1)}
+.acc summary::after{content:"›";font-size:22px;color:var(--soft);transition:transform .2s;margin-left:6px}
+.acc[open] summary::after{transform:rotate(90deg)}
+.acc .accb{padding:0 12px 14px;animation:accin .25s ease}
+@keyframes accin{from{opacity:0;transform:translateY(-6px)}}
+.swgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:8px}
+.sw{border:0;width:100%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.06);transition:transform .12s;position:relative;cursor:pointer}
+.sw.on{transform:scale(1.12);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.sw.any{display:grid;place-items:center;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);overflow:hidden}
+.sw.any input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.sw.any span{font-size:16px;background:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;pointer-events:none}
+.fogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}
+.fo{border:0;background:#faf6f4;border-radius:14px;padding:6px 2px;display:grid;place-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--soft);transition:.12s}
+.fo svg{width:50px;height:50px}
+.fo.on{background:#fff0f2;box-shadow:inset 0 0 0 2px var(--red);color:var(--ink)}
+
+/* Verlauf & Papierkorb */
+.hist{margin-top:10px;background:rgba(255,255,255,.7);border-radius:14px;padding:8px 10px;display:grid;gap:8px}
+.hist-t{font-size:12px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.5px}
+.hist-i{display:grid;grid-template-columns:28px 1fr;gap:8px;font-size:14px;white-space:pre-wrap}
+.hist-i svg{width:28px;height:28px}
+.hist-i small{color:var(--soft);font-size:12px}
+.tr{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px 12px;margin-bottom:8px;box-shadow:inset 0 0 0 1px var(--line)}
+.tr svg{width:36px;height:36px}
+.tr small{color:var(--soft)}
+.tr .tx{font-size:13.5px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+
+/* Kalender */
+.calcard{padding:14px}
+.cell .dots{display:flex;gap:3px;justify-content:center;align-items:center;flex-wrap:wrap}
+.cell .dots i{width:7px;height:7px;border-radius:50%}
+.cell .dots i.mirvete{background:var(--mir)}.cell .dots i.amar{background:var(--amar)}
+.evhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 4px 8px}
+.evhead h3{margin:0;font-size:15px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.5px}
+.ev{width:100%;border:0;text-align:left;background:#fff;border-radius:16px;padding:12px 14px 12px 10px;display:grid;grid-template-columns:5px 1fr;gap:12px;margin-bottom:8px;box-shadow:inset 0 0 0 1px var(--line)}
+.ev .evbar{border-radius:9px;background:var(--mir)}.ev.amar .evbar{background:var(--amar)}
+.ev b{display:block;font-size:16px}
+.ev small{color:var(--soft);font-size:12.5px;display:block}
+.ev .tx{display:block;font-size:14px;margin-top:4px;white-space:pre-wrap}
+.field{display:grid;gap:6px;margin-top:10px;font-size:13px;font-weight:800;color:var(--soft)}
+.field input,.field select,.field textarea{border:0;border-radius:14px;padding:12px 14px;background:#fff;font-size:16px;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;box-shadow:inset 0 0 0 2px rgba(224,36,63,.4)}
+.row2f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink);margin-top:10px}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+
+/* Ludo */
+.ludocard{padding:12px}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 10px}
+#lturn{font-weight:800;display:flex;align-items:center;gap:8px}
+.tdot{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+#lboard{position:relative;width:min(100%,540px);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 14px 30px -16px rgba(80,30,40,.5),inset 0 0 0 2px rgba(59,42,36,.12);overflow:hidden;user-select:none;-webkit-user-select:none}
+.lc{position:absolute;width:calc(100%/15);height:calc(100%/15);box-shadow:inset 0 0 0 .5px rgba(59,42,36,.18);display:grid;place-items:center;font-size:min(3.4vw,18px);color:rgba(59,42,36,.35)}
+.lc .arr{color:#fff;font-weight:900;font-size:min(3vw,15px)}
+.lbase{position:absolute;width:40%;height:40%;background:var(--c);display:grid;place-items:center}
+.lbase .lin{width:68%;height:68%;background:#fff;border-radius:22%;display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:8%;position:relative;box-shadow:inset 0 2px 8px rgba(0,0,0,.08)}
+.lbase .spot{width:58%;aspect-ratio:1;border-radius:50%;background:var(--l);box-shadow:inset 0 0 0 2px var(--c)}
+.lbase .deco{position:absolute;inset:0;display:grid;place-items:center;font-size:min(9vw,46px);opacity:.9}
+.lbase.lav .lin,.lbase.mint .lin{background:rgba(255,255,255,.85)}
+.lbase.lav .spot,.lbase.mint .spot{opacity:.35}
+.lov{position:absolute;inset:0;z-index:5;display:none;place-items:center;align-content:center;gap:6px;background:rgba(255,255,255,.5)}
+.lov.on{display:grid}
+.lbtn{border:0;border-radius:14px;padding:10px 16px;font-weight:900;font-size:min(3.8vw,16px);background:#fff;color:var(--c);box-shadow:0 8px 18px -8px rgba(0,0,0,.45),inset 0 0 0 2px var(--c);animation:pulse 1.6s ease-in-out infinite}
+.lbtn.go{background:var(--c);color:#fff}
+.lbtn.ok{background:#fff;color:#1d9b5b;box-shadow:inset 0 0 0 2px #1d9b5b;animation:none}
+.lmini{border:0;background:transparent;color:#fff;font-weight:800;font-size:12px;text-decoration:underline}
+.lstat{background:rgba(255,255,255,.92);border-radius:14px;padding:8px 12px;text-align:center;font-weight:900;color:var(--c);font-size:min(3.6vw,15px);line-height:1.2}
+.lstat small{font-weight:700;color:var(--soft)}
+.lcenter{position:absolute;width:20%;height:20%}
+.tok{position:absolute;width:5.2%;aspect-ratio:1;border-radius:50%;border:0;padding:0;transform:translate(-50%,-50%);transition:left .14s ease,top .14s ease,width .2s;z-index:3;cursor:default;
+  background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--tc) 40%,var(--td) 100%);box-shadow:0 3px 5px rgba(0,0,0,.35),inset 0 0 0 2.5px #fff}
+.tok.mirvete{--tc:#ff5c9a;--td:#c2185b}.tok.amar{--tc:#3b82f6;--td:#1e40af}
+.tok.small{width:3.9%}
+.tok.hop{transition:left .13s ease,top .13s ease;animation:hop .15s ease infinite}
+@keyframes hop{50%{margin-top:-1.2%}}
+.tok.can{cursor:pointer;z-index:4;animation:can 1s ease-in-out infinite}
+@keyframes can{0%,100%{box-shadow:0 3px 5px rgba(0,0,0,.35),inset 0 0 0 2.5px #fff,0 0 0 0 rgba(255,255,255,.9)}50%{box-shadow:0 3px 5px rgba(0,0,0,.35),inset 0 0 0 2.5px #fff,0 0 0 6px rgba(255,214,0,.85)}}
+.lfoot{display:flex;align-items:center;gap:14px;margin-top:12px}
+#die{--dc:#e0243f;border:0;width:74px;height:74px;flex:none;border-radius:18px;background:#fff;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:12px;gap:2px;box-shadow:0 8px 18px -8px rgba(0,0,0,.4),inset 0 0 0 3px var(--dc);cursor:pointer;transition:transform .15s}
+#die i{border-radius:50%;margin:2px}
+#die i.on{background:var(--dc)}
+#die:disabled{opacity:.55;cursor:default}
+#die.glow{animation:dglow 1.2s ease-in-out infinite}
+@keyframes dglow{50%{transform:scale(1.07) rotate(-4deg)}}
+#die.rolling{animation:droll .14s linear infinite}
+@keyframes droll{25%{transform:rotate(12deg) scale(1.05)}75%{transform:rotate(-12deg) scale(1.05)}}
+#lmsg{font-weight:800;font-size:15px;line-height:1.35}
+.lover{position:absolute;inset:0;z-index:6;display:grid;place-items:center;align-content:center;gap:12px;background:rgba(255,240,245,.88);backdrop-filter:blur(3px);text-align:center;border-radius:18px}
+#lcount{position:absolute;inset:0;z-index:7;display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:min(16vw,84px);color:#e0243f;text-shadow:0 4px 18px rgba(255,255,255,.9);pointer-events:none}
+#lcount.pop{animation:crpop .5s ease}
+#lwinT{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:min(8vw,36px)}
 </style>
 </head>
 <body>
@@ -338,10 +468,11 @@ button{cursor:pointer}
       <button class="tab" role="tab" data-u="amar"><span class="dot" style="background:var(--amar)"></span>Amar</button>
       <button class="tab" role="tab" data-u="wir"><span class="dot" style="background:var(--wir)"></span>Wir</button>
     </div>
-    <button class="iconbtn" id="calBtn" aria-label="Überblick">📅</button>
+    <div class="ptitle" id="ptitle" hidden></div>
     <button class="iconbtn" id="menuBtn" aria-label="Menü">⋯</button>
   </header>
 
+  <div class="page" data-page="jar">
   <div id="bday"></div>
 
   <section class="card pair" aria-label="Ihr beide">
@@ -372,7 +503,33 @@ button{cursor:pointer}
   </section>
 
   <section id="list" aria-live="polite"></section>
+  </div>
+
+  <section class="page" data-page="cal" id="pageCal" hidden>
+    <div class="card calcard">
+      <div class="calhead"><div class="month"><button id="evPrev" aria-label="Vorheriger Monat">‹</button><span id="evLabel"></span><button id="evNext" aria-label="Nächster Monat">›</button></div><span class="subtle" style="margin:0"><span style="color:var(--mir)">●</span> Mirvete · <span style="color:var(--amar)">●</span> Amar</span></div>
+      <div class="cal" id="evCal"></div>
+      <div class="evhead"><h3 id="evDayT">Heute</h3><button class="btn sm" id="evAdd">＋ Termin</button></div>
+      <div id="evDay"></div>
+      <div class="evhead"><h3>Als Nächstes</h3></div>
+      <div id="evUp"></div>
+      <p class="subtle">Tippe zweimal auf einen Tag, um dort direkt einen Termin einzutragen. Erinnerungen kommen über ntfy auf eure Handys.</p>
+    </div>
+  </section>
+
+  <section class="page" data-page="ludo" id="pageLudo" hidden>
+    <div class="card ludocard">
+      <div class="lhead"><div id="lturn">Lobby</div><button class="btn sm soft" id="lquit" hidden>Spiel beenden</button></div>
+      <div style="position:relative">
+        <div id="lboard" aria-label="Ludo-Spielfeld"></div>
+        <div id="lcount" hidden></div>
+        <div class="lover" id="lwin" hidden><div style="font-size:54px">🏆</div><div id="lwinT"></div><button class="btn" id="lagain" style="width:auto;padding:12px 26px">Nochmal spielen</button></div>
+      </div>
+      <div class="lfoot"><button id="die" aria-label="Würfeln" disabled></button><div id="lmsg"></div></div>
+    </div>
+  </section>
 </main>
+<nav hidden class="bnav" id="bnav" aria-label="Bereiche"><button class="navbtn" data-go="jar" aria-current="true">🫙<small>Glas</small></button><button class="navbtn" data-go="cal">📅<small>Kalender</small></button><button class="navbtn" data-go="ludo">🎲<small>Ludo</small></button></nav>
 
 <!-- ============ Sheets ============ -->
 <div class="dim" id="composer" aria-hidden="true">
@@ -400,8 +557,9 @@ button{cursor:pointer}
       <div class="lbl">Benachrichtigungen</div>
       <button id="copyTopic">📋 Thema kopieren</button>
       <button id="notifyToggle"><span>📣 Mitteilungen an <span class="otherName"></span> senden</span><span class="switch" id="notifySw"></span></button>
-      <div class="lbl">Handy schütteln</div>
-      <button id="motionBtn">📳 Schütteln aktivieren</button>
+      <div class="lbl">Glas</div>
+      <button id="motionBtn">📳 Neigen & Schütteln aktivieren</button>
+      <button id="trashBtn">🗑 Papierkorb</button>
       <div class="lbl">Sicherung</div>
       <button id="exportBtn">⬇️ Alles als Sicherungsdatei herunterladen</button>
       <div class="lbl">Verbindung</div>
@@ -457,6 +615,43 @@ button{cursor:pointer}
   <div class="mvcount" id="mvCount"></div>
   <div class="mvhint">Tippe aufs Herz 💗</div>
 </div>
+<div class="dim" id="creator" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Eigene Emotion erstellen">
+    <div class="grab"></div>
+    <div class="crtop"><div id="crBig"></div><input id="crName" maxlength="24" placeholder="Name, z. B. «Kuschelig»" aria-label="Name der Emotion"></div>
+    <details class="acc" open><summary>🎨 Farbe <span class="val" id="crv_color"></span></summary><div class="accb"><div class="swgrid" id="crSw"></div></div></details>
+    <details class="acc"><summary>👀 Augen <span class="val" id="crv_eyes"></span></summary><div class="accb"><div class="fogrid" id="cr_eyes"></div></div></details>
+    <details class="acc"><summary>👄 Mund <span class="val" id="crv_mouth"></span></summary><div class="accb"><div class="fogrid" id="cr_mouth"></div></div></details>
+    <details class="acc"><summary>〰️ Augenbrauen <span class="val" id="crv_brows"></span></summary><div class="accb"><div class="fogrid" id="cr_brows"></div></div></details>
+    <details class="acc"><summary>🌸 Wangen <span class="val" id="crv_cheeks"></span></summary><div class="accb"><div class="fogrid" id="cr_cheeks"></div></div></details>
+    <details class="acc"><summary>✨ Extras <span class="val" id="crv_extra"></span></summary><div class="accb"><div class="fogrid" id="cr_extra"></div></div></details>
+    <button class="btn" id="crSave">Emotion speichern</button>
+    <button class="btn ghost" id="crCancel">Abbrechen</button>
+  </div>
+</div>
+<div class="dim" id="eventSheet" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="evT">
+    <div class="grab"></div>
+    <h3 id="evT">Neuer Termin</h3>
+    <label class="field">Was?<input id="evTitle" maxlength="120" placeholder="z. B. Kino, Znacht bei Mama, Date 💞"></label>
+    <div class="row2f"><label class="field">Datum<input type="date" id="evDate"></label><label class="field">Uhrzeit<input type="time" id="evTime" step="300"></label></div>
+    <label class="chk"><input type="checkbox" id="evAllDay"> Ganztägig</label>
+    <label class="field">Erinnerung<select id="evRemind"></select></label>
+    <label class="field">Notiz<textarea id="evNote" rows="2" maxlength="1000" placeholder="Optional"></textarea></label>
+    <button class="btn" id="evSave">Speichern</button>
+    <button class="btn ghost" id="evDel" hidden style="color:var(--red)">Termin entfernen</button>
+    <button class="btn ghost" id="evCancel">Abbrechen</button>
+  </div>
+</div>
+<div class="dim" id="trash" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="trT">
+    <div class="grab"></div>
+    <h3 id="trT">Papierkorb</h3>
+    <p class="subtle" style="margin:0 0 12px">Hier landet alles, was ihr löscht. Es wird nie endgültig gelöscht.</p>
+    <div id="trashBody"></div>
+    <button class="btn ghost" id="trClose">Schliessen</button>
+  </div>
+</div>
 <input type="file" id="cFile" accept="image/*" hidden>
 <div class="toast" id="toast" role="status"></div>
 
@@ -487,47 +682,146 @@ const other = u => u === 'mirvete' ? 'amar' : 'mirvete';
 const BDAY = { mirvete: { d: 12, m: 9, y: 2006 }, amar: { d: 27, m: 9, y: 2007 } };
 const LS = 'stimmungsglas-v1';
 
-/* ---------- Stimmungen ---------- */
-const MOODS = {
-  schlimm:  { label: 'Schlimm',  base: '#9b5cf0', light: '#dcc6ff', dark: '#5b2aa8' },
-  schlecht: { label: 'Schlecht', base: '#4d7cf2', light: '#c2d3ff', dark: '#2443a8' },
-  okay:     { label: 'Okay',     base: '#2fc4dc', light: '#b2f0fa', dark: '#0f7d8c' },
-  gut:      { label: 'Gut',      base: '#39c97a', light: '#b4f2cf', dark: '#17864a' },
-  super:    { label: 'Super',    base: '#ff9a3c', light: '#ffd9ab', dark: '#c25610' },
-  verliebt: { label: 'Verliebt', base: '#ff5a8c', light: '#ffc9d8', dark: '#b8174a' }
+/* ---------- Stimmungen (Gesichter aus Bausteinen) ---------- */
+const FACE_PARTS = {
+  eyes: {
+    dot: 'Punkte', happy: 'Fröhlich', wink: 'Zwinkern', heart: 'Herzen', star: 'Sterne', sleepy: 'Geschlossen',
+    big: 'Gross', puppy: 'Hundeblick', squint: 'Zugekniffen', side: 'Seitenblick', angry: 'Böse', x: 'K.o.', glasses: 'Sonnenbrille'
+  },
+  mouth: {
+    smile: 'Lächeln', grin: 'Grinsen', laugh: 'Lachen', small: 'Klein', flat: 'Gerade', frown: 'Traurig', cry: 'Weinen',
+    wavy: 'Wellig', o: 'Staunen', tongue: 'Zunge', kiss: 'Kuss', smirk: 'Schmunzeln', teeth: 'Zähne', cat: 'Katze'
+  },
+  brows: { none: 'Keine', happy: 'Fröhlich', sad: 'Traurig', angry: 'Wütend', down: 'Genervt', raised: 'Fragend' },
+  cheeks: { none: 'Keine', blush: 'Rot', soft: 'Zart rosa', freckles: 'Sommersprossen' },
+  extra: { none: 'Nichts', tear: 'Träne', tears: 'Tränen', sweat: 'Schweiss', hearts: 'Herzchen', sparkles: 'Glitzer', zzz: 'Zzz', anger: 'Ärger', halo: 'Heiligenschein' }
 };
-const MKEYS = Object.keys(MOODS);
-function face(k) {
-  const d = MOODS[k].dark, st = `stroke="${d}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
-  const eyes = `<circle cx="37" cy="45" r="4.6" fill="${d}"/><circle cx="63" cy="45" r="4.6" fill="${d}"/>`;
-  switch (k) {
-    case 'super': return `<path d="M29 45q7-8 14 0M57 45q7-8 14 0" ${st}/><path d="M31 57q19 24 38 0z" fill="${d}"/><path d="M40 66q10 6 20 0" stroke="#ff8a8a" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>`;
-    case 'gut': return eyes + `<path d="M35 60q15 13 30 0" ${st}/>`;
-    case 'okay': return eyes + `<path d="M37 64h26" ${st}/>`;
-    case 'schlecht': return eyes + `<path d="M35 69q15-12 30 0" ${st}/><path d="M28 36l10 4M72 36l-10 4" stroke="${d}" stroke-width="4" stroke-linecap="round" fill="none"/>`;
-    case 'schlimm': return `<path d="M31 39l9 6-9 6M69 39l-9 6 9 6" ${st}/><path d="M33 70q5-7 10 0t10 0t10 0" ${st}/><path d="M27 52q-4 8 0 12q4-4 0-12z" fill="#7fd0ff"/>`;
-    case 'verliebt': return `<path d="M37 51c-9-6-11-10-11-13a5 5 0 0 1 11-2a5 5 0 0 1 11 2c0 3-2 7-11 13z" fill="${d}"/><path d="M63 51c-9-6-11-10-11-13a5 5 0 0 1 11-2a5 5 0 0 1 11 2c0 3-2 7-11 13z" fill="${d}"/><path d="M36 61q14 14 28 0" ${st}/>`;
-  }
-  return eyes;
+const PART_LABELS = { eyes: 'Augen', mouth: 'Mund', brows: 'Augenbrauen', cheeks: 'Wangen', extra: 'Extras' };
+// Fertige Emotionen. Die ersten sechs Schlüssel sind die alten – sie bleiben gleich, damit alte Einträge gleich aussehen.
+const BUILTIN = {
+  super:      { label: 'Super',        color: '#ff9a3c', face: { eyes: 'happy', mouth: 'grin' } },
+  gut:        { label: 'Gut',          color: '#39c97a', face: { eyes: 'dot', mouth: 'smile' } },
+  okay:       { label: 'Okay',         color: '#2fc4dc', face: { eyes: 'dot', mouth: 'flat' } },
+  schlecht:   { label: 'Schlecht',     color: '#4d7cf2', face: { eyes: 'dot', mouth: 'frown', brows: 'down' } },
+  schlimm:    { label: 'Schlimm',      color: '#9b5cf0', face: { eyes: 'squint', mouth: 'wavy', extra: 'tear' } },
+  verliebt:   { label: 'Verliebt',     color: '#ff5a8c', face: { eyes: 'heart', mouth: 'smile' } },
+  gluecklich: { label: 'Glücklich',    color: '#ffc93c', face: { eyes: 'happy', mouth: 'smile', cheeks: 'blush' } },
+  lachend:    { label: 'Am Lachen',    color: '#ffb020', face: { eyes: 'happy', mouth: 'laugh', cheeks: 'soft' } },
+  aufgeregt:  { label: 'Aufgeregt',    color: '#ff6f59', face: { eyes: 'star', mouth: 'grin', extra: 'sparkles' } },
+  dankbar:    { label: 'Dankbar',      color: '#f59ac0', face: { eyes: 'sleepy', mouth: 'smile', cheeks: 'blush', extra: 'sparkles' } },
+  kuss:       { label: 'puqq',         color: '#ff7eb0', face: { eyes: 'wink', mouth: 'kiss', cheeks: 'blush', extra: 'hearts' } },
+  vermisse:   { label: 'Vermisse dich', color: '#f48fb1', face: { eyes: 'puppy', mouth: 'small', cheeks: 'soft', extra: 'hearts' } },
+  stolz:      { label: 'Stolz',        color: '#ffd166', face: { eyes: 'glasses', mouth: 'smirk' } },
+  frech:      { label: 'Frech',        color: '#26c6da', face: { eyes: 'wink', mouth: 'tongue' } },
+  entspannt:  { label: 'Entspannt',    color: '#7fd1c2', face: { eyes: 'sleepy', mouth: 'small', extra: 'halo' } },
+  muede:      { label: 'Müde',         color: '#a99fd6', face: { eyes: 'sleepy', mouth: 'o', extra: 'zzz' } },
+  gelangweilt:{ label: 'Gelangweilt',  color: '#b0aeb8', face: { eyes: 'side', mouth: 'flat' } },
+  verwirrt:   { label: 'Verwirrt',     color: '#f0b45a', face: { eyes: 'dot', mouth: 'wavy', brows: 'raised' } },
+  geschockt:  { label: 'Geschockt',    color: '#8ec5ff', face: { eyes: 'big', mouth: 'o', brows: 'raised' } },
+  gestresst:  { label: 'Gestresst',    color: '#ff8a65', face: { eyes: 'big', mouth: 'teeth', extra: 'sweat' } },
+  aengstlich: { label: 'Ängstlich',    color: '#7fa8ff', face: { eyes: 'puppy', mouth: 'wavy', brows: 'sad', extra: 'sweat' } },
+  traurig:    { label: 'Traurig',      color: '#5c8df6', face: { eyes: 'puppy', mouth: 'frown', brows: 'sad', extra: 'tear' } },
+  weinend:    { label: 'Am Weinen',    color: '#4a6cf0', face: { eyes: 'squint', mouth: 'cry', brows: 'sad', extra: 'tears' } },
+  krank:      { label: 'Krank',        color: '#9ccc65', face: { eyes: 'x', mouth: 'wavy', extra: 'sweat' } },
+  wuetend:    { label: 'Wütend',       color: '#e53935', face: { eyes: 'angry', mouth: 'frown', brows: 'angry', extra: 'anger' } }
+};
+const POSITIVE = ['super', 'gut', 'verliebt', 'gluecklich', 'lachend', 'aufgeregt', 'dankbar', 'kuss', 'vermisse', 'stolz', 'frech', 'entspannt'];
+const MKEYS = Object.keys(BUILTIN);
+
+/* Farben */
+const hex2rgb = h => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const rgb2hex = a => '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+const mix = (c, t, f) => { const a = hex2rgb(c), b = hex2rgb(t); return rgb2hex(a.map((v, i) => v + (b[i] - v) * f)); };
+function withColors(spec) {
+  const color = /^#[0-9a-f]{6}$/i.test(spec.color || '') ? spec.color : '#ff9a3c';
+  return { label: String(spec.label || 'Eigene').slice(0, 24), color, face: { eyes: 'dot', mouth: 'smile', brows: 'none', cheeks: 'none', extra: 'none', ...(spec.face || {}) },
+    base: color, light: mix(color, '#ffffff', .6), dark: mix(color, '#000000', .5) };
 }
-function ballInner(k, id) {
-  const m = MOODS[k];
+const MOODS = {};
+MKEYS.forEach(k => MOODS[k] = withColors(BUILTIN[k]));
+function registerMood(key, spec) { if (!key || !spec) return; const m = withColors(spec); const old = MOODS[key]; MOODS[key] = m; if (old && JSON.stringify(old) !== JSON.stringify(m)) delete BALLIMG[key]; }
+const moodOf = x => (typeof x === 'string' ? MOODS[x] : (MOODS[x?.mood] || (x?.custom ? withColors(x.custom) : null))) || MOODS.okay;
+
+/* Gesichtsteile als SVG */
+function facePaths(face, d) {
+  const st = (w = 5) => `stroke="${d}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+  const heart = (x, y, s, fill) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 6C-9 0-11-4-11-7a5 5 0 0 1 11-2a5 5 0 0 1 11 2c0 3-2 7-11 13z" fill="${fill}"/>`;
+  const star = (x, y, s, fill) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-9l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1L0 4.6l-5.4 3 1.2-6.1-4.5-4.2 6.1-.7z" fill="${fill}"/>`;
+  const E = {
+    dot: `<circle cx="37" cy="45" r="4.6" fill="${d}"/><circle cx="63" cy="45" r="4.6" fill="${d}"/>`,
+    happy: `<path d="M29 46q7-8 14 0M57 46q7-8 14 0" ${st()}/>`,
+    wink: `<circle cx="37" cy="45" r="4.6" fill="${d}"/><path d="M57 46q7-8 14 0" ${st()}/>`,
+    heart: heart(37, 45, .95, d) + heart(63, 45, .95, d),
+    star: star(37, 45, 1.05, d) + star(63, 45, 1.05, d),
+    sleepy: `<path d="M29 45q7 6 14 0M57 45q7 6 14 0" ${st()}/>`,
+    big: `<circle cx="37" cy="44" r="8.5" fill="#fff"/><circle cx="63" cy="44" r="8.5" fill="#fff"/><circle cx="38" cy="45" r="4.6" fill="${d}"/><circle cx="64" cy="45" r="4.6" fill="${d}"/>`,
+    puppy: `<circle cx="37" cy="46" r="7.5" fill="${d}"/><circle cx="63" cy="46" r="7.5" fill="${d}"/><circle cx="35" cy="43" r="2.6" fill="#fff"/><circle cx="61" cy="43" r="2.6" fill="#fff"/><circle cx="39.5" cy="49" r="1.3" fill="#fff"/><circle cx="65.5" cy="49" r="1.3" fill="#fff"/>`,
+    squint: `<path d="M31 39l9 6-9 6M69 39l-9 6 9 6" ${st()}/>`,
+    side: `<circle cx="41" cy="45" r="4.6" fill="${d}"/><circle cx="67" cy="45" r="4.6" fill="${d}"/><path d="M30 41h14M56 41h14" ${st(3.5)}/>`,
+    angry: `<circle cx="38" cy="47" r="4.6" fill="${d}"/><circle cx="62" cy="47" r="4.6" fill="${d}"/>`,
+    x: `<path d="M32 40l10 10M42 40l-10 10M58 40l10 10M68 40l-10 10" ${st(4.5)}/>`,
+    glasses: `<path d="M22 38h24v9a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8zM54 38h24v9a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8zM46 41h8" fill="#2b2333" stroke="#2b2333" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 41l5 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>`
+  };
+  const M = {
+    smile: `<path d="M35 60q15 13 30 0" ${st()}/>`,
+    grin: `<path d="M31 57q19 24 38 0z" fill="${d}"/><path d="M40 66q10 6 20 0" stroke="#ff8a8a" stroke-width="4" stroke-linecap="round" fill="none" opacity=".85"/>`,
+    laugh: `<path d="M27 55q23 32 46 0z" fill="${d}"/><path d="M38 68q12 9 24 0q-12-6-24 0z" fill="#ff7b8c"/>`,
+    small: `<path d="M43 63q7 6 14 0" ${st(4.5)}/>`,
+    flat: `<path d="M37 64h26" ${st()}/>`,
+    frown: `<path d="M35 69q15-12 30 0" ${st()}/>`,
+    cry: `<path d="M33 73q17-20 34 0z" fill="${d}"/>`,
+    wavy: `<path d="M33 67q5-7 10 0t10 0t10 0" ${st()}/>`,
+    o: `<ellipse cx="50" cy="66" rx="6" ry="7.5" fill="${d}"/>`,
+    tongue: `<path d="M35 60q15 12 30 0" ${st()}/><path d="M45 64q5 12 10 0z" fill="#ff7b8c" stroke="${d}" stroke-width="2.5"/>`,
+    kiss: `<path d="M47 57q9 3 1 7q9 3-1 8" ${st(4.5)}/>`,
+    smirk: `<path d="M38 65q12 5 24-6" ${st()}/>`,
+    teeth: `<rect x="33" y="59" width="34" height="12" rx="4" fill="#fff" stroke="${d}" stroke-width="3.5"/><path d="M33 65h34M41.5 59v12M50 59v12M58.5 59v12" stroke="${d}" stroke-width="2"/>`,
+    cat: `<path d="M37 61q6.5 7 13 0q6.5 7 13 0" ${st(4.5)}/>`
+  };
+  const B = {
+    none: '', happy: `<path d="M29 33q8-6 15-1M56 32q7-5 15 1" ${st(4)}/>`,
+    sad: `<path d="M29 37L43 31M71 37L57 31" ${st(4)}/>`, angry: `<path d="M29 31L44 38M71 31L56 38" ${st(4.5)}/>`,
+    down: `<path d="M28 36l10 4M72 36l-10 4" stroke="${d}" stroke-width="4" stroke-linecap="round" fill="none"/>`,
+    raised: `<path d="M29 33h14M56 29q7-5 15 2" ${st(4)}/>`
+  };
+  const C = {
+    none: '', blush: `<ellipse cx="25" cy="58" rx="7.5" ry="4.5" fill="#ff5f86" opacity=".55"/><ellipse cx="75" cy="58" rx="7.5" ry="4.5" fill="#ff5f86" opacity=".55"/>`,
+    soft: `<ellipse cx="25" cy="57" rx="7" ry="4" fill="#ffffff" opacity=".45"/><ellipse cx="75" cy="57" rx="7" ry="4" fill="#ffffff" opacity=".45"/>`,
+    freckles: `<g fill="${d}" opacity=".6"><circle cx="22" cy="56" r="1.6"/><circle cx="27" cy="59" r="1.6"/><circle cx="24" cy="62" r="1.6"/><circle cx="78" cy="56" r="1.6"/><circle cx="73" cy="59" r="1.6"/><circle cx="76" cy="62" r="1.6"/></g>`
+  };
+  const X = {
+    none: '', tear: `<path d="M27 52q-4 8 0 12q4-4 0-12z" fill="#7fd0ff"/>`,
+    tears: `<path d="M33 52q-3 14 1 24q4-10-1-24zM67 52q3 14-1 24q-4-10 1-24z" fill="#7fd0ff" opacity=".95"/>`,
+    sweat: `<path d="M76 22q-6 10-1 14q6-2 1-14z" fill="#7fd0ff" stroke="#fff" stroke-width="1.5"/>`,
+    hearts: heart(78, 22, .7, '#ff3b6b') + heart(88, 36, .45, '#ff3b6b'),
+    sparkles: star(80, 22, .8, '#fff8b0') + star(19, 30, .55, '#fff8b0'),
+    zzz: `<text x="70" y="28" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="15" fill="${d}">z</text><text x="80" y="18" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="11" fill="${d}">z</text>`,
+    anger: `<path d="M72 18q4 4 0 8M80 18q-4 4 0 8M72 18q4 4 8 0M72 26q4-4 8 0" stroke="#ff2d2d" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    halo: `<ellipse cx="50" cy="9" rx="18" ry="4.5" fill="none" stroke="#ffe066" stroke-width="3.5"/>`
+  };
+  const f = face;
+  return (B[f.brows] || '') + (E[f.eyes] || E.dot) + (M[f.mouth] || M.smile) + (C[f.cheeks] || '') + (X[f.extra] || '');
+}
+function ballInner(m, id) {
   return `<defs><radialGradient id="${id}" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="${m.light}"/><stop offset=".55" stop-color="${m.base}"/><stop offset="1" stop-color="${m.dark}" stop-opacity=".95"/></radialGradient></defs>
   <circle cx="50" cy="50" r="47" fill="url(#${id})"/>
   <circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
-  <g opacity=".78">${face(k)}</g>
-  <ellipse cx="33" cy="24" rx="13" ry="7.5" fill="#fff" opacity=".6" transform="rotate(-28 33 24)"/>
-  <circle cx="72" cy="74" r="4" fill="#fff" opacity=".25"/>`;
+  <g opacity=".82">${facePaths(m.face, m.dark)}</g>
+  <ellipse cx="33" cy="24" rx="13" ry="7.5" fill="#fff" opacity=".55" transform="rotate(-28 33 24)"/>
+  <circle cx="72" cy="74" r="4" fill="#fff" opacity=".22"/>`;
 }
 let gid = 0;
-const ballSVG = (k, cls = '') => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${ballInner(k, 'b' + (gid++))}</svg>`;
+// akzeptiert Schlüssel, Eintrag oder fertige Stimmung
+const ballSVG = (x, cls = '') => { const m = x && x.face && x.base ? x : moodOf(x); return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${ballInner(m, 'b' + (gid++))}</svg>`; };
 const BALLIMG = {};
-const ballImgReady = Promise.all(MKEYS.map(k => new Promise(res => {
-  const img = new Image();
-  img.onload = () => { BALLIMG[k] = img; res(); };
-  img.onerror = res;
-  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200">${ballInner(k, 'g')}</svg>`);
-})));
+function ballImg(key) {
+  if (BALLIMG[key]) return BALLIMG[key].ready ? BALLIMG[key].img : null;
+  const img = new Image(), rec = { img, ready: false }; BALLIMG[key] = rec;
+  img.onload = () => { rec.ready = true; kick && kick(); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200">${ballInner(MOODS[key] || MOODS.okay, 'g')}</svg>`);
+  return null;
+}
+const ballImgReady = Promise.all(MKEYS.map(k => new Promise(res => { ballImg(k); const r = BALLIMG[k]; r.img.addEventListener('load', res); r.img.addEventListener('error', res); })));
 
 /* ---------- Zeit ---------- */
 const pad = n => String(n).padStart(2, '0');
@@ -581,7 +875,9 @@ const S = {
   month: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
   cal: new Date(new Date().getFullYear(), new Date().getMonth(), 1), calDay: ymd(new Date()),
   entries: [], comments: [], misses: [],
-  open: new Set(), drafts: {}, cphoto: {}, loaded: false
+  open: new Set(), hist: new Set(), drafts: {}, cphoto: {}, loaded: false,
+  page: 'jar', events: [], customMoods: [],
+  evMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1), evDay: ymd(new Date())
 };
 const me = () => local.me;
 const jarOf = e => e.jar || e.user;
@@ -613,6 +909,8 @@ async function sha(text) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
+const LUDO_INIT = () => ({ phase: 'lobby', players: { mirvete: { joined: false, ready: false, seen: 0 }, amar: { joined: false, ready: false, seen: 0 } },
+  tokens: { mirvete: [-1, -1, -1, -1], amar: [-1, -1, -1, -1] }, turn: 'mirvete', dice: 0, rolled: false, sixes: 0, winner: null, last: null, rev: 0, rollSeq: 0 });
 let api;
 async function firebaseApi() {
   const A = await import(SDK + 'firebase-app.js');
@@ -623,6 +921,7 @@ async function firebaseApi() {
   catch (e) { db = F.getFirestore(app); }
   let space = null;
   const col = n => F.collection(db, 'spaces', space, n);
+  const ludoRef = () => F.doc(db, 'spaces', space, 'ludo', 'game');
   const snapList = (n, cb) => F.onSnapshot(col(n), { includeMetadataChanges: true }, s => {
     cb(s.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }) })), s.metadata);
   }, e => { console.error(e); toast('Verbindungsproblem: ' + (e.code || e.message)); });
@@ -633,45 +932,85 @@ async function firebaseApi() {
     onEntries: cb => snapList('entries', cb),
     onComments: cb => snapList('comments', cb),
     onMisses: cb => snapList('misses', cb),
+    onEvents: cb => snapList('events', cb),
+    onMoods: cb => snapList('moods', cb),
     addEntry: d => F.addDoc(col('entries'), { ...d, createdAt: F.serverTimestamp() }),
-    editEntry: (id, d) => F.updateDoc(F.doc(col('entries'), id), { ...d, editedAt: Date.now() }),
-    delEntry: id => F.deleteDoc(F.doc(col('entries'), id)),
+    // Bearbeiten: alte Fassung wandert in den Verlauf – es geht nichts verloren
+    editEntry: (id, d, prev) => F.updateDoc(F.doc(col('entries'), id), { ...d, editedAt: Date.now(), ...(prev ? { history: F.arrayUnion(prev) } : {}) }),
+    // Löschen = nur verstecken. Echtes Löschen ist in den Datenbank-Regeln verboten.
+    hideEntry: (id, on = true) => F.updateDoc(F.doc(col('entries'), id), { deleted: on, deletedAt: Date.now() }),
     addComment: d => F.addDoc(col('comments'), { ...d, createdAt: F.serverTimestamp() }),
-    delComment: id => F.deleteDoc(F.doc(col('comments'), id)),
+    hideComment: (id, on = true) => F.updateDoc(F.doc(col('comments'), id), { deleted: on, deletedAt: Date.now() }),
     react: (kind, id, emoji, user, on) => F.updateDoc(F.doc(col(kind), id), new F.FieldPath('reactions', emoji), on ? F.arrayUnion(user) : F.arrayRemove(user)),
     async addPhoto(data) { const r = await F.addDoc(col('photos'), { data, at: Date.now() }); return r.id; },
     async getPhoto(id) { const d = await F.getDoc(F.doc(col('photos'), id)); return d.exists() ? d.data().data : null; },
-    delPhoto: id => F.deleteDoc(F.doc(col('photos'), id)),
-    miss: (user, day) => F.setDoc(F.doc(col('misses'), day + '_' + user), { user, day, count: F.increment(1), last: Date.now() }, { merge: true })
+    miss: (user, day) => F.setDoc(F.doc(col('misses'), day + '_' + user), { user, day, count: F.increment(1), last: Date.now() }, { merge: true }),
+    async addMood(d) { const r = await F.addDoc(col('moods'), { ...d, at: Date.now() }); return r.id; },
+    addEvent: d => F.addDoc(col('events'), { ...d, createdAt: F.serverTimestamp() }),
+    editEvent: (id, d) => F.updateDoc(F.doc(col('events'), id), { ...d, editedAt: Date.now() }),
+    // Erinnerung nur einmal einplanen, auch wenn beide Handys gleichzeitig offen sind
+    async claimReminder(id, key) {
+      return F.runTransaction(db, async tx => {
+        const ref = F.doc(col('events'), id), s = await tx.get(ref);
+        if (!s.exists() || s.data().sched === key) return false;
+        tx.update(ref, { sched: key }); return true;
+      });
+    },
+    onLudo(cb) {
+      return F.onSnapshot(ludoRef(), s => cb(s.exists() ? s.data() : null), e => console.error(e));
+    },
+    async ludoTx(fn) {
+      return F.runTransaction(db, async tx => {
+        const ref = ludoRef(), s = await tx.get(ref);
+        const cur = normLudo(s.exists() ? s.data() : null);
+        const next = fn(structuredClone(cur));
+        if (!next) return false;
+        next.rev = (cur.rev || 0) + 1;
+        tx.set(ref, next); return true;
+      });
+    },
+    ludoSeen: user => F.setDoc(ludoRef(), { players: { [user]: { seen: Date.now() } } }, { merge: true })
   };
 }
 // Testmodus ohne Internet (nur für automatische Tests)
 function mockApi() {
-  const spaces = new Set(), data = { entries: new Map(), comments: new Map(), misses: new Map(), photos: new Map() }, subs = { entries: [], comments: [], misses: [] };
-  let n = 0; const fire = k => subs[k].forEach(cb => cb([...data[k].values()].map(x => structuredClone(x)), { hasPendingWrites: false, fromCache: false }));
+  const spaces = new Set(), data = { entries: new Map(), comments: new Map(), misses: new Map(), photos: new Map(), events: new Map(), moods: new Map() },
+    subs = { entries: [], comments: [], misses: [], events: [], moods: [], ludo: [] };
+  let n = 0, ludo = null;
+  const fire = k => k === 'ludo' ? subs.ludo.forEach(cb => cb(ludo ? structuredClone(ludo) : null)) : subs[k].forEach(cb => cb([...data[k].values()].map(x => structuredClone(x)), { hasPendingWrites: false, fromCache: false }));
   const tick = k => setTimeout(() => fire(k), 10);
-  window.__MOCK_DATA__ = data;
+  const upd = (k, id, d) => { const x = data[k].get(id); if (x) { Object.assign(x, d); tick(k); } };
+  window.__MOCK_DATA__ = data; window.__MOCK_LUDO__ = () => ludo; window.__MOCK_SET_LUDO__ = s => { ludo = s; tick('ludo'); };
+  const on = k => cb => { subs[k].push(cb); tick(k); };
   return {
     async exists(h) { return spaces.has(h); }, async create(h) { spaces.add(h); }, use() {},
-    onEntries(cb) { subs.entries.push(cb); tick('entries'); }, onComments(cb) { subs.comments.push(cb); tick('comments'); }, onMisses(cb) { subs.misses.push(cb); tick('misses'); },
+    onEntries: on('entries'), onComments: on('comments'), onMisses: on('misses'), onEvents: on('events'), onMoods: on('moods'), onLudo: on('ludo'),
     async addEntry(d) { const id = 'e' + (++n); data.entries.set(id, { id, ...d }); tick('entries'); },
-    async editEntry(id, d) { Object.assign(data.entries.get(id), d); tick('entries'); },
-    async delEntry(id) { data.entries.delete(id); tick('entries'); },
+    async editEntry(id, d, prev) { const x = data.entries.get(id); if (prev) x.history = [...(x.history || []), prev]; upd('entries', id, { ...d, editedAt: Date.now() }); },
+    async hideEntry(id, on = true) { upd('entries', id, { deleted: on, deletedAt: Date.now() }); },
     async addComment(d) { const id = 'c' + (++n); data.comments.set(id, { id, ...d }); tick('comments'); },
-    async delComment(id) { data.comments.delete(id); tick('comments'); },
+    async hideComment(id, on = true) { upd('comments', id, { deleted: on, deletedAt: Date.now() }); },
     async react(kind, id, emoji, user, on) { const x = data[kind].get(id); x.reactions = x.reactions || {}; const a = new Set(x.reactions[emoji] || []); on ? a.add(user) : a.delete(user); x.reactions[emoji] = [...a]; tick(kind); },
-    async addPhoto(d) { const id = 'p' + (++n); data.photos.set(id, d); return id; }, async getPhoto(id) { return data.photos.get(id) || null; }, async delPhoto(id) { data.photos.delete(id); },
-    async miss(user, day) { const id = day + '_' + user, x = data.misses.get(id) || { id, user, day, count: 0 }; x.count++; x.last = Date.now(); data.misses.set(id, x); tick('misses'); }
+    async addPhoto(d) { const id = 'p' + (++n); data.photos.set(id, d); return id; }, async getPhoto(id) { return data.photos.get(id) || null; },
+    async miss(user, day) { const id = day + '_' + user, x = data.misses.get(id) || { id, user, day, count: 0 }; x.count++; x.last = Date.now(); data.misses.set(id, x); tick('misses'); },
+    async addMood(d) { const id = 'm' + (++n); data.moods.set(id, { id, ...d, at: Date.now() }); tick('moods'); return id; },
+    async addEvent(d) { const id = 'v' + (++n); data.events.set(id, { id, ...d }); tick('events'); },
+    async editEvent(id, d) { upd('events', id, { ...d, editedAt: Date.now() }); },
+    async claimReminder(id, key) { const x = data.events.get(id); if (!x || x.sched === key) return false; x.sched = key; tick('events'); return true; },
+    async ludoTx(fn) { const cur = normLudo(ludo); const next = fn(structuredClone(cur)); if (!next) return false; next.rev = (cur.rev || 0) + 1; ludo = next; tick('ludo'); return true; },
+    async ludoSeen(user) { ludo = normLudo(ludo); ludo.players[user].seen = Date.now(); tick('ludo'); }
   };
 }
 
 /* ---------- Mitteilungen über ntfy ---------- */
 const topicCache = {};
 async function topicFor(u) { if (!topicCache[u]) topicCache[u] = 'stimmungsglas-' + (await sha(local.space + '|ntfy|' + u)).slice(0, 24); return topicCache[u]; }
-async function notify(to, title, message, tags = 'heart') {
-  if (local.notify === false || window.__MOCK_DB__) return;
+async function notify(to, title, message, tags = 'heart', delayAt = null) {
+  if ((local.notify === false && !delayAt) || window.__MOCK_DB__) { if (window.__MOCK_DB__) (window.__NTFY__ = window.__NTFY__ || []).push({ to, title, message, delayAt }); return; }
   try {
-    await fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: await topicFor(to), title, message, tags: [tags], click: APP_URL, priority: 3 }) });
+    const body = { topic: await topicFor(to), title, message, tags: [tags], click: APP_URL, priority: delayAt ? 4 : 3 };
+    if (delayAt) body.delay = String(Math.floor(delayAt / 1000));
+    await fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify(body) });
   } catch (e) { console.warn('ntfy', e); }
 }
 
@@ -708,11 +1047,9 @@ $('#newYes').addEventListener('click', async () => {
 });
 $('#newNo').addEventListener('click', () => { $('#pin').value = ''; showStep('#stepPin'); });
 
-/* ---------- Glas (Canvas mit Physik) ---------- */
+/* ---------- Glas (Canvas mit echter Physik) ---------- */
 const cv = $('#jar'), ctx = cv.getContext('2d');
 const W = 300, H = 340;
-const J = { L: 37, R: 263, B: 313, rc: 52, shoulder: 118, nL: 77, nR: 223 };
-let balls = [], running = false, still = 0;
 function sizeCanvas() { const dpr = Math.min(3, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
 function jarPath() {
   const p = new Path2D();
@@ -725,6 +1062,124 @@ function jarPath() {
   return p;
 }
 const JAR = jarPath();
+// Innenkontur als geschlossenes Polygon (inkl. Deckel) – daraus kann keine Kugel entkommen
+const POLY = (() => {
+  const pts = [], add = (x, y) => pts.push([x, y]);
+  const bez = (p0, p1, p2, p3, n) => { for (let i = 1; i <= n; i++) { const t = i / n, u = 1 - t; add(u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0], u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1]); } };
+  const quad = (p0, p1, p2, n) => { for (let i = 1; i <= n; i++) { const t = i / n, u = 1 - t; add(u*u*p0[0] + 2*u*t*p1[0] + t*t*p2[0], u*u*p0[1] + 2*u*t*p1[1] + t*t*p2[1]); } };
+  add(72, 58); add(72, 74); bez([72, 74], [72, 96], [30, 98], [30, 132], 12); add(30, 262); quad([30, 262], [30, 320], [88, 320], 12);
+  add(212, 320); quad([212, 320], [270, 320], [270, 262], 12); add(270, 132); bez([270, 132], [270, 98], [228, 96], [228, 74], 12); add(228, 58);
+  return pts;
+})();
+function inPoly(x, y) { let c = false; for (let i = 0, j = POLY.length - 1; i < POLY.length; j = i++) { const [xi, yi] = POLY[i], [xj, yj] = POLY[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+const SEGS = POLY.map((p, i) => {
+  const q = POLY[(i + 1) % POLY.length], dx = q[0] - p[0], dy = q[1] - p[1], len = Math.hypot(dx, dy) || 1;
+  let nx = -dy / len, ny = dx / len; const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+  if (!inPoly(mx + nx * 2, my + ny * 2)) { nx = -nx; ny = -ny; }       // Normale zeigt immer ins Glas
+  return { ax: p[0], ay: p[1], dx, dy, len2: dx * dx + dy * dy, nx, ny };
+});
+const WALL = 3.5, REST_BALL = .32, REST_WALL = .28, FRICTION = .035, SUB = 4, VMAX = 9;
+let balls = [], running = false, still = 0;
+const grav = { x: 0, y: 1 }, gravT = { x: 0, y: 1 };   // Schwerkraft (1 = normal nach unten)
+const G = .34;
+let shakeLock = 0;
+
+function radiusFor(n) { return n <= 8 ? 26 : Math.max(10, 26 * Math.sqrt(8 / n)); }
+function spawnGrid(n, r) {
+  // Startpositionen ohne Überlappung im oberen Teil des Glases
+  const pos = [], step = r * 2.15; let y = 132 + r;
+  while (pos.length < n && y < 312) {
+    for (let x = 40 + r; x <= 260 - r && pos.length < n; x += step) if (inPoly(x, y)) pos.push([x + (Math.random() - .5) * 3, y]);
+    y += step;
+  }
+  while (pos.length < n) pos.push([150 + (Math.random() - .5) * 40, 200]);
+  return pos.reverse();
+}
+function setBalls(list, animate) {
+  const r = radiusFor(list.length), keep = new Map(balls.map(b => [b.id, b]));
+  const spots = spawnGrid(list.length, r);
+  balls = list.map((e, i) => {
+    const old = keep.get(e.id);
+    if (old && !animate) { old.r = r; old.mood = e.mood; return old; }
+    const [x, y] = spots[i];
+    return { id: e.id, mood: e.mood, x, y, vx: (Math.random() - .5) * .6, vy: 0, r, a: Math.random() * 6.28 };
+  });
+  kick();
+}
+function dropBall(e) {
+  const r = radiusFor(balls.length + 1); balls.forEach(b => b.r = r);
+  const x = 150 + (Math.random() - .5) * 50;
+  balls.push({ id: e.id, mood: e.mood, x, y: 64 + r, vx: 0, vy: 0, r, a: 0 }); kick();
+}
+// Schütteln (Antippen oder Handy) – mit Sperre, damit man es nicht zuspammen kann
+function shake(f = 1, minGap = 1400) {
+  const now = performance.now(); if (now - shakeLock < minGap) return false; shakeLock = now;
+  const gl = Math.hypot(grav.x, grav.y) || 1, ux = -grav.x / gl, uy = -grav.y / gl;   // gegen die Schwerkraft
+  balls.forEach(b => { const k = (3.2 + Math.random() * 2.6) * f; b.vx += ux * k + (Math.random() - .5) * 3 * f; b.vy += uy * k + (Math.random() - .5) * 3 * f; });
+  kick(); return true;
+}
+function kick() { still = 0; if (!running) { running = true; requestAnimationFrame(step); } }
+function wallCollide(b) {
+  const R = b.r + WALL;
+  if (!inPoly(b.x, b.y)) {
+    // Sicherheitsnetz: Kugel zurück ins Glas
+    let best = null, bd = Infinity;
+    for (const s of SEGS) { const t = Math.max(0, Math.min(1, ((b.x - s.ax) * s.dx + (b.y - s.ay) * s.dy) / s.len2)); const qx = s.ax + s.dx * t, qy = s.ay + s.dy * t, d = Math.hypot(b.x - qx, b.y - qy); if (d < bd) { bd = d; best = { qx, qy, s }; } }
+    b.x = best.qx + best.s.nx * R; b.y = best.qy + best.s.ny * R; b.vx *= .2; b.vy *= .2;
+  }
+  for (const s of SEGS) {
+    const t = Math.max(0, Math.min(1, ((b.x - s.ax) * s.dx + (b.y - s.ay) * s.dy) / s.len2));
+    const qx = s.ax + s.dx * t, qy = s.ay + s.dy * t; let dx = b.x - qx, dy = b.y - qy; const d = Math.hypot(dx, dy);
+    if (d >= R) continue;
+    let nx, ny; if (d > 1e-6) { nx = dx / d; ny = dy / d; if (nx * s.nx + ny * s.ny < 0) { nx = s.nx; ny = s.ny; } } else { nx = s.nx; ny = s.ny; }
+    b.x = qx + nx * R; b.y = qy + ny * R;
+    const vn = b.vx * nx + b.vy * ny;
+    if (vn < 0) {
+      b.vx -= (1 + REST_WALL) * vn * nx; b.vy -= (1 + REST_WALL) * vn * ny;
+      const tx = -ny, ty = nx, vt = b.vx * tx + b.vy * ty;
+      b.vx -= vt * FRICTION * tx; b.vy -= vt * FRICTION * ty;
+      if (Math.abs(vn) < .25) { b.vx -= vn * nx * 0; }
+    }
+  }
+}
+function ballCollide(a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y, min = a.r + b.r, d2 = dx * dx + dy * dy;
+  if (d2 >= min * min || d2 < 1e-8) return;
+  const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, o = (min - d) / 2;
+  a.x -= nx * o; a.y -= ny * o; b.x += nx * o; b.y += ny * o;
+  const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+  if (rv < 0) {
+    const j = -(1 + REST_BALL) * rv / 2;
+    a.vx -= j * nx; a.vy -= j * ny; b.vx += j * nx; b.vy += j * ny;
+    const tx = -ny, ty = nx, vt = ((b.vx - a.vx) * tx + (b.vy - a.vy) * ty) * FRICTION * .5;
+    a.vx += vt * tx; a.vy += vt * ty; b.vx -= vt * tx; b.vy -= vt * ty;
+  }
+}
+function step() {
+  // Schwerkraft sanft dem Handy folgen lassen
+  grav.x += (gravT.x - grav.x) * .18; grav.y += (gravT.y - grav.y) * .18;
+  const dt = 1 / SUB; let maxV = 0;
+  const gl = Math.hypot(grav.x, grav.y) || 1, rx = grav.y / gl, ry = -grav.x / gl;   // Rollrichtung quer zur Schwerkraft
+  for (let s = 0; s < SUB; s++) {
+    for (const b of balls) {
+      b.vx += grav.x * G * dt; b.vy += grav.y * G * dt;
+      const sp = Math.hypot(b.vx, b.vy); if (sp > VMAX) { b.vx *= VMAX / sp; b.vy *= VMAX / sp; }
+      b.vx *= .9985; b.vy *= .9985;
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      b.a += (b.vx * rx + b.vy * ry) * dt / b.r;
+    }
+    for (let it = 0; it < 2; it++) {
+      for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) ballCollide(balls[i], balls[j]);
+      for (const b of balls) wallCollide(b);
+    }
+  }
+  for (const b of balls) maxV = Math.max(maxV, Math.hypot(b.vx, b.vy));
+  draw();
+  const gMove = Math.abs(gravT.x - grav.x) + Math.abs(gravT.y - grav.y);
+  still = maxV < .06 && gMove < .01 ? still + 1 : 0;
+  if (still > 50) { balls.forEach(b => { b.vx = 0; b.vy = 0; }); running = false; return; }
+  requestAnimationFrame(step);
+}
 function drawJarBack() {
   ctx.clearRect(0, 0, W, H);
   ctx.save(); ctx.fillStyle = 'rgba(120,60,50,.12)'; ctx.beginPath(); ctx.ellipse(150, 326, 112, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
@@ -756,64 +1211,14 @@ function drawJarFront() {
   ctx.strokeStyle = 'rgba(0,0,0,.08)'; ctx.lineWidth = 1;
   for (let x = 80; x < 228; x += 8) { ctx.beginPath(); ctx.moveTo(x, 38); ctx.lineTo(x, 54); ctx.stroke(); }
 }
-function radiusFor(n) { return n <= 8 ? 26 : Math.max(10, 26 * Math.sqrt(8 / n)); }
-function setBalls(list, animate) {
-  const r = radiusFor(list.length);
-  const keep = new Map(balls.map(b => [b.id, b]));
-  balls = list.map((e, i) => {
-    const old = keep.get(e.id);
-    if (old && !animate) { old.r = r; old.mood = e.mood; return old; }
-    const x = 150 + (Math.random() - .5) * 90, y = animate ? -30 - i * (list.length > 20 ? 18 : 34) : 60;
-    return { id: e.id, mood: e.mood, x, y, px: x + (Math.random() - .5) * 2, py: y - 2, r, a: Math.random() * 6.28 };
-  });
-  kick();
-}
-function dropBall(e) { const r = radiusFor(balls.length + 1); balls.forEach(b => b.r = r); const x = 150 + (Math.random() - .5) * 60; balls.push({ id: e.id, mood: e.mood, x, y: 20, px: x, py: 18, r, a: 0 }); kick(); }
-function shake(f = 1) { balls.forEach(b => { b.py = b.y + (6 + Math.random() * 8) * f; b.px = b.x + (Math.random() - .5) * 10 * f; }); kick(); }
-function kick() { still = 0; if (!running) { running = true; requestAnimationFrame(step); } }
-function constrain(b) {
-  const r = b.r;
-  if (b.y < J.shoulder) { if (b.x - r < J.nL) b.x = J.nL + r; if (b.x + r > J.nR) b.x = J.nR - r; }
-  else { if (b.x - r < J.L) b.x = J.L + r; if (b.x + r > J.R) b.x = J.R - r; }
-  if (b.y + r > J.B) b.y = J.B - r;
-  for (const cx of [J.L + J.rc, J.R - J.rc]) {
-    const cy = J.B - J.rc;
-    if (b.y > cy && ((cx < 150 && b.x < cx) || (cx > 150 && b.x > cx))) {
-      const dx = b.x - cx, dy = b.y - cy, d = Math.hypot(dx, dy), max = J.rc - r;
-      if (d > max) { b.x = cx + dx / d * max; b.y = cy + dy / d * max; }
-    }
-  }
-}
-function step() {
-  const G = .42, damp = .992; let energy = 0;
-  for (const b of balls) {
-    const vx = (b.x - b.px) * damp, vy = (b.y - b.py) * damp;
-    b.px = b.x; b.py = b.y; b.x += vx; b.y += vy + G; b.a += vx / b.r;
-  }
-  for (let it = 0; it < 4; it++) {
-    for (let i = 0; i < balls.length; i++) {
-      const a = balls[i];
-      for (let j = i + 1; j < balls.length; j++) {
-        const b = balls[j], dx = b.x - a.x, dy = b.y - a.y, min = a.r + b.r, d2 = dx * dx + dy * dy;
-        if (d2 < min * min && d2 > .0001) { const d = Math.sqrt(d2), o = (min - d) / 2, nx = dx / d, ny = dy / d; a.x -= nx * o; a.y -= ny * o; b.x += nx * o; b.y += ny * o; }
-      }
-      constrain(a);
-    }
-  }
-  for (const b of balls) energy += Math.abs(b.x - b.px) + Math.abs(b.y - b.py);
-  draw();
-  still = energy < .05 * Math.max(1, balls.length) ? still + 1 : 0;
-  if (still > 40) { running = false; return; }
-  requestAnimationFrame(step);
-}
 function draw() {
   drawJarBack();
   ctx.save(); ctx.clip(JAR);
+  const gl = Math.hypot(grav.x, grav.y) || 1, sx = grav.x / gl, sy = grav.y / gl;
   for (const b of balls) {
-    const img = BALLIMG[b.mood];
+    const img = ballImg(b.mood);
     ctx.save(); ctx.translate(b.x, b.y);
-    ctx.fillStyle = 'rgba(80,40,40,.12)'; ctx.beginPath(); ctx.ellipse(0, b.r * .92, b.r * .8, b.r * .22, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.rotate(Math.sin(b.a) * .35);
+    ctx.rotate(b.a);
     if (img) ctx.drawImage(img, -b.r, -b.r, b.r * 2, b.r * 2);
     else { ctx.fillStyle = MOODS[b.mood]?.base || '#ccc'; ctx.beginPath(); ctx.arc(0, 0, b.r, 0, 7); ctx.fill(); }
     ctx.restore();
@@ -821,31 +1226,47 @@ function draw() {
   ctx.restore();
   drawJarFront();
 }
-cv.addEventListener('click', () => { shake(); askMotion(); });
+cv.addEventListener('click', () => { if (!shake()) { cv.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(0)' }], { duration: 180 }); } askMotion(); });
 
-/* ---------- Handy schütteln ---------- */
-let motionOn = false, lastShake = 0;
+/* ---------- Handy neigen & schütteln ---------- */
+let motionOn = false, lastShake = 0, calib = local.gcal || 0, calibN = 0, calibSum = 0;
 function onMotion(e) {
+  const g = e.accelerationIncludingGravity;
+  if (g && g.x != null) {
+    let ax = g.x, ay = g.y;
+    if (!calib) {   // Vorzeichen je nach Handy (iOS/Android) einmal automatisch erkennen
+      if (Math.abs(ay) > 5) { calibSum += Math.sign(ay); calibN++; }
+      if (calibN >= 8) { calib = calibSum >= 0 ? 1 : -1; local.gcal = calib; saveLocal(); }
+    }
+    const c = calib || 1;
+    let dx = -ax * c, dy = -ay * c;                                   // Schwerkraft im Geräte-System (y nach oben)
+    const ang = ((screen.orientation && screen.orientation.angle) || window.orientation || 0) * Math.PI / 180;
+    const sx = dx * Math.cos(ang) + dy * Math.sin(ang), sy = -dx * Math.sin(ang) + dy * Math.cos(ang);
+    let gx = sx / 9.81, gy = -sy / 9.81; const m = Math.hypot(gx, gy);
+    if (m > 1) { gx /= m; gy /= m; }
+    if (Math.abs(gx - gravT.x) + Math.abs(gy - gravT.y) > .02) { gravT.x = gx; gravT.y = gy; kick(); }
+  }
   const a = e.acceleration && e.acceleration.x != null ? e.acceleration : null;
-  let mag;
-  if (a) mag = Math.hypot(a.x || 0, a.y || 0, a.z || 0);
-  else { const g = e.accelerationIncludingGravity || {}; mag = Math.abs(Math.hypot(g.x || 0, g.y || 0, g.z || 0) - 9.81); }
-  const now = Date.now();
-  if (mag > 13 && now - lastShake > 450) { lastShake = now; shake(Math.min(2.2, mag / 12)); if (navigator.vibrate) navigator.vibrate(20); }
+  if (a) {
+    const mag = Math.hypot(a.x || 0, a.y || 0, a.z || 0), now = Date.now();
+    if (mag > 14 && now - lastShake > 900) { lastShake = now; if (shake(Math.min(1.8, mag / 14), 900) && navigator.vibrate) navigator.vibrate(18); }
+  }
 }
 async function askMotion(fromMenu) {
   if (motionOn || typeof DeviceMotionEvent === 'undefined') { if (fromMenu && !motionOn) toast('Dieses Gerät hat keinen Bewegungssensor'); return; }
   try {
     if (typeof DeviceMotionEvent.requestPermission === 'function') {
       const r = await DeviceMotionEvent.requestPermission();
-      if (r !== 'granted') { if (fromMenu) toast('Schütteln wurde nicht erlaubt'); return; }
+      if (r === 'denied') { if (fromMenu) toast('Bewegung wurde nicht erlaubt – in den Einstellungen des Browsers freigeben'); return; }
     }
     addEventListener('devicemotion', onMotion); motionOn = true; local.motion = true; saveLocal();
-    $('#motionBtn').textContent = '📳 Schütteln ist aktiv – schüttle dein Handy!';
-    if (fromMenu) toast('Schüttle dein Handy 📳');
+    if (fromMenu) toast('Neig und schüttle dein Handy 📳');
+    if ($('#motionBtn')) $('#motionBtn').textContent = '📳 Neigen & Schütteln ist aktiv';
   } catch (e) { console.warn(e); }
 }
-document.addEventListener('click', () => { if (local.motion && !motionOn) askMotion(); }, { once: false, capture: true });
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// Android: Sensor beim ersten Tippen still aktivieren. iPhone: fragt einmal (beim Tippen aufs Glas oder im Menü)
+document.addEventListener('click', () => { if (!motionOn && (local.motion || !isIOS)) askMotion(); }, { capture: true });
 if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission !== 'function') { addEventListener('devicemotion', onMotion); motionOn = true; }
 
 /* ---------- Fotos ---------- */
@@ -883,14 +1304,17 @@ document.addEventListener('click', e => {
 
 /* ---------- Darstellung ---------- */
 const inMonth = (e, m) => { const d = new Date(e.at); return d.getFullYear() === m.getFullYear() && d.getMonth() === m.getMonth(); };
-const monthEntries = j => S.entries.filter(e => jarOf(e) === j && inMonth(e, S.month)).sort((a, b) => a.at - b.at);
-const latest = u => S.entries.filter(e => jarOf(e) === u).sort((a, b) => b.at - a.at)[0];
+const visible = () => S.entries.filter(e => !e.deleted);
+const monthEntries = j => visible().filter(e => jarOf(e) === j && inMonth(e, S.month)).sort((a, b) => a.at - b.at);
+const latest = u => visible().filter(e => jarOf(e) === u).sort((a, b) => b.at - a.at)[0];
 const canWrite = j => j === me() || j === 'wir';
 const today = () => ymd(new Date());
 const missCount = (u, day) => S.misses.filter(m => m.user === u && (!day || m.day === day)).reduce((a, m) => a + (m.count || 0), 0);
+const visComments = id => S.comments.filter(c => c.entryId === id && !c.deleted).sort((a, b) => a.at - b.at);
 let lastJarKey = '';
 
 function render(opts = {}) {
+  if (S.page !== 'jar') { renderPage(); return; }
   const u = S.view, mine = canWrite(u);
   $$('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.u === u));
   $('#jarTitle').textContent = JARS[u];
@@ -898,14 +1322,12 @@ function render(opts = {}) {
   const now = new Date(); $('#mNext').disabled = S.month.getFullYear() === now.getFullYear() && S.month.getMonth() === now.getMonth();
   $('#mNext').style.opacity = $('#mNext').disabled ? .3 : 1;
 
-  // Geburtstag heute?
   const bd = bdayOn(now);
   $('#bday').innerHTML = bd.map(p => `<div class="card bday">🎂 Happy Birthday, ${USERS[p]}! 🎉<small>${USERS[p]} wird heute ${now.getFullYear() - BDAY[p].y} ❤</small></div>`).join('');
 
-  // Paar-Karte
   $('#pair').innerHTML = ORDER.map(p => {
     const l = latest(p);
-    return `<button class="pcell" data-u="${p}" aria-current="${p === u}"><span class="pn">${USERS[p]}${p === me() ? ' · ich' : ''}</span>${l ? ballSVG(l.mood, 'pb') : `<svg class="pb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(59,42,36,.18)" stroke-width="4" stroke-dasharray="8 8"/></svg>`}<b>${l ? MOODS[l.mood].label : 'Noch nichts'}</b><small>${l ? when(l.at) : 'leeres Glas'}</small></button>`;
+    return `<button class="pcell" data-u="${p}" aria-current="${p === u}"><span class="pn">${USERS[p]}${p === me() ? ' · ich' : ''}</span>${l ? ballSVG(l, 'pb') : `<svg class="pb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(59,42,36,.18)" stroke-width="4" stroke-dasharray="8 8"/></svg>`}<b>${l ? esc(moodOf(l).label) : 'Noch nichts'}</b><small>${l ? when(l.at) : 'leeres Glas'}</small></button>`;
   }).join('');
   $$('.pcell').forEach(b => b.addEventListener('click', () => switchView(b.dataset.u)));
   const o = other(me()), mineToday = missCount(me(), today()), theirsToday = missCount(o, today());
@@ -924,14 +1346,17 @@ function render(opts = {}) {
     if (!newOnes.length) kick();
   }
   $('#jarHint').hidden = list.length > 0;
-  const cnt = Object.fromEntries(MKEYS.map(k => [k, list.filter(e => e.mood === k).length]));
-  $('#legend').innerHTML = MKEYS.map(k => `<button class="mood" data-m="${k}" ${mine ? '' : 'disabled'} aria-label="${MOODS[k].label}${mine ? ' eintragen' : ''}">${ballSVG(k)}${MOODS[k].label}<span class="cnt">${cnt[k]}</span></button>`).join('');
+  // Legende: Stimmungen dieses Monats (meiste zuerst), sonst die Klassiker
+  const cnt = {}; list.forEach(e => cnt[e.mood] = (cnt[e.mood] || 0) + 1);
+  let keys = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
+  if (keys.length < 6) keys = keys.concat(['super', 'gut', 'verliebt', 'okay', 'schlecht', 'schlimm'].filter(k => !keys.includes(k))).slice(0, Math.max(6, keys.length));
+  $('#legend').innerHTML = keys.map(k => `<button class="mood" data-m="${esc(k)}" ${mine ? '' : 'disabled'} aria-label="${esc(MOODS[k]?.label || '')}${mine ? ' eintragen' : ''}">${ballSVG(k)}<span class="ml">${esc(MOODS[k]?.label || '')}</span><span class="cnt">${cnt[k] || 0}</span></button>`).join('');
   if (mine) $$('#legend .mood').forEach(b => b.addEventListener('click', () => openComposer(null, b.dataset.m)));
   const tot = list.length || 1;
-  $('#statbar').innerHTML = list.length ? MKEYS.map(k => `<i style="width:${cnt[k] / tot * 100}%;background:${MOODS[k].base}" title="${MOODS[k].label}: ${cnt[k]}"></i>`).join('') : '';
+  $('#statbar').innerHTML = list.length ? Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).map(k => `<i style="width:${cnt[k] / tot * 100}%;background:${MOODS[k]?.base || '#ccc'}" title="${esc(MOODS[k]?.label || '')}: ${cnt[k]}"></i>`).join('') : '';
   $('#addBtn').hidden = !mine;
   $('#addBtn').textContent = u === 'wir' ? '＋ Gemeinsames Erlebnis ins Glas' : '＋ Heute ins Glas legen';
-  $('#sub').textContent = u === 'wir' ? 'Euer gemeinsames Glas – hier dürft ihr beide reinlegen 💞' : mine ? 'Tippe auf eine Kugel – und aufs Glas oder schüttle dein Handy.' : `Das ist ${USERS[u]}s Glas. Unten kannst du kommentieren und reagieren ❤`;
+  $('#sub').textContent = u === 'wir' ? 'Euer gemeinsames Glas – hier dürft ihr beide reinlegen 💞' : mine ? 'Neig dein Handy – die Kugeln rollen mit. Antippen schüttelt das Glas.' : `Das ist ${USERS[u]}s Glas. Unten kannst du kommentieren und reagieren ❤`;
   renderList(list.slice().reverse());
   if ($('#overview').classList.contains('on')) renderOverview();
 }
@@ -942,13 +1367,18 @@ function reactionsHTML(kind, item) {
     `<button class="chip${a.includes(me()) ? ' mine' : ''}" data-react="${kind}|${item.id}|${esc(emo)}" title="${a.map(x => USERS[x]).join(' & ')}">${emo}<small>${a.length > 1 ? a.length : esc(USERS[a[0]]?.[0] || '')}</small></button>`).join('');
   return chips + `<button class="chip add" data-addreact="${kind}|${item.id}" aria-label="Reagieren">＋🙂</button>`;
 }
+function historyHTML(e) {
+  if (!S.hist.has(e.id) || !e.history?.length) return '';
+  return `<div class="hist"><div class="hist-t">Frühere Fassungen</div>${e.history.slice().reverse().map(h => `<div class="hist-i">${ballSVG(h.mood || e.mood)}<div><small>${h.at ? when(h.at) : ''} · ${esc(moodOf(h.mood || e.mood).label)}</small>${h.text ? `<div>${esc(h.text)}</div>` : '<div class="subtle" style="text-align:left;margin:0">(kein Text)</div>'}</div></div>`).join('')}</div>`;
+}
 function entryCard(e) {
-  const cms = S.comments.filter(c => c.entryId === e.id).sort((a, b) => a.at - b.at), open = S.open.has(e.id), cp = S.cphoto[e.id];
+  const cms = visComments(e.id), open = S.open.has(e.id), cp = S.cphoto[e.id], m = moodOf(e);
   return `<article class="card entry" data-id="${e.id}">
-    <div class="ehead">${ballSVG(e.mood)}<div><b>${MOODS[e.mood]?.label || ''}</b><small>${esc(USERS[e.user])} · ${when(e.at)}${e.editedAt ? ' · bearbeitet' : ''}</small></div><span class="sp"></span>
-    ${e.user === me() ? `<button class="more" data-edit="${e.id}" aria-label="Bearbeiten">✎</button><button class="more" data-del="${e.id}" aria-label="Löschen">🗑</button>` : ''}</div>
+    <div class="ehead">${ballSVG(e)}<div><b>${esc(m.label)}</b><small>${esc(USERS[e.user])} · ${when(e.at)}${e.editedAt ? ` · <button class="linkbtn" data-hist="${e.id}">bearbeitet${e.history?.length ? ' ▾' : ''}</button>` : ''}</small></div><span class="sp"></span>
+    ${e.user === me() ? `<button class="more" data-edit="${e.id}" aria-label="Bearbeiten">✎</button><button class="more" data-del="${e.id}" aria-label="In den Papierkorb">🗑</button>` : ''}</div>
     ${e.text ? `<div class="etext">${esc(e.text)}</div>` : ''}
     ${e.photoId ? `<img class="photo" data-photo="${esc(e.photoId)}" alt="Foto">` : ''}
+    ${historyHTML(e)}
     <div class="reacts">${reactionsHTML('entries', e)}<button class="chip cm" data-toggle="${e.id}">💬 ${cms.length || ''} ${cms.length === 1 ? 'Kommentar' : 'Kommentare'}</button></div>
     ${open ? `<div class="comments">${cms.map(c => `<div class="cmt"><span class="av ${c.user}">${esc(USERS[c.user]?.[0])}</span><div><div class="bubble"><div class="who2">${esc(USERS[c.user])}<small>${when(c.at)}</small>${c.user === me() ? `<button class="cdel" data-cdel="${c.id}">löschen</button>` : ''}</div>${c.text ? `<div class="t">${esc(c.text)}</div>` : ''}${c.photoId ? `<img class="photo sm" data-photo="${esc(c.photoId)}" alt="Foto">` : ''}</div><div class="reacts">${reactionsHTML('comments', c)}</div></div></div>`).join('')}
       ${cp ? `<div class="cprev"><img src="${cp}" alt="">Foto angehängt<button data-cpdel="${e.id}">✕</button></div>` : ''}
@@ -976,20 +1406,15 @@ $('#list').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   const d = t.dataset;
   if (d.toggle) { S.open.has(d.toggle) ? S.open.delete(d.toggle) : S.open.add(d.toggle); render(); if (S.open.has(d.toggle)) setTimeout(() => $(`[data-cin="${d.toggle}"]`)?.focus(), 30); }
+  else if (d.hist) { S.hist.has(d.hist) ? S.hist.delete(d.hist) : S.hist.add(d.hist); render(); }
   else if (d.react) { const [k, id, emo] = d.react.split('|'); toggleReact(k, id, emo); }
   else if (d.addreact) { const [k, id] = d.addreact.split('|'); openQuick(t, k, id); }
   else if (d.send) sendComment(d.send);
   else if (d.cam) { camFor = d.cam; $('#cFile').value = ''; $('#cFile').click(); }
   else if (d.cpdel) { delete S.cphoto[d.cpdel]; render(); }
   else if (d.edit) openComposer(S.entries.find(x => x.id === d.edit));
-  else if (d.del) ask('Diese Kugel und alle Kommentare dazu werden gelöscht.', async () => {
-    const id = d.del, en = S.entries.find(x => x.id === id);
-    await api.delEntry(id);
-    if (en?.photoId) api.delPhoto(en.photoId).catch(() => {});
-    for (const c of S.comments.filter(c => c.entryId === id)) { await api.delComment(c.id); if (c.photoId) api.delPhoto(c.photoId).catch(() => {}); }
-    toast('Gelöscht');
-  });
-  else if (d.cdel) ask('Dieser Kommentar wird gelöscht.', async () => { const c = S.comments.find(x => x.id === d.cdel); await api.delComment(d.cdel); if (c?.photoId) api.delPhoto(c.photoId).catch(() => {}); });
+  else if (d.del) ask('Die Kugel kommt in den Papierkorb (Menü ⋯). Von dort kannst du sie jederzeit zurückholen.', async () => { await api.hideEntry(d.del, true); toast('In den Papierkorb gelegt'); }, 'In den Papierkorb');
+  else if (d.cdel) ask('Der Kommentar kommt in den Papierkorb (Menü ⋯) und lässt sich zurückholen.', async () => { await api.hideComment(d.cdel, true); toast('In den Papierkorb gelegt'); }, 'In den Papierkorb');
 });
 $('#cFile').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f || !camFor) return;
@@ -1024,7 +1449,30 @@ async function toggleReact(kind, id, emo) {
   } catch (err) { console.error(err); toast('Reaktion nicht gespeichert'); }
 }
 
+/* ---------- Papierkorb ---------- */
+function renderTrash() {
+  const es = S.entries.filter(e => e.deleted).sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0));
+  const cs = S.comments.filter(c => c.deleted).sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0));
+  $('#trashBody').innerHTML = (!es.length && !cs.length) ? `<p class="subtle">Der Papierkorb ist leer. Alles ist sicher gespeichert ✨</p>` :
+    es.map(e => `<div class="tr">${ballSVG(e)}<div><b>${esc(moodOf(e).label)}</b> <small>${esc(JARS[jarOf(e)])} · ${when(e.at)}</small><div class="tx">${esc(e.text || '')}</div></div><button class="btn soft sm" data-restore="entries|${e.id}">Zurückholen</button></div>`).join('') +
+    cs.map(c => `<div class="tr"><span class="av ${c.user}">${esc(USERS[c.user]?.[0])}</span><div><b>Kommentar</b> <small>${when(c.at)}</small><div class="tx">${esc(c.text || (c.photoId ? '📷 Foto' : ''))}</div></div><button class="btn soft sm" data-restore="comments|${c.id}">Zurückholen</button></div>`).join('');
+}
+$('#trashBody').addEventListener('click', async e => {
+  const b = e.target.closest('[data-restore]'); if (!b) return;
+  const [k, id] = b.dataset.restore.split('|');
+  try { await (k === 'entries' ? api.hideEntry(id, false) : api.hideComment(id, false)); toast('Zurückgeholt ✨'); } catch (err) { console.error(err); toast('Hat nicht geklappt'); }
+});
+
 /* ---------- Vermiss dich ---------- */
+let missPend = 0, missLast = 0, missTimer = null;
+function missNotify() {
+  // höchstens alle 2 Minuten eine Mitteilung – die Klicks dazwischen werden zusammengezählt
+  missPend++;
+  const send = () => { const n = missPend; missPend = 0; missLast = Date.now(); notify(other(me()), 'Stimmungsglas 💗', n > 1 ? `${USERS[me()]} vermisst dich (${n}×)!` : `${USERS[me()]} vermisst dich!`, 'heartpulse'); };
+  const wait = 120000 - (Date.now() - missLast);
+  if (wait <= 0 && !missTimer) send();
+  else if (!missTimer) missTimer = setTimeout(() => { missTimer = null; send(); }, Math.max(0, wait));
+}
 function renderMiss() {
   const o = other(me()), mine = missCount(me(), today()), theirs = missCount(o, today());
   $('#mvTitle').textContent = 'Für ' + USERS[o];
@@ -1038,7 +1486,7 @@ $('#missClose').addEventListener('click', closeMiss);
 $('#bigHeart').addEventListener('click', async () => {
   const b = $('#bigHeart'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
   heartBurst(12); if (navigator.vibrate) navigator.vibrate(30);
-  try { await api.miss(me(), today()); notify(other(me()), 'Stimmungsglas 💗', `${USERS[me()]} vermisst dich!`, 'heartpulse'); }
+  try { await api.miss(me(), today()); missNotify(); }
   catch (err) { console.error(err); toast('Nicht gesendet – Verbindung prüfen'); }
 });
 
@@ -1091,6 +1539,12 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { closeQuick(); close
 
 /* ---------- Eintrag schreiben ---------- */
 let editing = null, pickMood = null, cmpPhoto = null, cmpPhotoChanged = false, cmpJar = null;
+function pickHTML() {
+  const customs = S.customMoods.map(m => m.key);
+  const tile = k => `<button data-m="${esc(k)}" aria-pressed="${k === pickMood}">${ballSVG(k)}<span>${esc(MOODS[k]?.label || '')}</span></button>`;
+  return `<button class="create" data-create="1" aria-label="Eigene Emotion erstellen"><span class="cball"><span>＋</span></span><span>Eigene erstellen</span></button>`
+    + customs.map(tile).join('') + MKEYS.map(tile).join('');
+}
 function openComposer(entry, mood) {
   editing = entry || null; pickMood = entry ? entry.mood : (mood || null);
   cmpJar = entry ? jarOf(entry) : (canWrite(S.view) ? S.view : me());
@@ -1099,14 +1553,19 @@ function openComposer(entry, mood) {
   $('#cmpSave').textContent = entry ? 'Speichern' : 'Ins Glas legen';
   $('#cmpText').value = entry ? (entry.text || '') : (S.drafts['__new_' + cmpJar] || '');
   $('#cmpText').placeholder = cmpJar === 'wir' ? 'Wo wart ihr, was habt ihr gemacht? 💞' : 'Was war los? Wie, wo, was … erzähl ✨';
-  $('#pick').innerHTML = MKEYS.slice().reverse().map(k => `<button data-m="${k}" aria-pressed="${k === pickMood}">${ballSVG(k)}${MOODS[k].label}</button>`).join('');
+  $('#pick').innerHTML = pickHTML();
   const dt = $('#cmpDate'); dt.max = today(); dt.value = entry ? ymd(new Date(entry.at)) : today();
   $('#dateWrap').hidden = !!entry;
   $('#cmpImg').hidden = true; $('#cmpFile').value = '';
   if (entry?.photoId) { $('#cmpImg').hidden = false; const im = $('#cmpImg img'); im.removeAttribute('src'); (photoCache.get(entry.photoId) || api.getPhoto(entry.photoId)).then(s => { if (s) im.src = s; }); }
   openSheet('#composer');
+  setTimeout(() => $('#pick [aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' }), 60);
 }
-$('#pick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pickMood = b.dataset.m; $$('#pick button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+$('#pick').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.create) { openCreator(); return; }
+  pickMood = b.dataset.m; $$('#pick button').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
 $('#cmpText').addEventListener('input', e => { if (!editing) S.drafts['__new_' + cmpJar] = e.target.value; });
 $('#cmpFile').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f) return;
@@ -1115,6 +1574,7 @@ $('#cmpFile').addEventListener('change', async e => {
 });
 $('#cmpImgDel').addEventListener('click', () => { cmpPhoto = null; cmpPhotoChanged = true; $('#cmpImg').hidden = true; $('#cmpFile').value = ''; });
 $('#cmpCancel').addEventListener('click', () => closeSheet('#composer'));
+const moodData = k => k.startsWith('c_') && MOODS[k] ? { custom: { label: MOODS[k].label, color: MOODS[k].color, face: MOODS[k].face } } : {};
 $('#cmpSave').addEventListener('click', async () => {
   if (!pickMood) { toast('Wähle zuerst eine Stimmung 🙂'); return; }
   const text = $('#cmpText').value.trim();
@@ -1123,13 +1583,14 @@ $('#cmpSave').addEventListener('click', async () => {
     let photoId;
     if (cmpPhotoChanged && cmpPhoto) { photoId = await api.addPhoto(cmpPhoto); photoCache.set(photoId, Promise.resolve(cmpPhoto)); }
     if (editing) {
-      const patch = { mood: pickMood, text };
-      if (cmpPhotoChanged) { patch.photoId = photoId || null; if (editing.photoId) api.delPhoto(editing.photoId).catch(() => {}); }
-      await api.editEntry(editing.id, patch); toast('Gespeichert');
+      const patch = { mood: pickMood, text, ...moodData(pickMood) };
+      if (cmpPhotoChanged) patch.photoId = photoId || null;          // altes Foto bleibt gespeichert (im Verlauf)
+      const prev = { text: editing.text || '', mood: editing.mood, at: editing.editedAt || editing.at, ...(editing.photoId ? { photoId: editing.photoId } : {}), ...(editing.custom ? { custom: editing.custom } : {}) };
+      await api.editEntry(editing.id, patch, prev); toast('Gespeichert – die alte Fassung bleibt im Verlauf');
     } else {
       const dv = $('#cmpDate').value, isToday = !dv || dv === today();
       const at = isToday ? Date.now() : new Date(dv + 'T20:00').getTime();
-      await api.addEntry({ user: me(), jar: cmpJar, mood: pickMood, text, at, reactions: {}, ...(photoId ? { photoId } : {}) });
+      await api.addEntry({ user: me(), jar: cmpJar, mood: pickMood, ...moodData(pickMood), text, at, reactions: {}, ...(photoId ? { photoId } : {}) });
       S.drafts['__new_' + cmpJar] = ''; const d = new Date(at); S.month = new Date(d.getFullYear(), d.getMonth(), 1); S.view = cmpJar;
       toast(cmpJar === 'wir' ? 'In euer Glas gelegt 💞' : 'In dein Glas gelegt ✨');
       notify(other(me()), 'Stimmungsglas ✨', cmpJar === 'wir' ? `${USERS[me()]} hat etwas in euer gemeinsames Glas gelegt 💞` : `${USERS[me()]} hat eine neue Kugel ins Glas gelegt`, 'sparkles');
@@ -1143,9 +1604,56 @@ $('#cmpSave').addEventListener('click', async () => {
 $('#addBtn').addEventListener('click', () => openComposer());
 
 let askFn = null;
-function ask(text, fn) { $('#cfText').textContent = text; askFn = fn; openSheet('#confirm'); }
-$('#cfYes').addEventListener('click', async () => { closeSheet('#confirm'); try { await askFn?.(); } catch (err) { console.error(err); toast('Löschen hat nicht geklappt'); } });
+function ask(text, fn, yes = 'Löschen', title = 'Bist du sicher?') { $('#cfT').textContent = title; $('#cfText').textContent = text; $('#cfYes').textContent = yes; askFn = fn; openSheet('#confirm'); }
+$('#cfYes').addEventListener('click', async () => { closeSheet('#confirm'); try { await askFn?.(); } catch (err) { console.error(err); toast('Hat nicht geklappt – Verbindung prüfen'); } });
 $('#cfNo').addEventListener('click', () => closeSheet('#confirm'));
+
+/* ---------- Eigene Emotion erstellen ---------- */
+const SWATCHES = ['#ff5a8c', '#ff7eb0', '#f48fb1', '#e53935', '#ff6f59', '#ff9a3c', '#ffb020', '#ffd166', '#ffe66d', '#c0ca33', '#9ccc65', '#39c97a', '#26a69a', '#7fd1c2', '#26c6da', '#2fc4dc', '#8ec5ff', '#4d7cf2', '#3949ab', '#7e57c2', '#9b5cf0', '#c39bd3', '#a1887f', '#b0aeb8'];
+let draft = null;
+function openCreator() {
+  draft = { label: '', color: '#ff7eb0', face: { eyes: 'heart', mouth: 'smile', brows: 'none', cheeks: 'blush', extra: 'none' } };
+  $('#crName').value = '';
+  renderCreator(); openSheet('#creator');
+  $$('#creator details').forEach((d, i) => d.open = i === 0);
+}
+function renderCreator(keepSw) {
+  const m = withColors(draft);
+  $('#crBig').innerHTML = ballSVG(m);
+  if (keepSw) $$('#crSw .sw[data-c]').forEach(b => b.classList.toggle('on', b.dataset.c === draft.color));
+  else $('#crSw').innerHTML = SWATCHES.map(c => `<button class="sw${c === draft.color ? ' on' : ''}" data-c="${c}" style="background:${c}" aria-label="Farbe ${c}"></button>`).join('') +
+    `<label class="sw any" title="Jede Farbe"><input type="color" id="crColor" value="${draft.color}" aria-label="Eigene Farbe"><span>🎨</span></label>`;
+  for (const part of Object.keys(FACE_PARTS)) {
+    $(`#cr_${part}`).innerHTML = Object.entries(FACE_PARTS[part]).map(([k, lbl]) => {
+      const opt = withColors({ ...draft, face: { ...draft.face, [part]: k } });
+      return `<button class="fo${draft.face[part] === k ? ' on' : ''}" data-part="${part}" data-v="${k}">${ballSVG(opt)}<span>${lbl}</span></button>`;
+    }).join('');
+    $(`#crv_${part}`).textContent = FACE_PARTS[part][draft.face[part]] || '';
+  }
+  $('#crv_color').innerHTML = `<i style="background:${draft.color}"></i>`;
+}
+$('#creator').addEventListener('click', e => {
+  const sw = e.target.closest('.sw[data-c]'); if (sw) { draft.color = sw.dataset.c; renderCreator(); return; }
+  const fo = e.target.closest('.fo'); if (fo) { draft.face[fo.dataset.part] = fo.dataset.v; renderCreator(); const big = $('#crBig'); big.classList.remove('pop'); void big.offsetWidth; big.classList.add('pop'); }
+});
+$('#creator').addEventListener('input', e => { if (e.target.id === 'crColor') { draft.color = e.target.value; renderCreator(true); } });
+// Nur ein Menü gleichzeitig offen
+$$('#creator details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('#creator details').forEach(x => { if (x !== d) x.open = false; }); }));
+$('#crCancel').addEventListener('click', () => closeSheet('#creator'));
+$('#crSave').addEventListener('click', async () => {
+  const label = $('#crName').value.trim();
+  if (!label) { toast('Gib deiner Emotion einen Namen ✍️'); $('#crName').focus(); return; }
+  draft.label = label.slice(0, 24);
+  $('#crSave').disabled = true;
+  try {
+    const id = await api.addMood({ label: draft.label, color: draft.color, face: draft.face, user: me() });
+    const key = 'c_' + id; registerMood(key, draft);
+    if (!S.customMoods.find(x => x.key === key)) S.customMoods.unshift({ key, ...draft });
+    pickMood = key; closeSheet('#creator');
+    $('#pick').innerHTML = pickHTML(); toast(`«${draft.label}» erstellt ✨`);
+  } catch (err) { console.error(err); toast('Nicht gespeichert – Verbindung prüfen'); }
+  $('#crSave').disabled = false;
+});
 
 /* ---------- Überblick (Kalender) ---------- */
 function renderOverview() {
@@ -1153,13 +1661,13 @@ function renderOverview() {
   $('#cLabel').textContent = m.toLocaleDateString('de-CH', { month: 'long', year: 'numeric' });
   $('#cNext').disabled = y === now.getFullYear() && mo === now.getMonth(); $('#cNext').style.opacity = $('#cNext').disabled ? .3 : 1;
   const first = new Date(y, mo, 1), off = (first.getDay() + 6) % 7, days = new Date(y, mo + 1, 0).getDate();
-  const byDay = {}; S.entries.forEach(e => { const k = ymd(new Date(e.at)); (byDay[k] = byDay[k] || []).push(e); });
+  const byDay = {}; visible().forEach(e => { const k = ymd(new Date(e.at)); (byDay[k] = byDay[k] || []).push(e); });
   let h = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(d => `<div class="wd">${d}</div>`).join('');
   for (let i = 0; i < off; i++) h += `<div class="cell out"></div>`;
   for (let d = 1; d <= days; d++) {
     const dt = new Date(y, mo, d), k = ymd(dt), es = byDay[k] || [], bd = bdayOn(dt);
     const pick = u => es.filter(e => jarOf(e) === u).sort((a, b) => b.at - a.at)[0];
-    const balls = ORDER.map(u => pick(u)).filter(Boolean).map(e => ballSVG(e.mood)).join('') + (es.some(e => jarOf(e) === 'wir') ? '<span class="wh">💞</span>' : '');
+    const balls = ORDER.map(u => pick(u)).filter(Boolean).map(e => ballSVG(e)).join('') + (es.some(e => jarOf(e) === 'wir') ? '<span class="wh">💞</span>' : '');
     h += `<button class="cell${sameDay(dt, now) ? ' today' : ''}" data-day="${k}" aria-pressed="${k === S.calDay}" aria-label="${dt.toLocaleDateString('de-CH', { day: 'numeric', month: 'long' })}${es.length ? ', ' + es.length + ' Einträge' : ''}${bd.length ? ', Geburtstag' : ''}"><span class="n">${d}</span><span class="bb">${balls}</span>${bd.length ? '<span class="cake">🎂</span>' : ''}</button>`;
   }
   $('#cal').innerHTML = h;
@@ -1167,11 +1675,11 @@ function renderOverview() {
   const sel = new Date(S.calDay + 'T12:00'), es = (byDay[S.calDay] || []).sort((a, b) => a.at - b.at), bd = bdayOn(sel);
   let dl = `<div class="day" style="margin:6px 4px 0">${dayLabel(sel)}</div>`;
   dl += bd.map(p => `<div class="fact">🎂 <b>${USERS[p]}s Geburtstag</b> – ${sel.getFullYear() - BDAY[p].y}. Geburtstag (geboren ${BDAY[p].d}.${BDAY[p].m}.${BDAY[p].y})</div>`).join('');
-  dl += es.length ? es.map(e => `<button class="dl" data-goto="${e.id}">${ballSVG(e.mood)}<span><b>${MOODS[e.mood].label}</b> <small>${esc(JARS[jarOf(e)])} · ${esc(USERS[e.user])} · ${pad(new Date(e.at).getHours())}:${pad(new Date(e.at).getMinutes())}${e.photoId ? ' · 📷' : ''}</small><span class="tx">${esc(e.text || '')}</span></span></button>`).join('') : `<p class="subtle" style="margin:6px 0">An diesem Tag ist noch nichts im Glas.</p>`;
+  dl += es.length ? es.map(e => `<button class="dl" data-goto="${e.id}">${ballSVG(e)}<span><b>${esc(moodOf(e).label)}</b> <small>${esc(JARS[jarOf(e)])} · ${esc(USERS[e.user])} · ${pad(new Date(e.at).getHours())}:${pad(new Date(e.at).getMinutes())}${e.photoId ? ' · 📷' : ''}</small><span class="tx">${esc(e.text || '')}</span></span></button>`).join('') : `<p class="subtle" style="margin:6px 0">An diesem Tag ist noch nichts im Glas.</p>`;
   $('#dlist').innerHTML = dl;
   // Fun Facts
   const diff = ageDiff(), nm = nextBday('mirvete'), na = nextBday('amar');
-  const mEnt = S.entries.filter(e => inMonth(e, m)), monthMiss = S.misses.filter(x => x.day?.startsWith(y + '-' + pad(mo + 1))).reduce((a, x) => a + (x.count || 0), 0);
+  const mEnt = visible().filter(e => inMonth(e, m)), monthMiss = S.misses.filter(x => x.day?.startsWith(y + '-' + pad(mo + 1))).reduce((a, x) => a + (x.count || 0), 0);
   const cntJ = j => mEnt.filter(e => jarOf(e) === j).length;
   $('#facts').innerHTML = `
     <div class="fact">🎂 <b>Fun Fact:</b> Mirvete ist am 12. September 2006 geboren, Amar am 27. September 2007 – Mirvete ist also <b>${diff.y} Jahr und ${diff.d} Tage</b> älter 😄</div>
@@ -1179,7 +1687,6 @@ function renderOverview() {
     <div class="fact">🫙 ${m.toLocaleDateString('de-CH', { month: 'long' })}: Mirvete <b>${cntJ('mirvete')}</b> · Amar <b>${cntJ('amar')}</b> · Wir <b>${cntJ('wir')}</b> Kugeln · 💗 <b>${monthMiss}×</b> vermisst</div>`;
 }
 function openOverview() { renderOverview(); openSheet('#overview'); }
-$('#calBtn').addEventListener('click', openOverview);
 $('#ovBtn').addEventListener('click', openOverview);
 $('#ovClose').addEventListener('click', () => closeSheet('#overview'));
 $('#cPrev').addEventListener('click', () => { S.cal = new Date(S.cal.getFullYear(), S.cal.getMonth() - 1, 1); renderOverview(); });
@@ -1195,13 +1702,13 @@ function gotoEntry(id) {
 /* ---------- Erinnerung aus dem Glas ---------- */
 let memEntry = null;
 function showMemory() {
-  const pool = S.entries.filter(e => Date.now() - e.at > 2 * DAYMS && e.id !== memEntry?.id);
+  const pool = visible().filter(e => Date.now() - e.at > 2 * DAYMS && e.id !== memEntry?.id);
   if (!pool.length) { if (!memEntry) toast('Das Glas ist noch jung – in ein paar Tagen gibt\'s Erinnerungen ✨'); else toast('Mehr Erinnerungen gibt\'s noch nicht'); return false; }
-  const nice = pool.filter(e => ['verliebt', 'super', 'gut'].includes(e.mood)), src = nice.length && Math.random() < .7 ? nice : pool;
+  const nice = pool.filter(e => POSITIVE.includes(e.mood)), src = nice.length && Math.random() < .7 ? nice : pool;
   memEntry = src[Math.floor(Math.random() * src.length)];
   const d = new Date(memEntry.at);
-  $('#memBody').innerHTML = `${ballSVG(memEntry.mood, 'big')}<div class="subtle" style="margin:0">${ago(memEntry.at)} · ${d.toLocaleDateString('de-CH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>
-    <div style="font-weight:800;font-size:18px;margin-top:6px">${esc(JARS[jarOf(memEntry)])} · ${MOODS[memEntry.mood].label}</div>
+  $('#memBody').innerHTML = `${ballSVG(memEntry, 'big')}<div class="subtle" style="margin:0">${ago(memEntry.at)} · ${d.toLocaleDateString('de-CH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>
+    <div style="font-weight:800;font-size:18px;margin-top:6px">${esc(JARS[jarOf(memEntry)])} · ${esc(moodOf(memEntry).label)}</div>
     ${memEntry.text ? `<div class="mt">„${esc(memEntry.text)}“</div>` : ''}${memEntry.photoId ? `<img class="photo" data-photo="${esc(memEntry.photoId)}" alt="Foto">` : ''}
     <div class="subtle" style="margin:6px 0 4px">von ${esc(USERS[memEntry.user])}</div>`;
   hydratePhotos($('#memBody'));
@@ -1212,16 +1719,341 @@ $('#memAgain').addEventListener('click', showMemory);
 $('#memGo').addEventListener('click', () => { closeSheet('#memory'); if (memEntry) gotoEntry(memEntry.id); });
 $('#memClose').addEventListener('click', () => closeSheet('#memory'));
 
+/* ---------- Gemeinsamer Kalender ---------- */
+const REMIND = [['', 'Keine Erinnerung'], ['0', 'Zur Startzeit'], ['15', '15 Min. vorher'], ['60', '1 Std. vorher'], ['180', '3 Std. vorher'], ['1440', '1 Tag vorher'], ['morning', 'Am Morgen (8 Uhr)'], ['eve', 'Am Vorabend (19 Uhr)']];
+const evVisible = () => S.events.filter(v => !v.deleted);
+const evStart = v => new Date(v.date + 'T' + (v.time || '00:00')).getTime();
+function remindAt(v) {
+  if (v.remind == null || v.remind === '') return null;
+  const day = new Date(v.date + 'T00:00');
+  if (v.remind === 'morning') return new Date(v.date + 'T08:00').getTime();
+  if (v.remind === 'eve') { const d = new Date(day); d.setDate(d.getDate() - 1); d.setHours(19, 0, 0, 0); return d.getTime(); }
+  const base = v.time ? evStart(v) : new Date(v.date + 'T09:00').getTime();
+  return base - Number(v.remind) * 60000;
+}
+const fmtEv = v => new Date(v.date + 'T12:00').toLocaleDateString('de-CH', { weekday: 'short', day: 'numeric', month: 'short' }) + (v.time ? ' · ' + v.time + ' Uhr' : ' · ganztägig');
+// Erinnerungen bei ntfy zeitgesteuert einplanen (ntfy.sh plant bis zu 3 Tage im Voraus)
+let schedBusy = false;
+async function scheduleReminders() {
+  if (schedBusy || !started) return; schedBusy = true;
+  try {
+    const now = Date.now(), horizon = now + 3 * DAYMS - 10 * 60000;
+    for (const v of evVisible()) {
+      const T = remindAt(v); if (!T || T <= now + 30000 || T > horizon) continue;
+      const key = String(T) + '|' + v.title;
+      if (v.sched === key) continue;
+      if (!(await api.claimReminder(v.id, key))) continue;
+      for (const u of ORDER) await notify(u, '📅 Erinnerung', `${v.title} – ${fmtEv(v)}`, 'calendar', T);
+    }
+  } catch (e) { console.warn('Erinnerungen', e); }
+  schedBusy = false;
+}
+function renderCal() {
+  const m = S.evMonth, y = m.getFullYear(), mo = m.getMonth(), now = new Date();
+  $('#evLabel').textContent = m.toLocaleDateString('de-CH', { month: 'long', year: 'numeric' });
+  const first = new Date(y, mo, 1), off = (first.getDay() + 6) % 7, days = new Date(y, mo + 1, 0).getDate();
+  const byDay = {}; evVisible().forEach(v => (byDay[v.date] = byDay[v.date] || []).push(v));
+  let h = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(d => `<div class="wd">${d}</div>`).join('');
+  for (let i = 0; i < off; i++) h += `<div class="cell out"></div>`;
+  for (let d = 1; d <= days; d++) {
+    const dt = new Date(y, mo, d), k = ymd(dt), vs = byDay[k] || [], bd = bdayOn(dt);
+    h += `<button class="cell${sameDay(dt, now) ? ' today' : ''}" data-eday="${k}" aria-pressed="${k === S.evDay}" aria-label="${dt.toLocaleDateString('de-CH', { day: 'numeric', month: 'long' })}${vs.length ? ', ' + vs.length + ' Termine' : ''}"><span class="n">${d}</span><span class="dots">${vs.slice(0, 4).map(v => `<i class="${v.user}"></i>`).join('')}</span>${bd.length ? '<span class="cake">🎂</span>' : ''}</button>`;
+  }
+  $('#evCal').innerHTML = h;
+  const sel = new Date(S.evDay + 'T12:00'), list = (byDay[S.evDay] || []).sort((a, b) => (a.time || '') < (b.time || '') ? -1 : 1);
+  $('#evDayT').textContent = dayLabel(sel);
+  $('#evDay').innerHTML = bdayOn(sel).map(p => `<div class="fact">🎂 <b>${USERS[p]}s Geburtstag</b> (${sel.getFullYear() - BDAY[p].y})</div>`).join('') +
+    (list.length ? list.map(evItem).join('') : `<p class="subtle" style="margin:4px 0 0">Noch kein Termin an diesem Tag.</p>`);
+  const up = evVisible().filter(v => evStart(v) >= new Date().setHours(0, 0, 0, 0)).sort((a, b) => evStart(a) - evStart(b)).slice(0, 8);
+  $('#evUp').innerHTML = up.length ? up.map(evItem).join('') : `<p class="subtle" style="margin:4px 0 0">Keine kommenden Termine. Trag doch einen ein 💞</p>`;
+}
+function evItem(v) {
+  const r = REMIND.find(x => x[0] === String(v.remind ?? ''));
+  return `<button class="ev ${v.user}" data-ev="${v.id}"><span class="evbar"></span><span class="evm"><b>${esc(v.title)}</b><small>${fmtEv(v)} · von ${esc(USERS[v.user])}${v.remind != null && v.remind !== '' ? ' · 🔔 ' + esc(r ? r[1] : '') : ''}</small>${v.note ? `<span class="tx">${esc(v.note)}</span>` : ''}</span></button>`;
+}
+let evEditing = null;
+function openEvent(v, day) {
+  evEditing = v || null;
+  $('#evT').textContent = v ? 'Termin bearbeiten' : 'Neuer Termin';
+  $('#evTitle').value = v ? v.title : '';
+  $('#evDate').value = v ? v.date : (day || S.evDay || today());
+  $('#evAllDay').checked = v ? !v.time : false;
+  $('#evTime').value = v ? (v.time || '') : '19:00';
+  $('#evTime').disabled = $('#evAllDay').checked;
+  $('#evNote').value = v ? (v.note || '') : '';
+  $('#evRemind').innerHTML = REMIND.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
+  $('#evRemind').value = v ? String(v.remind ?? '') : '60';
+  $('#evDel').hidden = !v;
+  openSheet('#eventSheet'); setTimeout(() => $('#evTitle').focus(), 80);
+}
+$('#evAllDay').addEventListener('change', e => { $('#evTime').disabled = e.target.checked; });
+$('#evCancel').addEventListener('click', () => closeSheet('#eventSheet'));
+$('#evSave').addEventListener('click', async () => {
+  const title = $('#evTitle').value.trim(), date = $('#evDate').value;
+  if (!title) { toast('Gib dem Termin einen Namen'); $('#evTitle').focus(); return; }
+  if (!date) { toast('Wähle ein Datum'); return; }
+  const d = { title: title.slice(0, 120), date, time: $('#evAllDay').checked ? '' : ($('#evTime').value || ''), note: $('#evNote').value.trim().slice(0, 1000), remind: $('#evRemind').value };
+  $('#evSave').disabled = true;
+  try {
+    if (evEditing) { await api.editEvent(evEditing.id, d); toast('Termin gespeichert'); }
+    else {
+      await api.addEvent({ ...d, user: me(), at: Date.now() });
+      toast('Termin eingetragen 📅');
+      notify(other(me()), 'Stimmungsglas 📅', `${USERS[me()]} hat einen Termin eingetragen (${new Date(date + 'T12:00').toLocaleDateString('de-CH', { day: 'numeric', month: 'numeric' })})`, 'calendar');
+    }
+    S.evDay = date; const dd = new Date(date + 'T12:00'); S.evMonth = new Date(dd.getFullYear(), dd.getMonth(), 1);
+    closeSheet('#eventSheet'); renderCal(); setTimeout(scheduleReminders, 600);
+  } catch (err) { console.error(err); toast('Nicht gespeichert – Verbindung prüfen'); }
+  $('#evSave').disabled = false;
+});
+$('#evDel').addEventListener('click', () => { const v = evEditing; closeSheet('#eventSheet'); ask('Der Termin kommt in den Papierkorb des Kalenders und bleibt gespeichert.', async () => { await api.editEvent(v.id, { deleted: true, deletedAt: Date.now() }); toast('Termin entfernt'); }, 'Entfernen'); });
+$('#evCal').addEventListener('click', e => { const b = e.target.closest('[data-eday]'); if (!b) return; if (S.evDay === b.dataset.eday) { openEvent(null, b.dataset.eday); return; } S.evDay = b.dataset.eday; renderCal(); });
+$('#pageCal').addEventListener('click', e => { const b = e.target.closest('[data-ev]'); if (b) openEvent(S.events.find(v => v.id === b.dataset.ev)); });
+$('#evAdd').addEventListener('click', () => openEvent(null, S.evDay));
+$('#evPrev').addEventListener('click', () => { S.evMonth = new Date(S.evMonth.getFullYear(), S.evMonth.getMonth() - 1, 1); renderCal(); });
+$('#evNext').addEventListener('click', () => { S.evMonth = new Date(S.evMonth.getFullYear(), S.evMonth.getMonth() + 1, 1); renderCal(); });
+
+/* ---------- Ludo für zwei ---------- */
+// Spielfeld 15×15. Hauptweg mit 52 Feldern, im Uhrzeigersinn.
+const TRACK = [[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
+const LSTART = { mirvete: 39, amar: 13 };                     // Pink unten links, Blau oben rechts – gegenüber
+const LHOME = { mirvete: [[13,7],[12,7],[11,7],[10,7],[9,7]], amar: [[1,7],[2,7],[3,7],[4,7],[5,7]] };
+const LBASE = { mirvete: [9, 0], amar: [0, 9], lav: [0, 0], mint: [9, 9] };
+const LSAFE = [0, 13, 26, 39, 8, 21, 34, 47];
+const LCOL = { mirvete: ['#ff5c9a', '#ffd3e4'], amar: ['#3b82f6', '#d3e3ff'], lav: ['#b79cff', '#ece4ff'], mint: ['#4fcca6', '#d3f5ea'] };
+const FINISH = { mirvete: [8.55, 7.5], amar: [6.45, 7.5] };
+function normLudo(s) {
+  const b = LUDO_INIT(); if (!s) return b;
+  const out = { ...b, ...s, players: { mirvete: { ...b.players.mirvete, ...(s.players?.mirvete || {}) }, amar: { ...b.players.amar, ...(s.players?.amar || {}) } } };
+  out.tokens = { mirvete: s.tokens?.mirvete || b.tokens.mirvete, amar: s.tokens?.amar || b.tokens.amar };
+  return out;
+}
+const absIdx = (u, rel) => (LSTART[u] + rel) % 52;
+const online = (s, u) => Date.now() - (s.players[u].seen || 0) < 25000;
+function movable(s, u, d) { return s.tokens[u].map((r, i) => (r < 0 ? d === 6 : r + d <= 56) ? i : -1).filter(i => i >= 0); }
+const rnd6 = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return 1 + (a[0] % 6); };
+
+// Spielzüge (laufen in einer Transaktion – beide Handys sehen immer denselben Stand)
+const L = {
+  join: u => s => { s.players[u].joined = true; s.players[u].seen = Date.now(); return s; },
+  leave: u => s => { if (s.phase !== 'lobby') return null; s.players[u] = { ...s.players[u], joined: false, ready: false }; return s; },
+  ready: (u, v) => s => { if (s.phase !== 'lobby' || !s.players[u].joined) return null; s.players[u].ready = v; s.players[u].seen = Date.now(); return s; },
+  start: () => s => {
+    if (s.phase !== 'lobby' || !ORDER.every(u => s.players[u].joined && s.players[u].ready && online(s, u))) return null;
+    const first = rnd6() <= 3 ? 'mirvete' : 'amar';
+    return { ...s, phase: 'playing', tokens: { mirvete: [-1, -1, -1, -1], amar: [-1, -1, -1, -1] }, turn: first, dice: 0, rolled: false, sixes: 0, winner: null, last: { type: 'start', first, t: Date.now() } };
+  },
+  roll: u => s => {
+    if (s.phase !== 'playing' || s.turn !== u || s.rolled) return null;
+    const d = rnd6(), o = other(u); s.rollSeq = (s.rollSeq || 0) + 1; s.dice = d;
+    s.sixes = d === 6 ? (s.sixes || 0) + 1 : 0;
+    if (s.sixes >= 3) { Object.assign(s, { turn: o, rolled: false, sixes: 0, last: { type: 'three6', u, d, t: Date.now() } }); return s; }
+    if (!movable(s, u, d).length) { Object.assign(s, { turn: o, rolled: false, sixes: 0, last: { type: 'nomove', u, d, t: Date.now() } }); return s; }
+    s.rolled = true; s.last = { type: 'roll', u, d, t: Date.now() }; return s;
+  },
+  move: (u, i) => s => {
+    if (s.phase !== 'playing' || s.turn !== u || !s.rolled) return null;
+    const d = s.dice, from = s.tokens[u][i];
+    if (!movable(s, u, d).includes(i)) return null;
+    const to = from < 0 ? 0 : from + d, o = other(u), caps = [];
+    s.tokens[u][i] = to;
+    if (to <= 50) {
+      const a = absIdx(u, to);
+      if (!LSAFE.includes(a)) s.tokens[o].forEach((r, j) => { if (r >= 0 && r <= 50 && absIdx(o, r) === a) { s.tokens[o][j] = -1; caps.push({ j, from: r }); } });
+    }
+    const home = to === 56, win = s.tokens[u].every(r => r === 56);
+    s.last = { type: 'move', u, i, from, to, d, caps, t: Date.now() };
+    if (win) Object.assign(s, { phase: 'done', winner: u, rolled: false });
+    else if (d === 6 || caps.length || home) s.rolled = false;
+    else Object.assign(s, { turn: o, rolled: false, sixes: 0 });
+    return s;
+  },
+  reset: () => s => ({ ...s, phase: 'lobby', tokens: { mirvete: [-1, -1, -1, -1], amar: [-1, -1, -1, -1] }, dice: 0, rolled: false, sixes: 0, winner: null, last: { type: 'reset', t: Date.now() },
+    players: { mirvete: { ...s.players.mirvete, ready: false }, amar: { ...s.players.amar, ready: false } } })
+};
+async function ludoDo(fn) { try { return await api.ludoTx(fn); } catch (e) { console.error(e); toast('Verbindung zum Spiel unterbrochen'); return false; } }
+
+/* Darstellung */
+const flip = () => me() === 'amar';                          // jeder sieht die eigene Farbe unten links
+const P = (y, x) => flip() ? [15 - y, 15 - x] : [y, x];
+const pct = v => (v / 15 * 100) + '%';
+function tokCoord(u, rel, i) {
+  if (rel < 0) { const [r0, c0] = LBASE[u]; return [r0 + (i < 2 ? 2.15 : 3.85), c0 + (i % 2 ? 3.85 : 2.15)]; }
+  if (rel <= 50) { const [r, c] = TRACK[absIdx(u, rel)]; return [r + .5, c + .5]; }
+  if (rel <= 55) { const [r, c] = LHOME[u][rel - 51]; return [r + .5, c + .5]; }
+  const [fy, fx] = FINISH[u], off = [[-.32, -.32], [-.32, .32], [.32, -.32], [.32, .32]][i]; return [fy + off[0] * .9, fx + off[1] * .9];
+}
+let boardBuiltFor = null;
+function buildBoard() {
+  const key = flip() ? 'f' : 'n'; if (boardBuiltFor === key) return; boardBuiltFor = key;
+  const cell = (r, c, cls = '', inner = '', style = '') => { const [y, x] = P(r, c); const yy = flip() ? y - 1 : y, xx = flip() ? x - 1 : x; return `<div class="lc ${cls}" style="top:${pct(yy)};left:${pct(xx)};${style}">${inner}</div>`; };
+  let h = '';
+  for (const k of ['lav', 'mint', 'mirvete', 'amar']) {
+    const [r0, c0] = LBASE[k]; let [y, x] = P(r0, c0); if (flip()) { y -= 6; x -= 6; }
+    const deco = k === 'lav' ? '🦌' : k === 'mint' ? '🌸' : '';
+    h += `<div class="lbase ${k}" style="top:${pct(y)};left:${pct(x)};--c:${LCOL[k][0]};--l:${LCOL[k][1]}"><div class="lin">${[0, 1, 2, 3].map(() => '<span class="spot"></span>').join('')}${deco ? `<span class="deco">${deco}</span>` : ''}</div><div class="lov" data-seat="${k}"></div></div>`;
+  }
+  TRACK.forEach(([r, c], idx) => {
+    let cls = '', st = '', inner = '';
+    const own = Object.entries({ lav: 0, amar: 13, mint: 26, mirvete: 39 }).find(([, s]) => s === idx);
+    if (own) st = `background:${LCOL[own[0]][0]};`;
+    if ([8, 21, 34, 47].includes(idx)) inner = '★';
+    if (own) inner = '➜';
+    h += cell(r, c, cls, inner ? `<span class="${own ? 'arr' : 'star'}" style="${own ? `transform:rotate(${{ lav: 0, amar: 90, mint: 180, mirvete: -90 }[own[0]] + (flip() ? 180 : 0)}deg)` : ''}">${inner}</span>` : '', st);
+  });
+  for (const k of ['mirvete', 'amar']) LHOME[k].forEach(([r, c]) => h += cell(r, c, '', '', `background:${LCOL[k][0]};opacity:.85`));
+  [[7, 1], [7, 2], [7, 3], [7, 4], [7, 5]].forEach(([r, c]) => h += cell(r, c, '', '', `background:${LCOL.lav[1]}`));
+  [[7, 9], [7, 10], [7, 11], [7, 12], [7, 13]].forEach(([r, c]) => h += cell(r, c, '', '', `background:${LCOL.mint[1]}`));
+  h += `<svg class="lcenter" viewBox="0 0 3 3" style="top:${pct(6)};left:${pct(6)};transform:rotate(${flip() ? 180 : 0}deg)"><path d="M0 0L1.5 1.5L3 0z" fill="${LCOL.amar[0]}"/><path d="M3 0L1.5 1.5L3 3z" fill="${LCOL.mint[0]}"/><path d="M0 3L1.5 1.5L3 3z" fill="${LCOL.mirvete[0]}"/><path d="M0 0L1.5 1.5L0 3z" fill="${LCOL.lav[0]}"/><circle cx="1.5" cy="1.5" r=".42" fill="#fff"/><path d="M1.5 1.72c-.3-.2-.36-.33-.36-.43a.17.17 0 0 1 .36-.07a.17.17 0 0 1 .36.07c0 .1-.06.23-.36.43z" fill="#e0243f"/></svg>`;
+  h += ORDER.flatMap(u => [0, 1, 2, 3].map(i => `<button class="tok ${u}" data-tok="${u}|${i}" aria-label="${USERS[u]} Figur ${i + 1}"></button>`)).join('');
+  $('#lboard').innerHTML = h;
+  shownRel = {};
+}
+let LG = null, shownRel = {}, animBusy = false, lastRev = -1, lastRollSeq = -1, countdownShown = false, ludoTimer = null, autoMoveT = null;
+function placeTok(u, i, rel) {
+  const el = $(`[data-tok="${u}|${i}"]`); if (!el) return;
+  let [y, x] = tokCoord(u, rel, i); [y, x] = P(y, x);
+  // mehrere Figuren auf einem Feld leicht versetzen
+  const same = rel >= 0 && rel <= 50 ? ORDER.flatMap(o => (LG?.tokens[o] || []).map((r, j) => ({ o, j, r }))).filter(t => t.r >= 0 && t.r <= 50 && absIdx(t.o, t.r) === absIdx(u, rel)) : [];
+  const k = same.findIndex(t => t.o === u && t.j === i);
+  if (same.length > 1 && k >= 0) { x += (k - (same.length - 1) / 2) * .28; y -= .12; }
+  el.style.left = pct(x); el.style.top = pct(y);
+  el.classList.toggle('small', same.length > 1 || rel === 56);
+  shownRel[u + i] = rel;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function animateTo(s) {
+  const last = s.last;
+  if (last?.type === 'move' && shownRel[last.u + last.i] !== undefined && shownRel[last.u + last.i] !== last.to) {
+    animBusy = true;
+    const steps = last.from < 0 ? [0] : Array.from({ length: last.to - last.from }, (_, k) => last.from + 1 + k);
+    const el = $(`[data-tok="${last.u}|${last.i}"]`); el?.classList.add('hop');
+    for (const r of steps) { placeTok(last.u, last.i, r); await sleep(150); }
+    el?.classList.remove('hop');
+    for (const c of last.caps || []) { placeTok(other(last.u), c.j, -1); $(`[data-tok="${other(last.u)}|${c.j}"]`)?.animate([{ transform: 'translate(-50%,-50%) scale(1.4)' }, { transform: 'translate(-50%,-50%) scale(1)' }], { duration: 400 }); }
+    if (last.caps?.length) toast(last.u === me() ? 'Geschlagen! 💥 Du darfst nochmal' : `${USERS[last.u]} hat dich geschlagen 😤`);
+    animBusy = false;
+  }
+  ORDER.forEach(u => s.tokens[u].forEach((r, i) => placeTok(u, i, r)));
+}
+function dieFace(n) {
+  const pos = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] }[n] || [];
+  return Array.from({ length: 9 }, (_, k) => `<i class="${pos.includes(k + 1) ? 'on' : ''}"></i>`).join('');
+}
+async function rollAnim(final) {
+  const d = $('#die'); d.classList.add('rolling');
+  for (let k = 0; k < 7; k++) { d.innerHTML = dieFace(1 + Math.floor(Math.random() * 6)); await sleep(70); }
+  d.classList.remove('rolling'); d.innerHTML = dieFace(final);
+}
+function renderLudo() {
+  if (!$('#pageLudo') || S.page !== 'ludo') return;
+  buildBoard();
+  const s = LG || normLudo(null), u = me(), o = other(u), my = s.players[u], th = s.players[o];
+  // Plätze (Lobby)
+  $$('.lov').forEach(ov => {
+    const k = ov.dataset.seat; ov.className = 'lov'; ov.innerHTML = '';
+    if (k === 'lav' || k === 'mint') return;                    // Deko-Felder: nicht auswählbar
+    if (s.phase !== 'lobby') return;
+    const p = s.players[k], isMe = k === u;
+    ov.classList.add('on');
+    if (isMe) ov.innerHTML = !p.joined ? `<button class="lbtn" data-l="join">Einloggen</button>` : !p.ready ? `<button class="lbtn go" data-l="ready">Bereit?</button><button class="lmini" data-l="leave">abmelden</button>` : `<button class="lbtn ok" data-l="unready">Bereit ✓</button>`;
+    else ov.innerHTML = `<div class="lstat">${!online(s, k) || !p.joined ? `${USERS[k]}<br><small>ist nicht da</small>` : p.ready ? `${USERS[k]}<br><small>ist bereit ✓</small>` : `${USERS[k]}<br><small>ist da 👀</small>`}</div>`;
+  });
+  // Figuren
+  if (!animBusy) ORDER.forEach(u2 => s.tokens[u2].forEach((r, i) => placeTok(u2, i, r)));
+  const myTurn = s.phase === 'playing' && s.turn === u, mv = myTurn && s.rolled ? movable(s, u, s.dice) : [];
+  $$('.tok').forEach(t => { const [tu, ti] = t.dataset.tok.split('|'); t.classList.toggle('can', tu === u && mv.includes(+ti)); t.disabled = !(tu === u && mv.includes(+ti)); });
+  // Würfel & Status
+  const die = $('#die'); die.hidden = s.phase !== 'playing'; if (!die.classList.contains('rolling')) die.innerHTML = dieFace(s.dice || 0);
+  die.disabled = !(myTurn && !s.rolled); die.classList.toggle('glow', myTurn && !s.rolled);
+  die.style.setProperty('--dc', LCOL[s.phase === 'playing' ? s.turn : u][0]);
+  let msg = '';
+  if (s.phase === 'lobby') msg = !my.joined ? 'Tippe auf dein pinkes/blaues Feld und logg dich ein.' : !my.ready ? 'Tippe auf «Bereit?», sobald du spielen willst.' : (th.ready && online(s, o)) ? 'Beide bereit – los geht\'s! 🎲' : `Warte auf ${USERS[o]} …`;
+  else if (s.phase === 'playing') {
+    const l = s.last;
+    if (myTurn) msg = s.rolled ? (mv.length === 1 ? 'Deine Figur zieht …' : 'Wähle eine Figur 👆') : (l?.type === 'move' && l.u === u ? 'Nochmal würfeln! 🎉' : 'Du bist dran – würfeln! 🎲');
+    else msg = `${USERS[o]} ist dran …` + (!online(s, o) ? ' (gerade nicht online – das Spiel bleibt gespeichert)' : '');
+    if (l?.type === 'nomove' && l.u === u && !myTurn) msg = `Eine ${l.d} – kein Zug möglich. ${USERS[o]} ist dran.`;
+    if (l?.type === 'three6' && l.u === u) msg = 'Drei 6er nacheinander – Runde vorbei 😅';
+  } else if (s.phase === 'done') msg = s.winner === u ? 'Du hast gewonnen! 🏆' : `${USERS[s.winner]} hat gewonnen 🏆`;
+  $('#lmsg').textContent = msg;
+  $('#lturn').innerHTML = s.phase === 'playing' ? `<span class="tdot" style="background:${LCOL[s.turn][0]}"></span>${s.turn === u ? 'Du' : USERS[s.turn]}` : s.phase === 'lobby' ? 'Lobby' : 'Ende';
+  $('#lquit').hidden = s.phase !== 'playing';
+  // Sieger
+  $('#lwin').hidden = s.phase !== 'done';
+  if (s.phase === 'done') { $('#lwinT').textContent = s.winner === u ? 'Du hast gewonnen! 🏆' : `${USERS[s.winner]} hat gewonnen! 🏆`; }
+  // automatisch ziehen, wenn nur eine Figur geht
+  clearTimeout(autoMoveT);
+  if (myTurn && s.rolled && mv.length === 1) autoMoveT = setTimeout(() => ludoDo(L.move(u, mv[0])), 650);
+  // beide bereit → Spiel starten
+  if (s.phase === 'lobby' && ORDER.every(p => s.players[p].joined && s.players[p].ready && online(s, p))) ludoDo(L.start());
+}
+async function onLudoState(raw) {
+  const s = normLudo(raw), prev = LG; LG = s;
+  if (S.page !== 'ludo') { return; }
+  buildBoard();
+  if (prev && s.rollSeq !== lastRollSeq && s.dice && lastRollSeq !== -1) { lastRollSeq = s.rollSeq; rollAnim(s.dice).then(() => renderLudo()); }
+  else lastRollSeq = s.rollSeq;
+  if (prev && prev.phase === 'lobby' && s.phase === 'playing') showCountdown(s);
+  if (s.rev !== lastRev) { lastRev = s.rev; if (prev) await animateTo(s); }
+  renderLudo();
+}
+async function showCountdown(s) {
+  const c = $('#lcount'); c.hidden = false;
+  for (const t of ['3', '2', '1', 'Los! 🎲']) { c.textContent = t; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); await sleep(650); }
+  c.hidden = true; toast(s.turn === me() ? 'Du fängst an!' : `${USERS[s.turn]} fängt an`);
+}
+$('#lboard').addEventListener('click', e => {
+  const b = e.target.closest('[data-l],[data-tok]'); if (!b) return;
+  const u = me();
+  if (b.dataset.tok) { const [, i] = b.dataset.tok.split('|'); clearTimeout(autoMoveT); ludoDo(L.move(u, +i)); return; }
+  const a = b.dataset.l;
+  if (a === 'join') { ludoDo(L.join(u)); const k = 'ludoPing'; if (!online(LG || normLudo(null), other(u)) && Date.now() - (local[k] || 0) > 10 * 60000) { local[k] = Date.now(); saveLocal(); notify(other(u), 'Ludo 🎲', `${USERS[u]} wartet beim Ludo auf dich!`, 'game_die'); } }
+  if (a === 'ready') ludoDo(L.ready(u, true));
+  if (a === 'unready') ludoDo(L.ready(u, false));
+  if (a === 'leave') ludoDo(L.leave(u));
+});
+let rollLock = 0;
+$('#die').addEventListener('click', () => { if (Date.now() - rollLock < 900) return; rollLock = Date.now(); ludoDo(L.roll(me())); });
+$('#lagain').addEventListener('click', () => ludoDo(L.reset()));
+$('#lquit').addEventListener('click', () => ask('Das laufende Spiel wird beendet und ihr kommt zurück in die Lobby.', () => ludoDo(L.reset()), 'Spiel beenden'));
+function ludoPresence(on) {
+  clearInterval(ludoTimer);
+  if (on) { api.ludoSeen(me()); ludoTimer = setInterval(() => { if (!document.hidden) api.ludoSeen(me()); renderLudo(); }, 8000); }
+}
+
+/* ---------- Seiten (unten: Glas · Kalender · Ludo) ---------- */
+function renderPage() {
+  $$('.page').forEach(p => p.hidden = p.dataset.page !== S.page);
+  $$('.navbtn').forEach(b => b.setAttribute('aria-current', b.dataset.go === S.page));
+  $('.tabs').hidden = S.page !== 'jar';
+  $('#ptitle').hidden = S.page === 'jar';
+  $('#ptitle').textContent = S.page === 'cal' ? 'Unser Kalender' : S.page === 'ludo' ? 'Ludo 🎲' : '';
+  if (S.page === 'cal') renderCal();
+  if (S.page === 'ludo') { boardBuiltFor = null; lastRev = LG ? LG.rev : -1; lastRollSeq = LG ? LG.rollSeq : -1; renderLudo(); }
+}
+function go(page) {
+  if (S.page === page) { scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  S.page = page; scrollTo({ top: 0 });
+  ludoPresence(page === 'ludo');
+  if (page === 'jar') { $$('.page').forEach(p => p.hidden = p.dataset.page !== 'jar'); renderPage(); render({ forceJar: true }); }
+  else renderPage();
+}
+$$('.navbtn').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.page === 'ludo') api.ludoSeen(me()); });
+
 /* ---------- Menü ---------- */
 async function fillMenu() {
   $('#meM').textContent = me() === 'mirvete' ? '✓' : ''; $('#meA').textContent = me() === 'amar' ? '✓' : '';
   $$('.otherName').forEach(s => s.textContent = USERS[other(me())]);
   $('#notifySw').classList.toggle('on', local.notify !== false);
-  $('#motionBtn').textContent = motionOn ? '📳 Schütteln ist aktiv – schüttle dein Handy!' : '📳 Schütteln aktivieren';
+  $('#motionBtn').textContent = motionOn ? '📳 Neigen & Schütteln ist aktiv' : '📳 Neigen & Schütteln aktivieren';
 }
 $('#menuBtn').addEventListener('click', () => { fillMenu(); openSheet('#menu'); });
 $('#menuClose').addEventListener('click', () => closeSheet('#menu'));
-$$('[data-me]').forEach(b => b.addEventListener('click', () => { local.me = b.dataset.me; saveLocal(); closeSheet('#menu'); render(); toast('Du bist jetzt ' + USERS[me()]); }));
+$('#trashBtn').addEventListener('click', () => { closeSheet('#menu'); renderTrash(); openSheet('#trash'); });
+$('#trClose').addEventListener('click', () => closeSheet('#trash'));
+$$('[data-me]').forEach(b => b.addEventListener('click', () => { local.me = b.dataset.me; saveLocal(); closeSheet('#menu'); boardBuiltFor = null; render(); toast('Du bist jetzt ' + USERS[me()]); }));
 $('#copyTopic').addEventListener('click', async () => { const t = await topicFor(me()); try { await navigator.clipboard.writeText(t); toast('Thema kopiert'); } catch (e) { prompt('Thema kopieren:', t); } });
 $('#notifyToggle').addEventListener('click', () => { local.notify = local.notify === false; saveLocal(); fillMenu(); toast(local.notify === false ? 'Mitteilungen aus' : 'Mitteilungen an'); });
 $('#motionBtn').addEventListener('click', () => askMotion(true));
@@ -1229,7 +2061,7 @@ $('#exportBtn').addEventListener('click', async () => {
   toast('Sicherung wird erstellt …');
   const ids = [...new Set([...S.entries, ...S.comments].map(x => x.photoId).filter(Boolean))], fotos = {};
   for (const id of ids) { try { fotos[id] = await (photoCache.get(id) || api.getPhoto(id)); } catch (e) {} }
-  const data = { exportiert: new Date().toISOString(), eintraege: S.entries, kommentare: S.comments, vermisst: S.misses, fotos };
+  const data = { exportiert: new Date().toISOString(), eintraege: S.entries, kommentare: S.comments, vermisst: S.misses, termine: S.events, emotionen: S.customMoods, fotos };
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
   a.download = 'Stimmungsglas-Sicherung-' + today() + '.json';
@@ -1243,15 +2075,26 @@ $$('.tab').forEach(t => t.addEventListener('click', () => switchView(t.dataset.u
 $('#mPrev').addEventListener('click', () => { S.month = new Date(S.month.getFullYear(), S.month.getMonth() - 1, 1); render(); });
 $('#mNext').addEventListener('click', () => { if ($('#mNext').disabled) return; S.month = new Date(S.month.getFullYear(), S.month.getMonth() + 1, 1); render(); });
 
+/* ---------- Testzugang (nur im Testmodus ohne Internet) ---------- */
+if (window.__MOCK_DB__) window.__T__ = { get balls() { return balls; }, inPoly, grav, gravT, L, movable, normLudo, ludoDo, get LG() { return LG; }, S, MOODS, shake, remindAt };
+
 /* ---------- Start ---------- */
 let started = false, missSeen = null;
 async function start() {
   if (started) return; started = true;
-  $('#setup').hidden = true; $('#app').hidden = false;
+  $('#setup').hidden = true; $('#app').hidden = false; $('#bnav').hidden = false;
   sizeCanvas(); await ballImgReady;
   api.use(local.space);
+  api.onMoods(list => {
+    S.customMoods = list.filter(m => m.face && m.color).sort((a, b) => (b.at || 0) - (a.at || 0)).map(m => ({ key: 'c_' + m.id, label: m.label, color: m.color, face: m.face }));
+    S.customMoods.forEach(m => registerMood(m.key, m));
+    if (S.loaded) render();
+  });
+  api.onEvents(list => { S.events = list.filter(v => v.date && v.title); if (S.page === 'cal') renderCal(); scheduleReminders(); });
+  api.onLudo(onLudoState);
   api.onEntries((list, meta) => {
-    S.entries = list.filter(e => MOODS[e.mood] && USERS[e.user]).map(e => ({ ...e, at: e.at || e.createdAt?.toMillis?.() || Date.now() }));
+    list.forEach(e => { if (e.custom && e.mood) registerMood(e.mood, e.custom); });
+    S.entries = list.filter(e => USERS[e.user] && e.mood).map(e => ({ ...e, at: e.at || e.createdAt?.toMillis?.() || Date.now() }));
     const first = !S.loaded; S.loaded = true; render({ forceJar: first });
     $('#connDot').className = 'conn' + (meta?.fromCache ? ' off' : '');
     $('#connTxt').textContent = meta?.fromCache ? 'Offline – wird gespeichert, sobald Internet da ist' : 'Online – alles wird gespeichert';
@@ -1274,7 +2117,8 @@ async function start() {
   if (local.space && local.me) start();
   else { $('#setup').hidden = false; showStep(local.me ? '#stepPin' : '#stepWho'); }
 })();
-setInterval(() => { if (started && !document.hidden && !document.activeElement?.dataset?.cin && !$('.dim.on')) render(); }, 60000);
+setInterval(() => { if (started && !document.hidden && !document.activeElement?.dataset?.cin && !$('.dim.on') && S.page !== 'ludo') render(); }, 60000);
+setInterval(() => { if (started) scheduleReminders(); }, 30 * 60000);
 </script>
 </body>
 </html>
