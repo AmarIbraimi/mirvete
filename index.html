@@ -291,7 +291,17 @@ button{cursor:pointer}
 
 /* Emotions-Editor */
 .crtop{display:grid;place-items:center;gap:8px;position:sticky;top:-10px;z-index:2;background:linear-gradient(#fffaf8 85%,rgba(255,250,248,0));padding:4px 0 10px}
-#crBig{width:min(46vw,190px);height:min(46vw,190px);animation:bob 2s ease-in-out infinite;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))}
+.crwrap{position:relative;width:min(46vw,190px);height:min(46vw,190px);animation:bob 2s ease-in-out infinite;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18));transition:width .25s,height .25s}
+.crwrap.drawing{animation:none;width:min(72vw,270px);height:min(72vw,270px)}
+#crBig{width:100%;height:100%}
+#crCan{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none;touch-action:none}
+.crwrap.drawing #crCan{pointer-events:auto;cursor:crosshair;box-shadow:0 0 0 3px rgba(224,36,63,.25)}
+.drlab{font-size:12.5px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;margin:4px 0 8px}
+.drrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.drb{flex:1 1 auto;min-height:42px;border:0;background:#f6efed;border-radius:14px;padding:8px 12px;font-weight:800;font-size:14px;color:inherit;display:grid;place-items:center;cursor:pointer}
+.drb.on{background:#ffe1e8;box-shadow:inset 0 0 0 2px #e0243f}
+.dsz{flex:0 0 52px}.dsz i{display:block;border-radius:50%;background:#3b2a2a}
+.drhint{margin:6px 0 0;color:var(--soft);font-size:13px;line-height:1.35;text-align:center}
 #crBig svg{width:100%;height:100%}
 #crBig.pop{animation:crpop .35s ease}
 @keyframes crpop{40%{transform:scale(1.12)}}
@@ -618,8 +628,25 @@ button{cursor:pointer}
 <div class="dim" id="creator" aria-hidden="true">
   <div class="sheet" role="dialog" aria-modal="true" aria-label="Eigene Emotion erstellen">
     <div class="grab"></div>
-    <div class="crtop"><div id="crBig"></div><input id="crName" maxlength="24" placeholder="Name, z. B. «Kuschelig»" aria-label="Name der Emotion"></div>
-    <details class="acc" open><summary>🎨 Farbe <span class="val" id="crv_color"></span></summary><div class="accb"><div class="swgrid" id="crSw"></div></div></details>
+    <div class="crtop"><div class="crwrap" id="crWrap"><div id="crBig"></div><canvas id="crCan" width="400" height="400" aria-label="Hier zeichnen"></canvas></div><input id="crName" maxlength="24" placeholder="Name, z. B. «Kuschelig»" aria-label="Name der Emotion"></div>
+    <details class="acc" open id="crDrawAcc"><summary>✏️ Selber zeichnen <span class="val" id="crv_draw"></span></summary><div class="accb">
+      <div class="drlab">Stiftfarbe</div>
+      <div class="swgrid" id="drCols"></div>
+      <div class="drlab">Stift</div>
+      <div class="drrow">
+        <button class="drb dsz" data-sz="5" aria-label="Dünn"><i style="width:6px;height:6px"></i></button>
+        <button class="drb dsz" data-sz="11" aria-label="Mittel"><i style="width:11px;height:11px"></i></button>
+        <button class="drb dsz" data-sz="22" aria-label="Dick"><i style="width:18px;height:18px"></i></button>
+        <button class="drb" id="drErase">🧽 Radierer</button>
+      </div>
+      <div class="drrow">
+        <button class="drb" id="drUndo">↶ Zurück</button>
+        <button class="drb" id="drClear">🗑️ Alles weg</button>
+        <button class="drb" id="drBlank">😶 Leeres Gesicht</button>
+      </div>
+      <p class="drhint">Zeichne direkt aufs grosse Emoji oben ☝️ · «Leeres Gesicht» nimmt Augen &amp; Mund weg, dann zeichnest du alles selber.</p>
+    </div></details>
+    <details class="acc"><summary>🎨 Farbe <span class="val" id="crv_color"></span></summary><div class="accb"><div class="swgrid" id="crSw"></div></div></details>
     <details class="acc"><summary>👀 Augen <span class="val" id="crv_eyes"></span></summary><div class="accb"><div class="fogrid" id="cr_eyes"></div></div></details>
     <details class="acc"><summary>👄 Mund <span class="val" id="crv_mouth"></span></summary><div class="accb"><div class="fogrid" id="cr_mouth"></div></div></details>
     <details class="acc"><summary>〰️ Augenbrauen <span class="val" id="crv_brows"></span></summary><div class="accb"><div class="fogrid" id="cr_brows"></div></div></details>
@@ -685,11 +712,11 @@ const LS = 'stimmungsglas-v1';
 /* ---------- Stimmungen (Gesichter aus Bausteinen) ---------- */
 const FACE_PARTS = {
   eyes: {
-    dot: 'Punkte', happy: 'Fröhlich', wink: 'Zwinkern', heart: 'Herzen', star: 'Sterne', sleepy: 'Geschlossen',
+    none: 'Keine', dot: 'Punkte', happy: 'Fröhlich', wink: 'Zwinkern', heart: 'Herzen', star: 'Sterne', sleepy: 'Geschlossen',
     big: 'Gross', puppy: 'Hundeblick', squint: 'Zugekniffen', side: 'Seitenblick', angry: 'Böse', x: 'K.o.', glasses: 'Sonnenbrille'
   },
   mouth: {
-    smile: 'Lächeln', grin: 'Grinsen', laugh: 'Lachen', small: 'Klein', flat: 'Gerade', frown: 'Traurig', cry: 'Weinen',
+    none: 'Keiner', smile: 'Lächeln', grin: 'Grinsen', laugh: 'Lachen', small: 'Klein', flat: 'Gerade', frown: 'Traurig', cry: 'Weinen',
     wavy: 'Wellig', o: 'Staunen', tongue: 'Zunge', kiss: 'Kuss', smirk: 'Schmunzeln', teeth: 'Zähne', cat: 'Katze'
   },
   brows: { none: 'Keine', happy: 'Fröhlich', sad: 'Traurig', angry: 'Wütend', down: 'Genervt', raised: 'Fragend' },
@@ -735,7 +762,8 @@ const mix = (c, t, f) => { const a = hex2rgb(c), b = hex2rgb(t); return rgb2hex(
 function withColors(spec) {
   const color = /^#[0-9a-f]{6}$/i.test(spec.color || '') ? spec.color : '#ff9a3c';
   return { label: String(spec.label || 'Eigene').slice(0, 24), color, face: { eyes: 'dot', mouth: 'smile', brows: 'none', cheeks: 'none', extra: 'none', ...(spec.face || {}) },
-    base: color, light: mix(color, '#ffffff', .6), dark: mix(color, '#000000', .5) };
+    base: color, light: mix(color, '#ffffff', .6), dark: mix(color, '#000000', .5),
+    draw: typeof spec.draw === 'string' && spec.draw.startsWith('data:image/png;base64,') && spec.draw.length < 400000 ? spec.draw : null };
 }
 const MOODS = {};
 MKEYS.forEach(k => MOODS[k] = withColors(BUILTIN[k]));
@@ -800,13 +828,13 @@ function facePaths(face, d) {
     halo: `<ellipse cx="50" cy="9" rx="18" ry="4.5" fill="none" stroke="#ffe066" stroke-width="3.5"/>`
   };
   const f = face;
-  return (B[f.brows] || '') + (E[f.eyes] || E.dot) + (M[f.mouth] || M.smile) + (C[f.cheeks] || '') + (X[f.extra] || '');
+  return (B[f.brows] || '') + (f.eyes === 'none' ? '' : (E[f.eyes] || E.dot)) + (f.mouth === 'none' ? '' : (M[f.mouth] || M.smile)) + (C[f.cheeks] || '') + (X[f.extra] || '');
 }
 function ballInner(m, id) {
   return `<defs><radialGradient id="${id}" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="${m.light}"/><stop offset=".55" stop-color="${m.base}"/><stop offset="1" stop-color="${m.dark}" stop-opacity=".95"/></radialGradient></defs>
   <circle cx="50" cy="50" r="47" fill="url(#${id})"/>
   <circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
-  <g opacity=".82">${facePaths(m.face, m.dark)}</g>
+  <g opacity=".82">${facePaths(m.face, m.dark)}</g>${m.draw ? `<image href="${m.draw}" x="0" y="0" width="100" height="100"/>` : ''}
   <ellipse cx="33" cy="24" rx="13" ry="7.5" fill="#fff" opacity=".55" transform="rotate(-28 33 24)"/>
   <circle cx="72" cy="74" r="4" fill="#fff" opacity=".22"/>`;
 }
@@ -1574,7 +1602,7 @@ $('#cmpFile').addEventListener('change', async e => {
 });
 $('#cmpImgDel').addEventListener('click', () => { cmpPhoto = null; cmpPhotoChanged = true; $('#cmpImg').hidden = true; $('#cmpFile').value = ''; });
 $('#cmpCancel').addEventListener('click', () => closeSheet('#composer'));
-const moodData = k => k.startsWith('c_') && MOODS[k] ? { custom: { label: MOODS[k].label, color: MOODS[k].color, face: MOODS[k].face } } : {};
+const moodData = k => k.startsWith('c_') && MOODS[k] ? { custom: { label: MOODS[k].label, color: MOODS[k].color, face: MOODS[k].face, ...(MOODS[k].draw ? { draw: MOODS[k].draw } : {}) } } : {};
 $('#cmpSave').addEventListener('click', async () => {
   if (!pickMood) { toast('Wähle zuerst eine Stimmung 🙂'); return; }
   const text = $('#cmpText').value.trim();
@@ -1614,18 +1642,75 @@ let draft = null;
 function openCreator() {
   draft = { label: '', color: '#ff7eb0', face: { eyes: 'heart', mouth: 'smile', brows: 'none', cheeks: 'blush', extra: 'none' } };
   $('#crName').value = '';
+  DR.strokes = []; DR.erase = false; drRedraw(); drTools();
   renderCreator(); openSheet('#creator');
   $$('#creator details').forEach((d, i) => d.open = i === 0);
+  drMode();
 }
+/* Selber zeichnen */
+const DCOLS = ['#3b2a2a', '#000000', '#ffffff', '#e0243f', '#ff5a8c', '#ff9ec4', '#ff9a3c', '#ffd166', '#39c97a', '#2fc4dc', '#4d7cf2', '#9b5cf0', '#8d6e63'];
+const DR = { strokes: [], color: '#3b2a2a', size: 11, erase: false, cur: null };
+const crCtx = $('#crCan').getContext('2d');
+function drStroke(ctx, s, k, from = 0) {
+  ctx.save();
+  ctx.beginPath(); ctx.arc(200 * k, 200 * k, 188 * k, 0, Math.PI * 2); ctx.clip();
+  ctx.globalCompositeOperation = s.erase ? 'destination-out' : 'source-over';
+  ctx.strokeStyle = ctx.fillStyle = s.color; ctx.lineWidth = s.size * k; ctx.lineCap = ctx.lineJoin = 'round';
+  const p = s.pts;
+  if (p.length === 1) { ctx.beginPath(); ctx.arc(p[0][0] * k, p[0][1] * k, s.size * k / 2, 0, Math.PI * 2); ctx.fill(); }
+  else { ctx.beginPath(); const a = Math.max(0, from - 1); ctx.moveTo(p[a][0] * k, p[a][1] * k); for (let i = a + 1; i < p.length; i++) ctx.lineTo(p[i][0] * k, p[i][1] * k); ctx.stroke(); }
+  ctx.restore();
+}
+function drRedraw(ctx = crCtx, k = 1) { ctx.clearRect(0, 0, 400 * k, 400 * k); DR.strokes.forEach(s => drStroke(ctx, s, k)); }
+function drExport() {
+  if (!DR.strokes.length) return null;
+  const c = document.createElement('canvas'); c.width = c.height = 200;
+  drRedraw(c.getContext('2d'), .5);
+  return c.toDataURL('image/png');
+}
+function drTools() {
+  $('#drCols').innerHTML = DCOLS.map(c => `<button class="sw${!DR.erase && c === DR.color ? ' on' : ''}" data-dc="${c}" style="background:${c}" aria-label="Stiftfarbe ${c}"></button>`).join('') +
+    `<label class="sw any" title="Jede Farbe"><input type="color" id="drColor" value="${DR.color}" aria-label="Eigene Stiftfarbe"><span>🎨</span></label>`;
+  $$('.dsz').forEach(b => b.classList.toggle('on', +b.dataset.sz === DR.size));
+  $('#drErase').classList.toggle('on', DR.erase);
+  $('#crv_draw').textContent = DR.strokes.length ? '✓ gezeichnet' : '';
+}
+function drMode() { $('#crWrap').classList.toggle('drawing', $('#crDrawAcc').open); }
+$('#crDrawAcc').addEventListener('toggle', drMode);
+$('#crDrawAcc').addEventListener('click', e => {
+  const c = e.target.closest('[data-dc]'); if (c) { DR.color = c.dataset.dc; DR.erase = false; drTools(); return; }
+  const z = e.target.closest('.dsz'); if (z) { DR.size = +z.dataset.sz; drTools(); return; }
+});
+$('#crDrawAcc').addEventListener('input', e => { if (e.target.id === 'drColor') { DR.color = e.target.value; DR.erase = false; $$('#drCols .sw[data-dc]').forEach(b => b.classList.remove('on')); $('#drErase').classList.remove('on'); } });
+$('#drErase').addEventListener('click', () => { DR.erase = !DR.erase; drTools(); });
+$('#drUndo').addEventListener('click', () => { DR.strokes.pop(); drRedraw(); drTools(); });
+$('#drClear').addEventListener('click', () => { if (!DR.strokes.length) return; DR.strokes = []; drRedraw(); drTools(); toast('Zeichnung gelöscht – «Zurück» geht hier nicht mehr'); });
+$('#drBlank').addEventListener('click', () => { draft.face = { eyes: 'none', mouth: 'none', brows: 'none', cheeks: 'none', extra: 'none' }; renderCreator(); toast('Leer – jetzt zeichne das Gesicht selber ✏️'); });
+const crCan = $('#crCan');
+const drPt = e => { const r = crCan.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 4000) / 10, Math.round((e.clientY - r.top) / r.height * 4000) / 10]; };
+crCan.addEventListener('pointerdown', e => {
+  if (!$('#crWrap').classList.contains('drawing')) return;
+  e.preventDefault(); crCan.setPointerCapture?.(e.pointerId);
+  DR.cur = { color: DR.color, size: DR.size * (DR.erase ? 1.8 : 1), erase: DR.erase, pts: [drPt(e)] };
+  DR.strokes.push(DR.cur); drStroke(crCtx, DR.cur, 1);
+});
+crCan.addEventListener('pointermove', e => {
+  if (!DR.cur) return; e.preventDefault();
+  const n = DR.cur.pts.length;
+  for (const ev of (e.getCoalescedEvents?.() || [e])) DR.cur.pts.push(drPt(ev));
+  drStroke(crCtx, DR.cur, 1, n);
+});
+const drEnd = () => { if (!DR.cur) return; DR.cur = null; if (DR.strokes.length > 400) DR.strokes.splice(0, DR.strokes.length - 400); drTools(); };
+crCan.addEventListener('pointerup', drEnd); crCan.addEventListener('pointercancel', drEnd); crCan.addEventListener('lostpointercapture', drEnd);
 function renderCreator(keepSw) {
-  const m = withColors(draft);
+  const m = withColors({ ...draft, draw: null });
   $('#crBig').innerHTML = ballSVG(m);
   if (keepSw) $$('#crSw .sw[data-c]').forEach(b => b.classList.toggle('on', b.dataset.c === draft.color));
   else $('#crSw').innerHTML = SWATCHES.map(c => `<button class="sw${c === draft.color ? ' on' : ''}" data-c="${c}" style="background:${c}" aria-label="Farbe ${c}"></button>`).join('') +
     `<label class="sw any" title="Jede Farbe"><input type="color" id="crColor" value="${draft.color}" aria-label="Eigene Farbe"><span>🎨</span></label>`;
   for (const part of Object.keys(FACE_PARTS)) {
     $(`#cr_${part}`).innerHTML = Object.entries(FACE_PARTS[part]).map(([k, lbl]) => {
-      const opt = withColors({ ...draft, face: { ...draft.face, [part]: k } });
+      const opt = withColors({ ...draft, draw: null, face: { ...draft.face, [part]: k } });
       return `<button class="fo${draft.face[part] === k ? ' on' : ''}" data-part="${part}" data-v="${k}">${ballSVG(opt)}<span>${lbl}</span></button>`;
     }).join('');
     $(`#crv_${part}`).textContent = FACE_PARTS[part][draft.face[part]] || '';
@@ -1644,9 +1729,10 @@ $('#crSave').addEventListener('click', async () => {
   const label = $('#crName').value.trim();
   if (!label) { toast('Gib deiner Emotion einen Namen ✍️'); $('#crName').focus(); return; }
   draft.label = label.slice(0, 24);
+  draft.draw = drExport();
   $('#crSave').disabled = true;
   try {
-    const id = await api.addMood({ label: draft.label, color: draft.color, face: draft.face, user: me() });
+    const id = await api.addMood({ label: draft.label, color: draft.color, face: draft.face, ...(draft.draw ? { draw: draft.draw } : {}), user: me() });
     const key = 'c_' + id; registerMood(key, draft);
     if (!S.customMoods.find(x => x.key === key)) S.customMoods.unshift({ key, ...draft });
     pickMood = key; closeSheet('#creator');
@@ -2076,7 +2162,7 @@ $('#mPrev').addEventListener('click', () => { S.month = new Date(S.month.getFull
 $('#mNext').addEventListener('click', () => { if ($('#mNext').disabled) return; S.month = new Date(S.month.getFullYear(), S.month.getMonth() + 1, 1); render(); });
 
 /* ---------- Testzugang (nur im Testmodus ohne Internet) ---------- */
-if (window.__MOCK_DB__) window.__T__ = { get balls() { return balls; }, inPoly, grav, gravT, L, movable, normLudo, ludoDo, get LG() { return LG; }, S, MOODS, shake, remindAt };
+if (window.__MOCK_DB__) window.__T__ = { get balls() { return balls; }, get DR() { return DR; }, inPoly, grav, gravT, L, movable, normLudo, ludoDo, get LG() { return LG; }, S, MOODS, shake, remindAt };
 
 /* ---------- Start ---------- */
 let started = false, missSeen = null;
@@ -2086,7 +2172,7 @@ async function start() {
   sizeCanvas(); await ballImgReady;
   api.use(local.space);
   api.onMoods(list => {
-    S.customMoods = list.filter(m => m.face && m.color).sort((a, b) => (b.at || 0) - (a.at || 0)).map(m => ({ key: 'c_' + m.id, label: m.label, color: m.color, face: m.face }));
+    S.customMoods = list.filter(m => m.face && m.color).sort((a, b) => (b.at || 0) - (a.at || 0)).map(m => ({ key: 'c_' + m.id, label: m.label, color: m.color, face: m.face, draw: m.draw || null }));
     S.customMoods.forEach(m => registerMood(m.key, m));
     if (S.loaded) render();
   });
