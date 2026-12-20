@@ -566,7 +566,6 @@ button{cursor:pointer}
       <button data-me="amar"><span class="av amar">A</span>Amar <span id="meA"></span></button>
       <div class="lbl">Benachrichtigungen</div>
       <button id="copyTopic">📋 Thema kopieren</button>
-      <button id="notifyToggle"><span>📣 Mitteilungen an <span class="otherName"></span> senden</span><span class="switch" id="notifySw"></span></button>
       <div class="lbl">Glas</div>
       <button id="motionBtn">📳 Neigen & Schütteln aktivieren</button>
       <button id="trashBtn">🗑 Papierkorb</button>
@@ -1034,7 +1033,7 @@ function mockApi() {
 const topicCache = {};
 async function topicFor(u) { if (!topicCache[u]) topicCache[u] = 'stimmungsglas-' + (await sha(local.space + '|ntfy|' + u)).slice(0, 24); return topicCache[u]; }
 async function notify(to, title, message, tags = 'heart', delayAt = null) {
-  if ((local.notify === false && !delayAt) || window.__MOCK_DB__) { if (window.__MOCK_DB__) (window.__NTFY__ = window.__NTFY__ || []).push({ to, title, message, delayAt }); return; }
+  if (window.__MOCK_DB__) { if (window.__MOCK_DB__) (window.__NTFY__ = window.__NTFY__ || []).push({ to, title, message, delayAt }); return; }
   try {
     const body = { topic: await topicFor(to), title, message, tags: [tags], click: APP_URL, priority: delayAt ? 4 : 3 };
     if (delayAt) body.delay = String(Math.floor(delayAt / 1000));
@@ -2132,7 +2131,6 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && S.
 async function fillMenu() {
   $('#meM').textContent = me() === 'mirvete' ? '✓' : ''; $('#meA').textContent = me() === 'amar' ? '✓' : '';
   $$('.otherName').forEach(s => s.textContent = USERS[other(me())]);
-  $('#notifySw').classList.toggle('on', local.notify !== false);
   $('#motionBtn').textContent = motionOn ? '📳 Neigen & Schütteln ist aktiv' : '📳 Neigen & Schütteln aktivieren';
 }
 $('#menuBtn').addEventListener('click', () => { fillMenu(); openSheet('#menu'); });
@@ -2141,7 +2139,6 @@ $('#trashBtn').addEventListener('click', () => { closeSheet('#menu'); renderTras
 $('#trClose').addEventListener('click', () => closeSheet('#trash'));
 $$('[data-me]').forEach(b => b.addEventListener('click', () => { local.me = b.dataset.me; saveLocal(); closeSheet('#menu'); boardBuiltFor = null; render(); toast('Du bist jetzt ' + USERS[me()]); }));
 $('#copyTopic').addEventListener('click', async () => { const t = await topicFor(me()); try { await navigator.clipboard.writeText(t); toast('Thema kopiert'); } catch (e) { prompt('Thema kopieren:', t); } });
-$('#notifyToggle').addEventListener('click', () => { local.notify = local.notify === false; saveLocal(); fillMenu(); toast(local.notify === false ? 'Mitteilungen aus' : 'Mitteilungen an'); });
 $('#motionBtn').addEventListener('click', () => askMotion(true));
 $('#exportBtn').addEventListener('click', async () => {
   toast('Sicherung wird erstellt …');
