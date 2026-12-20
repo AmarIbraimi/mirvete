@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mitteilungs-Test</title>
+<style>
+  body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#fdf1f0;color:#3b2a2a;display:grid;place-items:center;min-height:100vh}
+  main{width:min(92vw,420px);text-align:center}
+  h1{font-size:26px;margin:0 0 18px}
+  button{width:100%;border:0;border-radius:18px;padding:18px;font-size:19px;font-weight:800;color:#fff;background:#e0243f;box-shadow:0 10px 20px -10px #e0243f}
+  #out{margin-top:20px;text-align:left;background:#fff;border-radius:18px;padding:16px;font-size:16px;line-height:1.5;white-space:pre-wrap;min-height:60px}
+  .ok{color:#15803d;font-weight:800}.no{color:#b91c1c;font-weight:800}
+</style>
+</head>
+<body>
+<main>
+  <h1>Mitteilungs-Test 🔔</h1>
+  <button id="go">Test senden</button>
+  <div id="out">Tippe auf «Test senden».</div>
+</main>
+<script>
+const TOPIC = 'stimmungsglas-diag-7f3kq9';
+const out = document.getElementById('out');
+const line = (t, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = t; out.appendChild(d); };
+async function attempt(name, fn) {
+  try { const r = await fn(); line(`${name}: ${r.ok ? '✅ gesendet' : '❌ abgelehnt'} (HTTP ${r.status})`, r.ok ? 'ok' : 'no'); if (!r.ok) line('   ' + (await r.text()).slice(0, 160)); }
+  catch (e) { line(`${name}: ❌ Fehler – ${e.name}: ${e.message}`, 'no'); }
+}
+document.getElementById('go').addEventListener('click', async () => {
+  out.textContent = ''; const t = new Date().toLocaleTimeString('de-CH');
+  line('Zeit: ' + t);
+  await attempt('Weg 1', () => fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: TOPIC, title: 'Test 1', message: 'Weg 1 um ' + t }), keepalive: true }));
+  await attempt('Weg 2', () => fetch('https://ntfy.sh/' + TOPIC, { method: 'POST', body: 'Weg 2 um ' + t }));
+  await attempt('Lesen', () => fetch('https://ntfy.sh/' + TOPIC + '/json?poll=1&since=1m'));
+  try { const v = (await fetch('./?u=' + Date.now(), { cache: 'no-store' }).then(r => r.text())).match(/const APP_VERSION = '([^']+)'/); line('Aktuelle App-Version online: ' + (v ? v[1] : '?')); } catch (e) { }
+  line('Gerät: ' + navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 90));
+});
+</script>
+</body>
+</html>
