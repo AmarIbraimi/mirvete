@@ -32,6 +32,7 @@ document.getElementById('go').addEventListener('click', async () => {
   line('Zeit: ' + t);
   await attempt('Weg 1', () => fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: TOPIC, title: 'Test 1', message: 'Weg 1 um ' + t }), keepalive: true }));
   await attempt('Weg 2', () => fetch('https://ntfy.sh/' + TOPIC, { method: 'POST', body: 'Weg 2 um ' + t }));
+  await attempt('Weg 3 (über Vercel)', () => fetch('https://stimmungsglas-push.vercel.app/api/notify', { method: 'POST', body: JSON.stringify({ topic: TOPIC, title: 'Test 3', message: 'Weg 3 um ' + t }), keepalive: true }));
   await attempt('Lesen', () => fetch('https://ntfy.sh/' + TOPIC + '/json?poll=1&since=1m'));
   try { const v = (await fetch('./?u=' + Date.now(), { cache: 'no-store' }).then(r => r.text())).match(/const APP_VERSION = '([^']+)'/); line('Aktuelle App-Version online: ' + (v ? v[1] : '?')); } catch (e) { }
   line('Gerät: ' + navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 90));
