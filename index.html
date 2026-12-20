@@ -796,6 +796,7 @@ const FIREBASE = {
 };
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.0/';
 const APP_URL = 'https://amaribraimi.github.io/mirvete/';
+const APP_VERSION = '7';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1147,14 +1148,43 @@ function mockApi() {
 /* ---------- Mitteilungen über ntfy ---------- */
 const topicCache = {};
 async function topicFor(u) { if (!topicCache[u]) topicCache[u] = 'stimmungsglas-' + (await sha(local.space + '|ntfy|' + u)).slice(0, 24); return topicCache[u]; }
-async function notify(to, title, message, tags = 'heart', delayAt = null) {
-  if (window.__MOCK_DB__) { if (window.__MOCK_DB__) (window.__NTFY__ = window.__NTFY__ || []).push({ to, title, message, delayAt }); return; }
-  try {
-    const body = { topic: await topicFor(to), title, message, tags: [tags], click: APP_URL, priority: delayAt ? 4 : 3 };
-    if (delayAt) body.delay = String(Math.floor(delayAt / 1000));
-    await fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify(body) });
-  } catch (e) { console.warn('ntfy', e); }
+/* Mitteilungen: senden, bei Fehler im Postausgang merken und später nochmal versuchen */
+const OUTBOX = 'stimmungsglas-outbox';
+const outboxGet = () => { try { return JSON.parse(localStorage.getItem(OUTBOX) || '[]'); } catch (e) { return []; } };
+const outboxSet = a => { try { localStorage.setItem(OUTBOX, JSON.stringify(a.slice(-40))); } catch (e) { } };
+async function ntfyPost(body) {
+  if (window.__MOCK_DB__) { if (window.__NTFY_FAIL__) throw new Error(window.__NTFY_FAIL__); (window.__NTFY__ = window.__NTFY__ || []).push(body); return; }
+  const r = await fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify(body), keepalive: true });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
 }
+let ntfyWarnT = 0;
+async function notify(to, title, message, tags = 'heart', delayAt = null) {
+  const body = { topic: await topicFor(to), title, message, tags: [tags], click: APP_URL, priority: delayAt ? 4 : 3 };
+  if (window.__MOCK_DB__) Object.assign(body, { to, delayAt });
+  if (delayAt) body.delay = String(Math.floor(delayAt / 1000));
+  try { await ntfyPost(body); }
+  catch (e) {
+    console.warn('ntfy', e);
+    const ob = outboxGet(); ob.push({ body, t: Date.now() }); outboxSet(ob);
+    if (Date.now() - ntfyWarnT > 30000) { ntfyWarnT = Date.now(); toast(`📵 Mitteilung an ${USERS[to] || 'den anderen'} hängt (${e.message || 'kein Netz'}) – wird nochmal gesendet`); }
+    setTimeout(flushOutbox, 15000);
+  }
+}
+let flushing = false;
+async function flushOutbox() {
+  if (flushing || !local.space) return; const ob = outboxGet(); if (!ob.length) return;
+  flushing = true; const keep = [];
+  for (const m of ob) {
+    if (Date.now() - m.t > 2 * 86400000) continue;                                   // zu alt
+    if (m.body.delay && +m.body.delay * 1000 < Date.now() - 600000) continue;         // Erinnerung längst vorbei
+    if (m.body.delay && +m.body.delay * 1000 <= Date.now()) delete m.body.delay;
+    try { await ntfyPost(m.body); } catch (e) { keep.push(m); }
+  }
+  outboxSet(keep); flushing = false;
+  if (ob.length && !keep.length && ob.length !== keep.length) toast('📨 Mitteilungen wurden nachgeschickt');
+}
+addEventListener('online', () => flushOutbox());
+setInterval(() => { if (outboxGet().length) flushOutbox(); }, 60000);
 
 /* ---------- Startbild ---------- */
 let splashDone;
@@ -2516,7 +2546,20 @@ function go(page) {
   else renderPage();
 }
 $$('.navbtn').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
-document.addEventListener('visibilitychange', () => { if (!document.hidden && S.page === 'ludo') gameSeen(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.page === 'ludo') gameSeen(); if (!document.hidden) { flushOutbox(); checkUpdate(); } });
+/* Neue Version automatisch laden (wenn gerade nichts offen ist) */
+async function checkUpdate() {
+  if (window.__MOCK_DB__ || Date.now() - (checkUpdate.t || 0) < 60000) return; checkUpdate.t = Date.now();
+  try {
+    const html = await fetch(APP_URL + '?u=' + Date.now(), { cache: 'no-store' }).then(r => r.text());
+    const v = (html.match(/const APP_VERSION = '([^']+)'/) || [])[1];
+    if (!v || v === APP_VERSION) return;
+    const busy = () => $('.dim.on') || document.activeElement?.matches?.('input,textarea') || (S.page === 'ludo' && ((S.game === 'ludo' && LG?.phase === 'playing') || (MG[S.game]?.phase === 'playing')));
+    if (!busy()) location.reload();
+    else toast('✨ Neue Version da – lädt, sobald du fertig bist');
+  } catch (e) { }
+}
+setInterval(checkUpdate, 5 * 60000);
 
 /* ---------- Menü ---------- */
 async function fillMenu() {
@@ -2550,7 +2593,7 @@ $('#mPrev').addEventListener('click', () => { S.month = new Date(S.month.getFull
 $('#mNext').addEventListener('click', () => { if ($('#mNext').disabled) return; S.month = new Date(S.month.getFullYear(), S.month.getMonth() + 1, 1); render(); });
 
 /* ---------- Testzugang (nur im Testmodus ohne Internet) ---------- */
-if (window.__MOCK_DB__) window.__T__ = { get balls() { return balls; }, get DR() { return DR; }, inPoly, grav, gravT, L, movable, normLudo, ludoDo, get LG() { return LG; }, GR, MG, miniDo, normMini, get dieRot() { return dieRot; }, selectGame, S, MOODS, shake, remindAt };
+if (window.__MOCK_DB__) window.__T__ = { get balls() { return balls; }, get DR() { return DR; }, inPoly, grav, gravT, L, movable, normLudo, ludoDo, get LG() { return LG; }, flushOutbox, outboxGet, notify, GR, MG, miniDo, normMini, get dieRot() { return dieRot; }, selectGame, S, MOODS, shake, remindAt };
 
 /* ---------- Start ---------- */
 let started = false, missSeen = null;
@@ -2566,6 +2609,7 @@ async function start() {
   });
   api.onEvents(list => { S.events = list.filter(v => v.date && v.title); if (S.page === 'cal') renderCal(); scheduleReminders(); });
   api.onLudo(onLudoState);
+  flushOutbox();
   for (const id of Object.keys(MINI)) api.onGame(id, raw => onMiniState(id, raw));
   api.onEntries((list, meta) => {
     list.forEach(e => { if (e.custom && e.mood) registerMood(e.mood, e.custom); });
